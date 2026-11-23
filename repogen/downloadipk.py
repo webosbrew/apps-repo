@@ -11,6 +11,7 @@ from jsonschema.exceptions import ValidationError
 from repogen import ipk_file, pkg_info, report
 from repogen.common import EXIT_OK, EXIT_PACKAGE_PROBLEM, EXIT_TOOL_PROBLEM
 from repogen.ipk_file import AppInfo
+from repogen.pkg_info import Screenshot
 
 # Width of the icon preview, in pixels. It sits on the title line, so keep it near
 # the line height. App icons are 130x130.
@@ -20,6 +21,11 @@ _ICON_WIDTH = 28
 # short enough that a padded one cannot bury the rest of the comment.
 _TITLE_LIMIT = 80
 _DESCRIPTION_LIMIT = 600
+
+# Screenshot previews: a fixed height, so a strip of them stays compact whatever their
+# size, and a cap on how many, so a long list cannot bury the rest of the comment.
+_SCREENSHOT_HEIGHT = 160
+_SCREENSHOT_LIMIT = 8
 
 
 def verify_ipk_id(appinfo: AppInfo, expected_id: str) -> str | None:
@@ -41,7 +47,28 @@ def verify_ipk_id(appinfo: AppInfo, expected_id: str) -> str | None:
     return None
 
 
-def print_appinfo_table(appinfo: AppInfo, icon_uri: str):
+def screenshots_preview(screenshots: list[Screenshot]) -> str:
+    """The package's screenshots as a row of images, or '' when it has none.
+
+    Like the icon, only HTTPS URLs are shown: anything else is either flagged by the
+    linter or never renders in a comment. The URL and caption are escaped as attribute
+    values; the caption goes into alt and title only, never into the text."""
+    images = []
+    shown = [s for s in screenshots if s['url'].startswith('https://')]
+    for shot in shown[:_SCREENSHOT_LIMIT]:
+        url = html.escape(shot['url'])
+        caption = html.escape(report.plain(shot['caption'] or '', _TITLE_LIMIT))
+        title = f' title="{caption}"' if caption else ''
+        images.append(f'<img src="{url}" height="{_SCREENSHOT_HEIGHT}" alt="{caption}"{title}>')
+    if not images:
+        return ''
+    more = len(shown) - len(images)
+    if more > 0:
+        images.append(f'<br>and {more} more')
+    return '<p>' + ' '.join(images) + '</p>'
+
+
+def print_appinfo_table(appinfo: AppInfo, icon_uri: str, screenshots: list[Screenshot] = ()):
     """Print what the app says about itself, for a reviewer to read.
 
     The title and the description come from appinfo.json in the IPK. Those are what
@@ -52,6 +79,9 @@ def print_appinfo_table(appinfo: AppInfo, icon_uri: str):
     it, and markdown has no heading that can hold one. Keeping it one unbroken HTML
     block is also what stops the renderer from reading the app's text as markdown,
     so do not put a blank line in the middle of it.
+
+    Screenshots come from the package file, not the IPK, and are shown under the
+    description so a reviewer sees what the listing will show.
     """
     icon = ''
     if icon_uri.startswith('https://'):
@@ -63,6 +93,10 @@ def print_appinfo_table(appinfo: AppInfo, icon_uri: str):
     description = appinfo.get('appDescription', '')
     if description:
         print(f'<p>{report.as_html(description, _DESCRIPTION_LIMIT)}</p>')
+    # Screenshots are optional; a package without them just has no row here.
+    preview = screenshots_preview(list(screenshots))
+    if preview:
+        print(preview)
     print()
 
 
@@ -123,7 +157,7 @@ if __name__ == '__main__':
         print(' * :x: Could not read appinfo.json from the IPK: %s' % e)
         exit(EXIT_PACKAGE_PROBLEM)
 
-    print_appinfo_table(ipk_appinfo, pkginfo['iconUri'])
+    print_appinfo_table(ipk_appinfo, pkginfo['iconUri'], pkginfo.get('screenshots', []))
 
     id_error = verify_ipk_id(ipk_appinfo, pkginfo['id'])
     if id_error:
