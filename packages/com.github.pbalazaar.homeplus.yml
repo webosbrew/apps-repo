@@ -9,32 +9,39 @@ description: |
   the screen with the focused app's pictures, in a Liquid Glass look.
 
   - **Top Shelf:** Stremio, Jellyfin and Plex show what you're partway through (with your Trakt
-    progress for Stremio); streaming apps show what's popular on them (with a free TMDB key); other
-    apps get a glow taken from their icon. You sign in with a code or a QR code.
+    progress for Stremio); streaming apps show what's popular on them (with a free TMDB key), and
+    YouTube the new videos from your subscriptions (with a free Google Cloud project of your own);
+    other apps get a glow taken from their icon. You sign in with a code or a QR code. OK plays a
+    Jellyfin title in the Jellyfin app, and a Stremio one in Stremio Origin once Home+ is paired with it.
   - **Control Center:** power, the screen, sound output, picture and sound modes, the sleep timer and
     the inputs, in Home+ and over any app, from the remote's Settings and Input buttons (on the C3 by
-    itself, elsewhere with LG Input Hook).
+    itself unless Home Chooser is installed, otherwise with LG Input Hook).
   - **Recents:** an App Switcher for the apps you opened that are still running.
   - **Your layout:** move, hide or delete apps; app icons in four looks (Default, Dark, Clear, Tinted).
   - **Settings:** sections and explanatory rows in two panes, with Left/Right adjustment for switches and timers.
-  - **Home button:** optionally opens Home+ instead of LG's home screen; on the C3 (elsewhere with LG
-    Input Hook), without LG's home screen showing first.
+  - **Home button:** with [Home Chooser](https://github.com/webosbrew/home-chooser) installed, Home+
+    leaves it to Home Chooser: choose Home+ there, or in Home+'s Settings, which asks Home Chooser for
+    you. Without it, Home+ can open in place of LG's home screen; on the C3 (elsewhere with LG Input
+    Hook), without LG's home screen showing first.
   - **OLED care:** the picture drifts by a pixel every minute, and an idle Home+ dims, then goes black.
 
   It's a native app (C, SDL2, OpenGL ES 2) with a background service that runs as root: it lists
   and opens apps and keeps your sign-ins in `/var/lib/homeplus`. The first start asks the Homebrew
   Channel for root and links a boot script into its startup scripts. To catch the remote's buttons, it
   adds a key filter to LG's key handling, kept in memory only, which hands them back to LG when Home+
-  is gone. **Settings → About → Remove Home+** removes its setup and uninstalls it; the README explains
+  is gone. With Home Chooser installed, Home+ doesn't touch the Home button, and on webOS 6 to 9,
+  where Home Chooser keeps LG's key filter list, it adds no filter of its own.
+  **Settings → About → Remove Home+** removes its setup and uninstalls it; the README explains
   what a plain uninstall leaves behind.
 
   **Tested on:** LG C3 (OLED), webOS 9.2.1 (firmware 23.20.59). Others have tried it on an LG C1
-  (webOS 6.5.3, [#37](https://github.com/pbalazaar/home-plus/issues/37)) and an LG C4 (webOS 26,
-  [#44](https://github.com/pbalazaar/home-plus/issues/44)). It needs webOS 5 (2020) or later: please send a
+  (webOS 6.5.3, [#37](https://github.com/pbalazaar/home-plus/issues/37)), an LG C4 (webOS 26,
+  [#44](https://github.com/pbalazaar/home-plus/issues/44)) and an LG QNED80 (webOS 25,
+  [#62](https://github.com/pbalazaar/home-plus/issues/62)). It needs webOS 5 (2020) or later: please send a
   [compatibility report](https://github.com/pbalazaar/home-plus/issues/new?template=compatibility.yml)
   from yours, whether it went well or not.
 
-  Not affiliated with LG, Apple, Stremio, Trakt, Jellyfin, Plex or TMDB. Source, documentation and
+  Not affiliated with LG, Apple, Google, Stremio, Trakt, Jellyfin, Plex or TMDB. Source, documentation and
   troubleshooting: [github.com/pbalazaar/home-plus](https://github.com/pbalazaar/home-plus).
 screenshots:
   - url: https://raw.githubusercontent.com/pbalazaar/home-plus/main/docs/screenshots/popular.jpg
