@@ -2,7 +2,8 @@ title: Jellyfin-Multiuser
 shortDescription: Multi-user Jellyfin client with profile switcher and PIN protection
 iconUri: https://raw.githubusercontent.com/OudeKaas69/jellyfin-multiuser/master/frontend/assets/icon-160.png
 manifestUrl: https://github.com/OudeKaas69/jellyfin-multiuser/releases/latest/download/nl.timsas.jellyfin.multiuser.manifest.json
-category: multimedia
+category: homemedia
+group: jellyfin
 pool: main
 requirements:
   webosRelease: '>=5.0'
