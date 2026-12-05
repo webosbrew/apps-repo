@@ -9,6 +9,8 @@ from pelican.plugins import webassets
 from webassets.cache import MemoryCache
 
 import repogen
+import repogen.conf
+import repogen.stats
 from repogen.siteurl import siteurl
 
 AUTHOR = 'webOS Homebrew Project'
@@ -22,6 +24,8 @@ WEBASSETS_SOURCE_PATHS = [theme_dir.joinpath('styles'), pelican.themes.webosbrew
 THEME_TEMPLATES_OVERRIDES = ['./theme/templates']
 
 PLUGINS = [webassets, repogen]
+
+JINJA_FILTERS = {'compact_number': repogen.stats.compact_number}
 
 WEBASSETS_CONFIG = [
     ("CACHE", MemoryCache(1024)),
@@ -52,6 +56,7 @@ MARKDOWN = {
         'markdown.extensions.codehilite': {'css_class': 'highlight'},
         'markdown.extensions.extra': {},
         'markdown.extensions.meta': {},
+        'repogen.mdext': {},
         'markdown.extensions.toc': {
             'permalink': True,
         },
@@ -106,28 +111,10 @@ FOOTER_SECTIONS = [
     ]},
 ]
 
-INDEX_APP_CATEGORIES = [
-    ('multimedia', 'Multimedia'),
-    ('game', 'Games'),
-    ('amblight', 'Ambient Light'),
-    ('screensaver', 'Screensavers'),
-    ('launcher', 'Launchers'),
-    ('utility', 'Utilities'),
-]
-
-# App IDs listed first within their category, in this order, ahead of the alphabetical
-# rest: on the homepage shelves and in the /apps grid when filtered to a category.
-PINNED_APPS = [
-    'org.webosbrew.homechooser',
-]
-
-# App IDs featured on the homepage, in display order. The blurb for each is
-# taken from the package's manifest (appDescription).
-FEATURED_APPS = [
-    'org.webosbrew.hbchannel',
-    'org.xbmc.kodi',
-    'com.limelight.webos',
-]
+# Editorial settings live as data in conf/, validated against content/schemas/conf/.
+APP_CATEGORIES = repogen.conf.categories()
+FEATURED_APPS = repogen.conf.home().get('featured', [])
+APP_GROUPS = repogen.conf.groups()
 
 # Following packages will have their IPKs downloaded and hosted on the site
 HOST_PACKAGES: set[str] = {

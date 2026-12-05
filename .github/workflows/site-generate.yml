@@ -5,6 +5,11 @@ name: 'Site: Generate'
 
 on:
   workflow_call:
+    inputs:
+      stats_only:
+        description: JSON array of package ids whose repositories' stats to refresh; empty for all
+        type: string
+        default: ''
 
 jobs:
   site-generate:
@@ -24,6 +29,15 @@ jobs:
           path: ./cache
           key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('packages/*') }}
 
+      # Its own cache so each run restores the newest one and saves its own: the step above never
+      # re-saves on a hit.
+      - name: Cache GitHub stats
+        uses: actions/cache@v6
+        with:
+          path: ./.stats-cache
+          key: stats-${{ github.run_id }}
+          restore-keys: stats-
+
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
@@ -34,6 +48,9 @@ jobs:
 
       - name: Generate site content
         run: invoke build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          STATS_ONLY: ${{ inputs.stats_only }}
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v5
