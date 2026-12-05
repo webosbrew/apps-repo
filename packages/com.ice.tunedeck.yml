@@ -26,9 +26,9 @@ description: |
 
   ## Root
 
-  Root is optional. With root, TuneDeck starts a small helper on the TV (phone sign-in page, Spotify login
-  relay, playlist imports), set up through the Homebrew Channel on first launch. It runs from the app's own
-  folder, keeps its state in `/var/lib/webosbrew/tunedeck` and links a boot hook into
-  `/var/lib/webosbrew/init.d`. Without root, only the free music works.
+  Not needed. Spotify sign-in and phone imports go through a JS service in the package, and it only runs
+  while the sign-in screen or the import card is open. It listens on ports 8899 and 8900 behind a one-time
+  code and keeps everything in memory, so nothing starts at boot and nothing is written outside the app.
+  Updating from 0.5 removes that version's root helper once, through the Homebrew Channel if it's there.
 
   Tested on an LG 43UM7300PTA with webOS TV 4.10.2.
