@@ -26,6 +26,7 @@ the user asks for one for this test.
    Marketing names in `beanjar list`: webOS 23 = 8.x, 24 = 9.x, 25 = 10.x, 26 = 11.x.
    Address a VM as `HOST/NAME`: names repeat across hosts.
    For a Jellyfin or other media-server client, run the `test-jellyfin` skill for a server and clips to point the VM at.
+   For an IPTV, M3U or Xtream player, run the `test-iptv` skill for a playlist, guide and Xtream login to point the VM at.
 4. One agent per VM, in the background, in one message; agents on different VMs may run in parallel.
    Several VMs on one host can starve its memory: tell agents to wait and retry, never to stop another
    VM. Model: sonnet (the walkthrough needs judgement about the screen).
