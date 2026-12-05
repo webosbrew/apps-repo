@@ -26,8 +26,10 @@ any transcode, and the boards stay free for the TV and the app under test. VMs r
 ## What to give a VM
 
 Server URL `http://<PC LAN address>:8096`: find the address with `ip -4 -br addr` (the UP LAN interface, not
-`docker0`/`virbr0`); `up.sh` prints candidates. User `beanjar`, password `beanjar-test` (throwaway, LAN only, never
-expose it beyond the LAN). Several VMs can use it at once for playback. Tests must not change server settings or
+`docker0`/`virbr0`); `up.sh` prints candidates. Users `beanjar` / `beanjar-test` (admin, hidden from the login list) and `viewer` / `viewer-test`
+(ordinary, shown on the login list, for multi-user and profile-picker clients); throwaway, LAN only, never
+expose them beyond the LAN. Quick Connect is on (stock default): approve a code with
+`POST /QuickConnect/Authorize?code=CODE` as either user. Several VMs can use it at once for playback. Tests must not change server settings or
 users; if one does, reset afterwards.
 
 ## Clips (Movies library, `<data>/media/movies`)

@@ -12,6 +12,8 @@ import urllib.request
 
 BASE, PORT = sys.argv[1].rstrip("/"), sys.argv[2]
 USER, PASSWORD = "beanjar", "beanjar-test"
+# A second, ordinary user shown on the login screen (/Users/Public), for multi-user clients.
+USER2, PASSWORD2 = "viewer", "viewer-test"
 EXPECTED = 3
 CLIENT = 'Client="test-jellyfin-setup", Device="setup", DeviceId="test-jellyfin-setup", Version="1.0"'
 
@@ -63,6 +65,15 @@ if not info.get("StartupWizardCompleted"):
 auth = call("POST", "/Users/AuthenticateByName", {"Username": USER, "Pw": PASSWORD})
 token, uid = auth["AccessToken"], auth["User"]["Id"]
 
+users = {u["Name"]: u for u in call("GET", "/Users", token=token)}
+if USER2 not in users:
+    print(f"creating user {USER2}", file=sys.stderr)
+    users[USER2] = call("POST", "/Users/New", {"Name": USER2, "Password": PASSWORD2}, token=token)
+policy = users[USER2]["Policy"]
+if policy.get("IsHidden"):
+    policy["IsHidden"] = False
+    call("POST", f"/Users/{users[USER2]['Id']}/Policy", policy, token=token, raw=True)
+
 folders = call("GET", "/Library/VirtualFolders", token=token)
 if not any(f["Name"] == "Movies" for f in folders):
     print("creating Movies library", file=sys.stderr)
@@ -89,7 +100,8 @@ except OSError:
 
 print(f"Jellyfin {info['Version']}  port {PORT}")
 print("URL (use a LAN address of this PC): " + ", ".join(f"http://{a}:{PORT}" for a in lan or ["<lan-ip>"]))
-print(f"user {USER}  password {PASSWORD}  (throwaway, LAN only)")
+print(f"user {USER}  password {PASSWORD}  (admin, hidden from the login list; throwaway, LAN only)")
+print(f"user {USER2}  password {PASSWORD2}  (shown on the login list)")
 print(f"user id {uid}")
 for it in items():
     full = call("GET", f"/Users/{uid}/Items/{it['Id']}", token=token)
