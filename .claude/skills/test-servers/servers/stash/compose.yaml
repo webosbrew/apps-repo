@@ -1,0 +1,18 @@
+# Test Stash. Driven by up.sh, which sets the variables.
+services:
+  stash:
+    # Pinned. To bump: see SKILL.md.
+    image: stashapp/stash:v0.32.0
+    container_name: ${NAME}
+    user: "${T_UID}:${T_GID}"
+    restart: "no"
+    ports:
+      - "${PORT}:9999"
+    environment:
+      # Stash needs a home directory and a user name; as an arbitrary uid it has neither.
+      HOME: /data
+      USER: stash
+      STASH_CONFIG_FILE: /data/config.yml
+    volumes:
+      - ${D}/data:/data
+      - ${ROOT}/stash-clips:/media:ro
