@@ -1,0 +1,70 @@
+---
+name: test-submission
+description: Walk through a submitted app (a package PR or a listed package) in Beanjar webOS VMs with a subagent, at its minimum declared webOS release and one current one, and report what works with evidence. Use when asked to test, try or walk through an app from this repository.
+---
+
+# Test a submission in Beanjar VMs
+
+The main session plans and judges; one subagent per VM does the walkthrough. Never a real TV unless
+the user asks for one for this test.
+
+## 1. Prepare (main session)
+
+1. Read the package file from the PR (`gh pr diff N`): `manifestUrl`, `requirements.webosRelease`,
+   `category`, and anything the description promises.
+2. Fetch the manifest and IPK into a fresh empty `/tmp` dir, check the IPK's sha256 against the
+   manifest, unpack it (`ar x`, then `tar xf data.tar.*`) and read `usr/palm/applications/*/appinfo.json`:
+   `type` (web/native/qml), `requiredPermissions`, `appCategory`, window type, services. Run nothing from
+   it on this PC. This tells you what to look at; note what is special for this app (root, a service,
+   video, a dependency on another homebrew app).
+3. Pick VMs from `beanjar list` (Off, empty REASON; `hbchannel@…` in VERSIONS if the app needs root or
+   Homebrew Channel):
+   - **always** one at the minimum declared release (`>=5.0` → a webOS 5 VM; read
+     `/etc/starfish-release` in the VM, since a `>=5.3` floor needs that point release or the nearest above);
+   - one current release (webOS 10 or later), unless the floor already is;
+   - a host `local` VM when video decoding matters.
+   Marketing names in `beanjar list`: webOS 23 = 8.x, 24 = 9.x, 25 = 10.x, 26 = 11.x.
+   Address a VM as `HOST/NAME`: names repeat across hosts.
+4. One agent per VM, in the background, in one message; agents on different VMs may run in parallel.
+   Several VMs on one host can starve its memory: tell agents to wait and retry, never to stop another
+   VM. Model: sonnet (the walkthrough needs judgement about the screen).
+
+## 2. Brief (copy and fill in)
+
+> You are testing `<app id>` `<version>` (`<type>` app, apps-repo PR #N, declares `webosRelease: <range>`)
+> in Beanjar VM `<HOST/NAME>` (webOS `<x>`). You are a leaf agent: do the work yourself, spawn no agents.
+> Known so far: `<appinfo facts, earlier results, what is special>`. Question to answer: `<the point of this run>`.
+>
+> Rules: you own only `<HOST/NAME>`; touch no other VM, never stop one. If it can't start for memory, wait
+> and retry for up to 30 min, then report. Set a reason on start, clear it and stop the VM at the end. No
+> GitHub activity. Downloads in a fresh empty /tmp dir; run nothing from them on this PC.
+>
+> Tools (the `beanjar` CLI; `beanjar --help` and `beanjar <cmd> --help` for exact options): `beanjar start/stop`, `beanjar ares-install [--root] -d HOST/NAME`,
+> `beanjar shell HOST/NAME -- CMD` (root shell in webOS: luna-send, logs, mount), `beanjar screenshot` and
+> `beanjar elements` to read the screen (look at every screenshot you rely on), `beanjar remote press KEY`
+> (needs `beanjar vnc start`, pick a free `--port`; stop it at the end).
+>
+> Walk through:
+> 1. Install (record the version installed and `/etc/starfish-release`). Launch from the app list.
+> 2. First screen renders; no blank page, broken layout or focus trap. Capture errors (journal/PmLog, the
+>    web inspector for web apps).
+> 3. The main features the package description promises, with the remote only. For video, a short play.
+> 4. Back and Home behave sensibly; the app can be left and relaunched.
+> 5. Anything it changes on the system (services, init.d, mounts, settings): survives a reboot
+>    (`stop`/`start`) if it should, and doesn't break the TV.
+> 6. Uninstall; check what is left behind (`/var/lib/webosbrew`, init.d links, mounts, files in /tmp or
+>    /media/developer) and that the TV is as before.
+>
+> Keep the screenshots you cite in `/tmp/<app>-<vm>.shots/` (don't delete them). One-line progress note at
+> each milestone. Final report: VM, firmware, webOS version, each step's result with evidence (screenshot
+> paths, log lines and errors verbatim), what's verified vs inferred, anything not tested and why, and
+> cleanup (app removed, VM Off, reason cleared).
+
+## 3. Judge and report (main session)
+
+- Open the screenshots the verdict rests on and spot-check one claim in the extracted IPK or a log
+  before passing a finding on.
+- Report per app: works / doesn't, per release tested, then problems with the evidence, and the fix
+  for the submitter when it's clear. Say which releases were not tested.
+- Check `beanjar list` afterwards: every VM used is Off with no reason.
+- Don't comment on the PR without the user's OK.
