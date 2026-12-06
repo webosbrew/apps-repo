@@ -3,6 +3,8 @@ iconUri: https://raw.githubusercontent.com/EZQ-ER/TikWok-TV/main/usr/palm/applic
 manifestUrl: https://github.com/EZQ-ER/TikWok-TV/releases/download/Stable/com.tikwok.tv.ezq.manifest.json
 category: multimedia
 pool: main
+requirements:
+  webosRelease: '>=5.0'
 description: |
   TikWok TV is an unofficial third-party short-video viewer for LG webOS TVs, designed for remote-control use. It has a lightweight one-video-at-a-time player and a TV-style menu. MIT licensed.
 
