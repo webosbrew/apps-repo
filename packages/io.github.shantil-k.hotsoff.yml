@@ -1,6 +1,6 @@
 title: HotsOff
 iconUri: https://raw.githubusercontent.com/Shantil-K/HotsOff/main/assets/iconLarge.png
-manifestUrl: https://github.com/Shantil-K/HotsOff/releases/latest/download/com.hotsoff.patcher.manifest.json
+manifestUrl: https://github.com/Shantil-K/HotsOff/releases/latest/download/io.github.shantil-k.hotsoff.manifest.json
 category: multimedia
 pool: main
 requirements:
@@ -30,13 +30,15 @@ description: |
 
   The Hotstar webOS app is a thin launcher for `livingroom.hotstar.com`. HotsOff places a
   WebAppManager user script (`webOSUserScripts/userScript.js`) in the installed Hotstar app
-  folder, which removes ad data from the app's network traffic. **Stop Service** removes it again.
+  folder, which removes ad data from the app's network traffic. **Stop Service** removes it again;
+  with **Autostart** on it comes back at the next boot, so turn Autostart off too to keep it removed.
 
   ## Usage
 
   1. Launch **HotsOff**
   2. Press **Start Service**
-  3. **Recommended:** enable **Autostart** so the patch is re-applied after Hotstar updates
+  3. **Recommended:** enable **Autostart** so the patch is re-applied at every boot (Autostart runs only
+     at boot: after a Hotstar update, reboot the TV or press **Start Service** again)
   4. **Launch Hotstar**: a "HotsOff loaded" toast confirms the patch
 
   If something goes wrong, check the **Details** page log.
