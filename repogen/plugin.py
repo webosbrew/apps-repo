@@ -273,6 +273,7 @@ def add_app_api_data(generator: StaticGenerator):
                      Path(output_path, 'apps'), host_packages, featured_packages, categories=categories)
     apidata.generate(pool_list('non-free'), Path(output_path, 'api', apidata.POOL_DIRS['non-free']),
                      categories=categories)
+    apidata.generate_anti_features(Path(output_path, 'api'), generator.settings['ANTI_FEATURES'])
     openapi.generate(Path(output_path, 'api'), categories)
 
 
