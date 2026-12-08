@@ -9,13 +9,13 @@ from pelican import signals, Readers, PagesGenerator, StaticGenerator
 from pelican.contents import Page
 from pelican.readers import BaseReader
 
-from repogen import funding, apidata, pkg_info, screenshots, sitemap
+from repogen import funding, apidata, openapi, pkg_info, screenshots, sitemap, stats
 from repogen.icons import obtain_icon
 
 log = logging.getLogger(__name__)
 
 # Bump when the cached shape or parse logic changes, to invalidate stale caches.
-_PKGINFO_CACHE_VERSION = 5
+_PKGINFO_CACHE_VERSION = 6
 _PKGINFO_CACHE_DIR = Path(__file__).parent.parent / 'cache'
 
 
@@ -36,13 +36,17 @@ class PackageInfoReader(BaseReader):
             # Outside the pkginfo cache, which lives only offline and until the package
             # file changes; sizes have their own cache keyed by URL, used in CI too.
             info['screenshots'] = screenshots.with_sizes(info['id'], info['screenshots'])
+        # Also outside the pkginfo cache: counts change without the package file changing.
+        info.pop('stats', None)
+        if package_stats := stats.for_package(info):
+            info['stats'] = package_stats
 
         metadata = {
             'title': info['title'],
             'override_save_as': f'apps/{info["id"]}/index.html',
             # Keep the trailing slash: GitHub Pages 301-redirects the slashless form.
             'override_url': f'apps/{info["id"]}/',
-            'description': info['manifest'].get('appDescription') or info.get('shortDescription'),
+            'description': info.get('shortDescription') or info['manifest'].get('appDescription'),
             'template': 'app',
             'status': 'hidden',
             'modified': info['lastmodified'],
@@ -264,9 +268,12 @@ def add_app_api_data(generator: StaticGenerator):
     def pool_list(pool: str):
         return list(sorted(filter(lambda pkg: pkg['pool'] == pool, packages), key=lambda pkg: pkg['title'].lower()))
 
-    apidata.generate(pool_list('main'), Path(output_path, 'api'), Path(output_path, 'apps'), host_packages,
-                     featured_packages)
-    apidata.generate(pool_list('non-free'), Path(output_path, 'api', 'non-free'))
+    categories = generator.settings['APP_CATEGORIES']
+    apidata.generate(pool_list('main'), Path(output_path, 'api', apidata.POOL_DIRS['main']),
+                     Path(output_path, 'apps'), host_packages, featured_packages, categories=categories)
+    apidata.generate(pool_list('non-free'), Path(output_path, 'api', apidata.POOL_DIRS['non-free']),
+                     categories=categories)
+    openapi.generate(Path(output_path, 'api'), categories)
 
 
 def add_crawler_files(generator: StaticGenerator):
