@@ -103,6 +103,7 @@ FOOTER_SECTIONS = [
     {'title': 'Resources', 'links': [
         {'text': 'Develop', 'href': 'https://www.webosbrew.org/develop'},
         {'text': 'Submit an App', 'href': '/submit'},
+        {'text': 'Anti-features', 'href': '/anti-features'},
     ]},
     {'title': 'Links', 'links': [
         {'text': 'webosbrew', 'href': 'https://github.com/webosbrew/', 'icon': 'bi-github'},
