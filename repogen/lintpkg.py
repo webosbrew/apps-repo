@@ -25,6 +25,8 @@ _LICENSE_HELP = ('`pool: main` declares the app as open source, so its source re
 # A 130x130 icon does not need more than this. Anything larger is a mistake, or an
 # attempt to hand the site and the PR comment something other than an icon.
 _ICON_SIZE_LIMIT = 512 * 1024
+# The schema's maxLength for an anti-feature's reason.
+_ANTI_FEATURE_REASON_LIMIT = 200
 
 
 def _manifest_of(info: PackageInfo) -> Optional[dict]:
@@ -295,6 +297,37 @@ class PackageInfoLinter:
             errors.append(f'Group `{slug}` is in category `{lead_category}`; set `category: {lead_category}` '
                           f'to join it.')
 
+    @staticmethod
+    def _check_anti_features(info: PackageInfo, errors: List[str]):
+        """`antiFeatures` maps keys from conf/anti-features.yml to a plain-text reason.
+
+        The schema enforces the same, but says it in schema terms: an unknown key comes
+        out as a list of every allowed one, an empty reason as a length. The schema's
+        messages about this field are left out of the report, and these stand instead."""
+        if 'antiFeatures' not in info:
+            return
+        flags = info['antiFeatures']
+        if not isinstance(flags, dict):
+            errors.append('`antiFeatures` must be a mapping of anti-feature to reason, e.g. '
+                          '`NonFreeNet: Streams from example.com, a closed service.`')
+            return
+        if not flags:
+            errors.append('`antiFeatures` is empty. Leave it out when none apply.')
+            return
+        known = [a['key'] for a in conf.anti_features()]
+        for key, reason in flags.items():
+            if key not in known:
+                errors.append(f'{report.as_code(key)} is not an anti-feature. Use one of '
+                              f'{", ".join(f"`{k}`" for k in known)}, as listed in conf/anti-features.yml.')
+                continue
+            if not isinstance(reason, str) or not reason.strip():
+                errors.append(f'Anti-feature `{key}` needs a reason: one line saying why it applies '
+                              f'to this app, e.g. which service or data it depends on.')
+            elif len(reason) > _ANTI_FEATURE_REASON_LIMIT:
+                errors.append(f'The reason for anti-feature `{key}` is {len(reason)} characters; keep it to '
+                              f'one line of at most {_ANTI_FEATURE_REASON_LIMIT}, and put details in the '
+                              f'description.')
+
     def lint(self, info: PackageInfo, new_package: bool = False,
              skipped: Optional[List[str]] = None) -> Tuple[List[str], List[str]]:
         """Lint `info`. `new_package` marks a package being added by this change, which
@@ -341,6 +374,8 @@ class PackageInfoLinter:
         self._check_short_description(info, warnings)
 
         self._check_group(info, errors)
+
+        self._check_anti_features(info, errors)
 
         description = info.get('description', '')
         if isinstance(description, str):
@@ -425,8 +460,12 @@ if __name__ == '__main__':
         pkg_info.validate_registry(lint_registry)
     except validators.SchemaValidationError as e:
         # The messages quote the offending values, which are the submitter's.
-        lint_errors.extend(report.as_markdown(message) for message in e.errors)
-    schema_failed = bool(lint_errors)
+        # antiFeatures has a rule of its own in stage D, which says the same in plainer words.
+        lint_errors.extend(report.as_markdown(message) for message in e.errors
+                           if message.split(':', 1)[0].split('/')[0] != 'antiFeatures')
+        schema_failed = True
+    else:
+        schema_failed = False
 
     # Stage C: resolve the package, which fetches the manifest over the network.
     lint_pkginfo: Optional[PackageInfo] = None
@@ -456,7 +495,7 @@ if __name__ == '__main__':
         # inventing a second complaint about a value the earlier stages already covered.
         registry = lint_registry if isinstance(lint_registry, dict) else {}
         partial: dict = {'id': lint_pkgid}
-        for field in ('title', 'iconUri', 'pool', 'description', 'screenshots'):
+        for field in ('title', 'iconUri', 'pool', 'description', 'screenshots', 'antiFeatures'):
             if field in registry:
                 partial[field] = registry[field]
         # Deliberately partial; every rule copes with missing keys.

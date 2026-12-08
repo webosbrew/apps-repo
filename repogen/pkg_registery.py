@@ -33,6 +33,8 @@ class PackageRegistry(TypedDict):
     funding: NotRequired[dict[str, List[str]]]
     # Each item is a bare URL, or a mapping with a caption. See pkg_info.normalize_screenshots.
     screenshots: NotRequired[List[str | ScreenshotEntry]]
+    # Anti-feature key (conf/anti-features.yml) to the reason it applies, in plain text.
+    antiFeatures: NotRequired[dict[str, str]]
 
 
 def parse_yml_package(p: Path) -> tuple[str, PackageRegistry]:

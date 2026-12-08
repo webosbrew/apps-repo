@@ -105,6 +105,21 @@
         }
       ]
     },
+    "antiFeatures": {
+      "type": "object",
+      "description": "Anti-features of the app: things a user may want to know before installing it, other than its licence. Maps the key of each anti-feature in conf/anti-features.yml to the reason it applies to this app, in plain text",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "AntiFeature.json"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "\\S",
+        "description": "Why the anti-feature applies to this app, in plain text"
+      }
+    },
     "funding": {
       "type": "object",
       "description": "Funding information",
