@@ -49,43 +49,14 @@ screenshots:
   - https://example.com/main.png
   - url: https://example.com/player.png
     caption: Playback
-# Optional: anti-features of your application, each with a one-line reason. See below.
+# Optional: anti-features of your application, each with a one-line reason, such as a closed
+# service it depends on. The keys are listed on https://repo.webosbrew.org/anti-features
 # antiFeatures:
 #   NonFreeNet: Streams from example.com, a closed service.
 # Sponsor information, like .github/FUNDING.yml
 funding:
   github: [ your-name ]
 ```
-
-#### Anti-features
-
-The pool only says whether the source is open. Anything else a user may want to know before installing your
-application goes in `antiFeatures`: a mapping from an anti-feature to the reason it applies, in plain text of at
-most 200 characters. Leave it out when none apply. For example:
-
-```yaml
-antiFeatures:
-  NonFreeDep: Needs Data.rsdk from your own copy of Sonic Mania.
-  NonFreeNet: Streams from tikwm.com, a third-party TikTok proxy.
-```
-
-They follow [F-Droid's Anti-Features](https://f-droid.org/docs/Anti-Features/). The keys are:
-
-| Key             | Use it when                                                                                  |
-|-----------------|----------------------------------------------------------------------------------------------|
-| `Ads`           | The app shows advertising.                                                                   |
-| `Tracking`      | The app tracks and reports your activity.                                                    |
-| `NonFreeNet`    | The app promotes or depends entirely on a non-free network service.                          |
-| `TetheredNet`   | The app depends entirely on a certain instance of a network service.                         |
-| `NonFreeAssets` | The app contains non-free assets.                                                            |
-| `NonFreeDep`    | The app depends on other non-free apps, or on non-free data you must supply, such as a game. |
-| `NonFreeAdd`    | The app promotes non-free add-ons.                                                           |
-| `NoSourceSince` | The source code is no longer available.                                                      |
-| `KnownVuln`     | The app contains a known security vulnerability.                                             |
-| `NSFW`          | The app is mainly used for content not suitable for all audiences.                           |
-
-Their names and descriptions are in [conf/anti-features.yml](conf/anti-features.yml), and shown on the site's
-[anti-features page](https://repo.webosbrew.org/anti-features).
 
 ### Submit a Pull Request
 
