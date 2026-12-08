@@ -35,7 +35,8 @@ category: system
 # Optional: if your app is one of several clients or forks of the same thing, the group it
 # belongs to in conf/groups.yml (for example `jellyfin`). Its members must share a category.
 # group: jellyfin
-# If this is an open source application, use main, otherwise non-free
+# The pool is about the code's licence: main if the source is publicly available (open source,
+# or source-available such as CC BY-NC), otherwise non-free. Other concerns go in antiFeatures.
 pool: main
 # Long description for your application, in Markdown format
 description: |
@@ -48,10 +49,43 @@ screenshots:
   - https://example.com/main.png
   - url: https://example.com/player.png
     caption: Playback
+# Optional: anti-features of your application, each with a one-line reason. See below.
+# antiFeatures:
+#   NonFreeNet: Streams from example.com, a closed service.
 # Sponsor information, like .github/FUNDING.yml
 funding:
   github: [ your-name ]
 ```
+
+#### Anti-features
+
+The pool only says whether the source is open. Anything else a user may want to know before installing your
+application goes in `antiFeatures`: a mapping from an anti-feature to the reason it applies, in plain text of at
+most 200 characters. Leave it out when none apply. For example:
+
+```yaml
+antiFeatures:
+  NonFreeDep: Needs Data.rsdk from your own copy of Sonic Mania.
+  NonFreeNet: Streams from tikwm.com, a third-party TikTok proxy.
+```
+
+They follow [F-Droid's Anti-Features](https://f-droid.org/docs/Anti-Features/). The keys are:
+
+| Key             | Use it when                                                                                  |
+|-----------------|----------------------------------------------------------------------------------------------|
+| `Ads`           | The app shows advertising.                                                                   |
+| `Tracking`      | The app tracks and reports your activity.                                                    |
+| `NonFreeNet`    | The app promotes or depends entirely on a non-free network service.                          |
+| `TetheredNet`   | The app depends entirely on a certain instance of a network service.                         |
+| `NonFreeAssets` | The app contains non-free assets.                                                            |
+| `NonFreeDep`    | The app depends on other non-free apps, or on non-free data you must supply, such as a game. |
+| `NonFreeAdd`    | The app promotes non-free add-ons.                                                           |
+| `NoSourceSince` | The source code is no longer available.                                                      |
+| `KnownVuln`     | The app contains a known security vulnerability.                                             |
+| `NSFW`          | The app is mainly used for, or can show, content not suitable for all audiences.             |
+
+Their names and descriptions are in [conf/anti-features.yml](conf/anti-features.yml), and shown on the site's
+[anti-features page](https://repo.webosbrew.org/anti-features).
 
 ### Submit a Pull Request
 
