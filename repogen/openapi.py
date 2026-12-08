@@ -88,6 +88,14 @@ def definition(categories: List[dict]) -> dict:
                 operation['parameters'] = parameters
                 operation['responses']['404'] = {'description': 'No such package, category or page.'}
             paths[f'{prefix}/{template}'] = {'get': operation}
+    # Files shared by every pool, at the root of api/.
+    paths[f'/{apidata.ANTI_FEATURES}'] = {'get': {
+        'tags': ['shared'],
+        'operationId': 'listAntiFeatures',
+        'summary': 'Every anti-feature, in display order',
+        'responses': {'200': _json('AntiFeatureList.json', 'The names and descriptions of the keys packages use '
+                                                           'in `antiFeatures`.')},
+    }}
     return {
         'openapi': '3.1.0',
         'info': {
@@ -95,6 +103,7 @@ def definition(categories: List[dict]) -> dict:
             'version': '1.0.0',
             'description': 'Static JSON files listing the homebrew apps for LG webOS TVs. Each pool has the same '
                            'files: the main pool at the root, packages that are not open source under /non-free. '
+                           'Files shared by both pools, such as anti-features.json, are at the root. '
                            'URLs inside responses (paging, fullDescriptionUrl, category URLs) are relative to the '
                            'file they appear in.',
         },
@@ -104,6 +113,7 @@ def definition(categories: List[dict]) -> dict:
         'tags': [
             {'name': 'main', 'description': 'Open source packages.'},
             {'name': 'non-free', 'description': 'Packages that are not open source.'},
+            {'name': 'shared', 'description': 'Files shared by every pool.'},
         ],
         'paths': paths,
     }

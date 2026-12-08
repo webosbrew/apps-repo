@@ -25,6 +25,16 @@ Check each of these and comment on any that fail. Skip style nits.
 - If the PR description ticks "built with a coding agent", check that it also confirms
   testing on a real webOS TV; ask how the generated code was reviewed if nothing says so.
 
+## Anti-features
+- The pool is only about the licence. Do not ask for `non-free` because of what an app
+  connects to or needs; ask for the matching anti-feature instead.
+- Ask for `antiFeatures` with a one-line reason naming the service, data or content when the
+  app depends on a closed network service (`NonFreeNet`) or one instance of a service
+  (`TetheredNet`), ships non-free assets (`NonFreeAssets`), needs data the user must own
+  such as a bought game, or another non-free app (`NonFreeDep`), tracks the user
+  (`Tracking`), shows ads (`Ads`), or is mainly NSFW (`NSFW`). Keys are in
+  conf/anti-features.yml.
+
 ## Groups
 - An app that is another client or fork of an app in conf/groups.yml should set
   `group: <slug>` and use that group's category.

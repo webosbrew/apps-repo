@@ -15,7 +15,7 @@ from repogen.icons import obtain_icon
 log = logging.getLogger(__name__)
 
 # Bump when the cached shape or parse logic changes, to invalidate stale caches.
-_PKGINFO_CACHE_VERSION = 6
+_PKGINFO_CACHE_VERSION = 7
 _PKGINFO_CACHE_DIR = Path(__file__).parent.parent / 'cache'
 
 
@@ -273,6 +273,7 @@ def add_app_api_data(generator: StaticGenerator):
                      Path(output_path, 'apps'), host_packages, featured_packages, categories=categories)
     apidata.generate(pool_list('non-free'), Path(output_path, 'api', apidata.POOL_DIRS['non-free']),
                      categories=categories)
+    apidata.generate_anti_features(Path(output_path, 'api'), generator.settings['ANTI_FEATURES'])
     openapi.generate(Path(output_path, 'api'), categories)
 
 

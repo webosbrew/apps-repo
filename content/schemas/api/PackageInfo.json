@@ -95,6 +95,10 @@
         ]
       }
     },
+    "antiFeatures": {
+      "$ref": "../packages/PackageInfo.json#/properties/antiFeatures",
+      "description": "Anti-features of the app, mapping each key listed by anti-features.json to the reason it applies, in plain text. Absent when the package flags none."
+    },
     "featured": {
       "type": "boolean",
       "description": "True when the package is featured on the repository homepage. The key is absent for every other package."

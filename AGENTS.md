@@ -43,3 +43,26 @@ members. The groups and their leads are listed in [conf/groups.yml](conf/groups.
   that group. Ask for it in review if it is missing.
 * A submission does not choose the lead, and does not add a group to `conf/groups.yml` for its own
   app. Both are the maintainers' call.
+
+## Pools and anti-features
+
+The pool is about the code's licence and nothing else: `main` when the source is publicly available,
+including source-available licences such as CC BY-NC, and `non-free` when it is closed. Do not ask
+for `non-free` because of what an app connects to or needs.
+
+Those other concerns are anti-features, flagged in the package file with `antiFeatures`: each key
+from [conf/anti-features.yml](conf/anti-features.yml) maps to a one-line, plain-text reason. Ask
+for the matching one, with a reason naming the service, data or content, when the app:
+
+* depends on a closed network service, such as a streaming site or a third-party proxy for one:
+  `NonFreeNet`; or on one particular instance of a service: `TetheredNet`.
+* ships non-free assets, such as artwork or music it has no free licence for: `NonFreeAssets`.
+* needs non-free data the user must own and supply, such as the files of a game they bought, or
+  another non-free app: `NonFreeDep`.
+* tracks and reports the user's activity, such as analytics or crash reporting on by default:
+  `Tracking`.
+* shows advertising: `Ads`.
+* is mainly used for content not suitable for all audiences: `NSFW`.
+
+The lint reports unknown keys and empty reasons; whether a flag is missing, or its reason is
+accurate, is the reviewer's call.
