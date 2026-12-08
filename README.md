@@ -82,7 +82,7 @@ They follow [F-Droid's Anti-Features](https://f-droid.org/docs/Anti-Features/). 
 | `NonFreeAdd`    | The app promotes non-free add-ons.                                                           |
 | `NoSourceSince` | The source code is no longer available.                                                      |
 | `KnownVuln`     | The app contains a known security vulnerability.                                             |
-| `NSFW`          | The app is mainly used for, or can show, content not suitable for all audiences.             |
+| `NSFW`          | The app is mainly used for content not suitable for all audiences.                           |
 
 Their names and descriptions are in [conf/anti-features.yml](conf/anti-features.yml), and shown on the site's
 [anti-features page](https://repo.webosbrew.org/anti-features).

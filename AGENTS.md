@@ -62,7 +62,7 @@ for the matching one, with a reason naming the service, data or content, when th
 * tracks and reports the user's activity, such as analytics or crash reporting on by default:
   `Tracking`.
 * shows advertising: `Ads`.
-* is mainly used for, or can show, content not suitable for all audiences: `NSFW`.
+* is mainly used for content not suitable for all audiences: `NSFW`.
 
 The lint reports unknown keys and empty reasons; whether a flag is missing, or its reason is
 accurate, is the reviewer's call.
