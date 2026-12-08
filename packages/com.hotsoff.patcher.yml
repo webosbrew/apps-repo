@@ -1,13 +1,15 @@
 title: HotsOff
-iconUri: https://raw.githubusercontent.com/Shantil-K/HotsOff/main/hotsoffLarge.png
+iconUri: https://raw.githubusercontent.com/Shantil-K/HotsOff/main/assets/iconLarge.png
 manifestUrl: https://github.com/Shantil-K/HotsOff/releases/latest/download/com.hotsoff.patcher.manifest.json
 category: multimedia
 pool: main
+requirements:
+  webosRelease: '>=3.0'
 description: |
   # HotsOff
 
   > Patch-based ad-block layer for the stock Hotstar app on rooted LG webOS TVs.
-  > A sister project of [AmazOff](https://github.com/azoffshowy/AmazOff).
+  > Built on [OffCore](https://github.com/Shantil-K/OffCore), a fork of [AmazOff](https://github.com/azoffshowy/AmazOff).
 
   **HotsOff** patches the installed Hotstar app:
   - Remove live / match ads (requests the clean, non ad-stitched stream)
@@ -22,6 +24,7 @@ description: |
 
   - **Development stage:** early / experimental
   - **Tested on:** LG C2, webOS 25 (rooted)
+  - **Requires:** webOS 3.0 or later (the stock Hotstar app does not support older releases)
 
   ## How it works
 
