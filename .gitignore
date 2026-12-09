@@ -144,6 +144,9 @@ output/
 # Package info cache directory
 cache/
 
+# GitHub stats cache (restored and saved by CI separately from cache/)
+.stats-cache/
+
 # IDEA directory
 .idea/
 
@@ -152,3 +155,10 @@ cache/
 .pydevproject
 .settings/
 /.mcp.json
+
+# Local scratch space (review checkouts, test builds)
+/tmp/
+
+# Claude Code: agent worktrees and personal settings (shared .claude/settings.json stays trackable)
+/.claude/worktrees/
+/.claude/settings.local.json

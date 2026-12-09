@@ -24,6 +24,11 @@
     "category": {
       "$ref": "Category.json"
     },
+    "group": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Slug of a group in conf/groups.yml, for an app that is one of several look-alikes (such as Jellyfin clients). The site shows a group as one tile that unfolds to its members"
+    },
     "description": {
       "type": "string",
       "description": "Markdown/HTML formatted description"
@@ -31,7 +36,7 @@
     "shortDescription": {
       "type": "string",
       "maxLength": 80,
-      "description": "Short one-line tagline shown on the app card and detail header. Overrides the package manifest's appDescription."
+      "description": "Short one-line tagline shown on the app card and detail header, and as shortDescription in the API. Overrides the package manifest's appDescription; set it when that is missing or longer than 80 characters."
     },
     "detailIconUri": {
       "type": "string",
@@ -99,6 +104,21 @@
           "description": "Non-free pool - Can be closed-source"
         }
       ]
+    },
+    "antiFeatures": {
+      "type": "object",
+      "description": "Anti-features of the app: things a user may want to know before installing it, other than its licence. Maps the key of each anti-feature in conf/anti-features.yml to the reason it applies to this app, in plain text",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "AntiFeature.json"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "\\S",
+        "description": "Why the anti-feature applies to this app, in plain text"
+      }
     },
     "funding": {
       "type": "object",
