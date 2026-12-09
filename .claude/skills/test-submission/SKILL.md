@@ -51,6 +51,11 @@ the user asks for one for this test.
 > `beanjar elements` to read the screen (look at every screenshot you rely on), `beanjar remote press KEY`
 > (needs `beanjar vnc start`, pick a free `--port`; stop it at the end).
 >
+> For a home screen, launcher or dock: check the installed appinfo declares `"appCategory": ["home"]`;
+> install Home Chooser (packages/org.webosbrew.homechooser.yml), open it once, install the launcher,
+> select it there and press Home; uninstall the launcher and check Home goes back to LG Home. With Home
+> Chooser installed the launcher must not take over Home itself. Report it as "Home Chooser compatibility".
+>
 > Run the VM in mode=mitm (`beanjar mitm --help`) and keep its traffic inspector's flows for the whole
 > walkthrough; clear them before the first launch so they start there.
 >
