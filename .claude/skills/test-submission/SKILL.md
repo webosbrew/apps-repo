@@ -17,6 +17,10 @@ the user asks for one for this test.
    `type` (web/native/qml), `requiredPermissions`, `appCategory`, window type, services. Run nothing from
    it on this PC. This tells you what to look at; note what is special for this app (root, a service,
    video, a dependency on another homebrew app).
+   For an IPTV, torrent or other streaming app, also search the IPK and its source for built-in sources:
+   playlist or M3U URLs, Xtream/portal hosts, torrent indexers, trackers or scraper endpoints, add-on
+   lists. Bundling or pointing to pirate sources breaks the README's no-piracy rule; the user must add
+   their own sources.
 3. Pick VMs from `beanjar list` (Off, empty REASON; `hbchannel@…` in VERSIONS if the app needs root or
    Homebrew Channel):
    - **always** one at the minimum declared release (`>=5.0` → a webOS 5 VM; read
@@ -47,6 +51,9 @@ the user asks for one for this test.
 > `beanjar elements` to read the screen (look at every screenshot you rely on), `beanjar remote press KEY`
 > (needs `beanjar vnc start`, pick a free `--port`; stop it at the end).
 >
+> Run the VM in mode=mitm (`beanjar mitm --help`) and keep its traffic inspector's flows for the whole
+> walkthrough; clear them before the first launch so they start there.
+>
 > Walk through:
 > 1. Install (record the version installed and `/etc/starfish-release`). Launch from the app list.
 > 2. First screen renders; no blank page, broken layout or focus trap. Capture errors (journal/PmLog, the
@@ -54,13 +61,21 @@ the user asks for one for this test.
 > 3. The main features the package description promises, with the remote only. For video, a short play.
 > 4. Back and Home behave sensibly; the app can be left and relaunched.
 > 5. Anything it changes on the system (services, init.d, mounts, settings): survives a reboot
->    (`stop`/`start`) if it should, and doesn't break the TV.
-> 6. Uninstall; check what is left behind (`/var/lib/webosbrew`, init.d links, mounts, files in /tmp or
->    /media/developer) and that the TV is as before.
+>    (`stop`/`start`) if it should, and doesn't break the TV. An init.d entry should be a symlink to a
+>    script in the app's own dir, not a copy. Time the script at boot: it must never block for long (that
+>    can trip Homebrew Channel's failsafe mode), so anything slow has to run in the background.
+> 6. Uninstall; check what is left behind (`/var/lib/webosbrew`, init.d links, mounts, running processes,
+>    files in /tmp or /media/developer) and that the TV is as before. For each leftover, check whether it
+>    causes a problem (a dangling init.d link at the next boot, a mount over deleted files, a daemon still
+>    running, a patch still applied), reboot to see it, and say so: a leftover that causes problems is a
+>    finding the submitter must fix.
+> 7. Network: from the traffic inspector, list every host the app contacted, with what for (verified from
+>    the requests, or inferred), and whether it happened before the user agreed to anything. Note
+>    analytics, crash reporting, remote code and third-party services.
 >
 > Keep the screenshots you cite in `/tmp/<app>-<vm>.shots/` (don't delete them). One-line progress note at
 > each milestone. Final report: VM, firmware, webOS version, each step's result with evidence (screenshot
-> paths, log lines and errors verbatim), what's verified vs inferred, anything not tested and why, and
+> paths, log lines and errors verbatim), the host list from step 7, what's verified vs inferred, anything not tested and why, and
 > cleanup (app removed, VM Off, reason cleared).
 
 ## 3. Judge and report (main session)
@@ -69,5 +84,7 @@ the user asks for one for this test.
   before passing a finding on.
 - Report per app: works / doesn't, per release tested, then problems with the evidence, and the fix
   for the submitter when it's clear. Say which releases were not tested.
+- Always give the user the hosts the app contacts, and any leftover after uninstall with whether it
+  causes problems.
 - Check `beanjar list` afterwards: every VM used is Off with no reason.
 - Don't comment on the PR without the user's OK.
