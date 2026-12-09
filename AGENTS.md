@@ -44,6 +44,26 @@ members. The groups and their leads are listed in [conf/groups.yml](conf/groups.
 * A submission does not choose the lead, and does not add a group to `conf/groups.yml` for its own
   app. Both are the maintainers' call.
 
+## Pirate sources
+
+IPTV, torrent and other streaming apps must not ship or point to pirate sources: built-in
+playlists, portal or Xtream hosts, torrent indexers, trackers, scrapers or add-on lists that lead
+to them. The user adds their own sources. This is the README's no-piracy rule applied to what
+the app contains, so check the package and its source, not only the description.
+
+## Changes to the TV
+
+Apps that change the system, usually with root through Homebrew Channel, need extra care:
+
+* A boot hook in `/var/lib/webosbrew/init.d` should be a symlink to a script in the app's own
+  directory, not a copy, so it goes away with the app.
+* A boot script must return quickly. One that blocks for long can trip Homebrew Channel's failsafe
+  mode; anything slow has to run in the background.
+* After uninstall, check what is left: init.d links, mounts, running processes, patched files,
+  data outside the app's directory. A leftover is only acceptable if it causes no problem; one
+  that does, such as a dangling boot link, a mount over deleted files, a daemon still running or a
+  patch still applied, must be fixed before the app is listed.
+
 ## Pools and anti-features
 
 The pool is about the code's licence and nothing else: `main` when the source is publicly available,

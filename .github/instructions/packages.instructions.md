@@ -19,11 +19,22 @@ Check each of these and comment on any that fail. Skip style nits.
 
 ## Content rules
 - No piracy, DRM circumvention or unlicensed IPTV. Only legal IPTV services.
+- IPTV, torrent and other streaming apps must not ship or point to pirate sources:
+  built-in playlists, portal or Xtream hosts, torrent indexers, trackers or scrapers.
+  The user adds their own sources.
 - A port of another project must follow that project's licence.
 - `pool: main` means the source is publicly available; closed source must be `non-free`.
   Source-available licences (e.g. CC BY-NC) are acceptable in `main`.
 - If the PR description ticks "built with a coding agent", check that it also confirms
   testing on a real webOS TV; ask how the generated code was reviewed if nothing says so.
+
+## Changes to the TV
+- An init.d boot entry should be a symlink to a script in the app's own directory, not a
+  copy. The script must return quickly and run anything slow in the background: a boot
+  script that blocks for long can trip Homebrew Channel's failsafe mode.
+- Ask what is left after uninstall (init.d links, mounts, running processes, files outside
+  the app's directory). A leftover that causes a problem, such as a dangling boot link, a
+  mount over deleted files or a patch still applied, must be fixed.
 
 ## Anti-features
 - The pool is only about the licence. Do not ask for `non-free` because of what an app
