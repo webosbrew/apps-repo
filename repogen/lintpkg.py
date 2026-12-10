@@ -11,8 +11,9 @@ import yaml
 from markdown import Markdown
 from markdown.treeprocessors import Treeprocessor
 
-from repogen import pkg_info, report, screenshots, validators
+from repogen import conf, pkg_info, report, screenshots, validators
 from repogen.common import EXIT_OK, EXIT_PACKAGE_PROBLEM, EXIT_TOOL_PROBLEM
+from repogen.mdext import ListAfterParagraphExtension
 from repogen.pkg_info import PackageInfo
 
 
@@ -24,6 +25,8 @@ _LICENSE_HELP = ('`pool: main` declares the app as open source, so its source re
 # A 130x130 icon does not need more than this. Anything larger is a mistake, or an
 # attempt to hand the site and the PR comment something other than an icon.
 _ICON_SIZE_LIMIT = 512 * 1024
+# The schema's maxLength for an anti-feature's reason.
+_ANTI_FEATURE_REASON_LIMIT = 200
 
 
 def _manifest_of(info: PackageInfo) -> Optional[dict]:
@@ -195,6 +198,42 @@ class PackageInfoLinter:
         errors.append(message)
 
     @staticmethod
+    def _check_id_segments(info: PackageInfo, new_package: bool, errors: List[str], warnings: List[str]):
+        """A package id needs at least three dot-separated segments (`com.example.app`).
+
+        webOS OSE and LuneOS refuse to install an app whose id has fewer.
+        Like the namespace rule, only new packages fail: renaming a listed one would
+        orphan every TV that has it installed."""
+        pkgid = info.get('id', '')
+        if not pkgid or len(pkgid.split('.')) >= 3:
+            return
+        message = (f'`{pkgid}` has fewer than three segments. Package ids need at least three, '
+                   f'e.g. `com.github.<username>.<app>`: webOS OSE and LuneOS refuse to install apps with shorter ids.')
+        if not new_package:
+            warnings.append(message + ' It predates this rule, so it keeps the id it is already installed under.')
+            return
+        errors.append(message + ' The id must be changed in the app itself (appinfo.json) and its manifest, '
+                                'not just in this file.')
+
+    @staticmethod
+    def _check_short_description(info: PackageInfo, warnings: List[str]):
+        """The site and the API show `shortDescription`, falling back to the manifest's
+        `appDescription`. Without either the app has no tagline; with only a long
+        appDescription it overflows the card. The schema caps shortDescription at 80."""
+        if info.get('shortDescription'):
+            return
+        manifest = _manifest_of(info)
+        if manifest is None:
+            return
+        app_description = (manifest.get('appDescription') or '').strip()
+        if not app_description:
+            warnings.append('No short description: the manifest has no `appDescription`. Add a one-line '
+                            '`shortDescription` (at most 80 characters).')
+        elif len(app_description) > 80 or '\n' in app_description:
+            warnings.append(f'The manifest\'s `appDescription` is {len(app_description)} characters, too long for '
+                            f'the app card. Add a one-line `shortDescription` (at most 80 characters) to show instead.')
+
+    @staticmethod
     def _check_screenshots(info: PackageInfo, warnings: List[str]):
         """Screenshots are suggested, not required, so their absence is only a warning.
 
@@ -236,6 +275,59 @@ class PackageInfoLinter:
                     self.errors.append('Use HTTPS URL for %s' % report.as_code(src))
             return None
 
+    @staticmethod
+    def _check_group(info: PackageInfo, errors: List[str]):
+        """A `group` must name a group in conf/groups.yml, and a package joins a group in
+        the category its lead is in. The site build checks the whole catalogue; this
+        catches a submission's mistake in its own PR."""
+        slug = info.get('group', None)
+        if slug is None:
+            return
+        group = next((g for g in conf.groups() if g['slug'] == slug), None)
+        if group is None:
+            errors.append(f'`group: {slug}` is not a group in conf/groups.yml. Use an existing group, '
+                          f'or leave `group` out and ask the maintainers to add one.')
+            return
+        lead_file = Path(__file__, '..', '..', 'packages', f'{group["lead"]}.yml').resolve()
+        if group['lead'] == info.get('id') or not lead_file.is_file():
+            return
+        with lead_file.open(encoding='utf-8') as f:
+            lead_category = (yaml.safe_load(f) or {}).get('category')
+        if lead_category and info.get('category') != lead_category:
+            errors.append(f'Group `{slug}` is in category `{lead_category}`; set `category: {lead_category}` '
+                          f'to join it.')
+
+    @staticmethod
+    def _check_anti_features(info: PackageInfo, errors: List[str]):
+        """`antiFeatures` maps keys from conf/anti-features.yml to a plain-text reason.
+
+        The schema enforces the same, but says it in schema terms: an unknown key comes
+        out as a list of every allowed one, an empty reason as a length. The schema's
+        messages about this field are left out of the report, and these stand instead."""
+        if 'antiFeatures' not in info:
+            return
+        flags = info['antiFeatures']
+        if not isinstance(flags, dict):
+            errors.append('`antiFeatures` must be a mapping of anti-feature to reason, e.g. '
+                          '`NonFreeNet: Streams from example.com, a closed service.`')
+            return
+        if not flags:
+            errors.append('`antiFeatures` is empty. Leave it out when none apply.')
+            return
+        known = [a['key'] for a in conf.anti_features()]
+        for key, reason in flags.items():
+            if key not in known:
+                errors.append(f'{report.as_code(key)} is not an anti-feature. Use one of '
+                              f'{", ".join(f"`{k}`" for k in known)}, as listed in conf/anti-features.yml.')
+                continue
+            if not isinstance(reason, str) or not reason.strip():
+                errors.append(f'Anti-feature `{key}` needs a reason: one line saying why it applies '
+                              f'to this app, e.g. which service or data it depends on.')
+            elif len(reason) > _ANTI_FEATURE_REASON_LIMIT:
+                errors.append(f'The reason for anti-feature `{key}` is {len(reason)} characters; keep it to '
+                              f'one line of at most {_ANTI_FEATURE_REASON_LIMIT}, and put details in the '
+                              f'description.')
+
     def lint(self, info: PackageInfo, new_package: bool = False,
              skipped: Optional[List[str]] = None) -> Tuple[List[str], List[str]]:
         """Lint `info`. `new_package` marks a package being added by this change, which
@@ -273,14 +365,21 @@ class PackageInfoLinter:
 
         # Process manifest
         self._check_id_namespace(info, new_package, errors, warnings, skipped)
+        self._check_id_segments(info, new_package, errors, warnings)
 
         self._check_source_license(info, errors, warnings, skipped)
 
         self._check_screenshots(info, warnings)
 
+        self._check_short_description(info, warnings)
+
+        self._check_group(info, errors)
+
+        self._check_anti_features(info, errors)
+
         description = info.get('description', '')
         if isinstance(description, str):
-            mk = Markdown()
+            mk = Markdown(extensions=[ListAfterParagraphExtension()])
             # patch in the customized image pattern matcher with url checking
             mk.treeprocessors.register(
                 self.ImageProcessor(errors), 'image_link', 1)
@@ -361,8 +460,12 @@ if __name__ == '__main__':
         pkg_info.validate_registry(lint_registry)
     except validators.SchemaValidationError as e:
         # The messages quote the offending values, which are the submitter's.
-        lint_errors.extend(report.as_markdown(message) for message in e.errors)
-    schema_failed = bool(lint_errors)
+        # antiFeatures has a rule of its own in stage D, which says the same in plainer words.
+        lint_errors.extend(report.as_markdown(message) for message in e.errors
+                           if message.split(':', 1)[0].split('/')[0] != 'antiFeatures')
+        schema_failed = True
+    else:
+        schema_failed = False
 
     # Stage C: resolve the package, which fetches the manifest over the network.
     lint_pkginfo: Optional[PackageInfo] = None
@@ -392,7 +495,7 @@ if __name__ == '__main__':
         # inventing a second complaint about a value the earlier stages already covered.
         registry = lint_registry if isinstance(lint_registry, dict) else {}
         partial: dict = {'id': lint_pkgid}
-        for field in ('title', 'iconUri', 'pool', 'description', 'screenshots'):
+        for field in ('title', 'iconUri', 'pool', 'description', 'screenshots', 'antiFeatures'):
             if field in registry:
                 partial[field] = registry[field]
         # Deliberately partial; every rule copes with missing keys.
