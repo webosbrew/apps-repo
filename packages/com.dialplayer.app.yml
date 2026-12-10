@@ -5,6 +5,9 @@ category: multimedia
 pool: non-free
 requirements:
   webosRelease: '>=3.0'
+antiFeatures:
+  NonFreeNet: Downloads its player code from webos.dialplayer.com at every start, so it needs the developer's server to run.
+  Tracking: Sends usage analytics with the TV model and webOS version to z.dialplayer.com from first launch, before the Terms are accepted.
 description: |
   # Dial Player
 
