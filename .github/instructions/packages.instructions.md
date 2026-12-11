@@ -5,6 +5,22 @@ applyTo: "packages/**"
 
 Check each of these and comment on any that fail. Skip style nits.
 
+## Scope
+- Check that the app works on the releases it declares, doesn't harm the TV or the user, and
+  doesn't itself deliver pirated or adult content. Don't comment on taste, usefulness, design
+  or code style.
+- Copyrighted material inside a package is the maintainers' call: mention it, don't ask for
+  changes.
+
+## Declared releases
+- `requirements.webosRelease` must be the oldest release the app runs on. Flag web features
+  newer than that release's Chrome (38 on webOS 3, 53 on 4, 68 on 5, 79 on 6, 87 on 7.x), such
+  as module scripts from `file://`, module workers, `Array.prototype.flat`, `globalThis`, CSS
+  `aspect-ratio` or `@layer`; Node.js syntax newer than the service runtime (0.12 on webOS 4,
+  8 on webOS 5); and native binaries built for ARMv8 or GLES 3 below webOS 4.5.
+- An unsupported feature should show a message, not a blank page, a silent exit or a false status.
+- Every function must work with the remote's arrows and OK, not only the pointer.
+
 ## Package ID
 - The file name (without .yml) is the package ID and must equal the `id` in the app's manifest.
 - The ID must be reverse-DNS under a domain the submitter owns, or `com.github.<user>.*` /
@@ -38,6 +54,13 @@ Check each of these and comment on any that fail. Skip style nits.
 - An init.d boot entry should be a symlink to a script in the app's own directory, not a
   copy. The script must return quickly and run anything slow in the background: a boot
   script that blocks for long can trip Homebrew Channel's failsafe mode.
+- Root changes, boot hooks and patches only after the user asks for them, not on first launch;
+  patchers refuse cleanly on unsupported firmware; there is a way to undo the change.
+- Boot hooks must not assume devices are ready at boot; waiting or retrying runs in the background.
+- A server on the TV runs only while needed, without root, behind pairing with a code shown on
+  the TV, without `Access-Control-Allow-Origin: *`, and with size-limited uploads.
+- No self-updating: an app must not download and install code or packages itself, especially as
+  root. Updates come through the repository.
 - Ask what is left after uninstall (init.d links, mounts, running processes, files outside
   the app's directory). A leftover that causes a problem, such as a dangling boot link, a
   mount over deleted files or a patch still applied, must be fixed.
