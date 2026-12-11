@@ -32,6 +32,8 @@ description: |
 
   Source code (MIT): https://github.com/zeronex98/Cast-Receiver-for-webOS-TV
 
+shortDescription: DLNA/UPnP cast receiver for webOS TVs, with phone remote and WiFi QR
+
 screenshots:
   - url: https://raw.githubusercontent.com/zeronex98/Cast-Receiver-for-webOS-TV/main/docs/screenshots/idle.png
     caption: Idle guide with WiFi-join and remote QR codes
