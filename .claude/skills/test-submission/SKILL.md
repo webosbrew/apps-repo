@@ -78,6 +78,10 @@ the user asks for one for this test.
 >    the requests, or inferred), and whether it happened before the user agreed to anything. Note
 >    analytics, crash reporting, remote code and third-party services.
 >
+> If LG's crash dialog appears (a WebAppMgr or other system crash), copy `/var/log/reports/librdx/*.gz` and
+> `/var/log/messages` out of the VM with `beanjar shell` before stopping it: the reports live in RAM and
+> are lost when the VM stops. Note the paths in the report.
+>
 > Keep the screenshots you cite in `/tmp/<app>-<vm>.shots/` (don't delete them). One-line progress note at
 > each milestone. Final report: VM, firmware, webOS version, each step's result with evidence (screenshot
 > paths, log lines and errors verbatim), the host list from step 7, what's verified vs inferred, anything not tested and why, and
