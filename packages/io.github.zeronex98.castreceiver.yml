@@ -1,6 +1,6 @@
 title: Cast Receiver (投屏助手)
 iconUri: https://raw.githubusercontent.com/zeronex98/Cast-Receiver-for-webOS-TV/main/app/largeIcon.png
-manifestUrl: https://github.com/zeronex98/Cast-Receiver-for-webOS-TV/releases/latest/download/com.castreceiver.tv.manifest.json
+manifestUrl: https://github.com/zeronex98/Cast-Receiver-for-webOS-TV/releases/latest/download/io.github.zeronex98.castreceiver.manifest.json
 category: multimedia
 pool: main
 description: |
