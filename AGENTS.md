@@ -7,6 +7,38 @@ GitHub Copilot code review reads this file, and also the shorter checklist in
 [.github/instructions/packages.instructions.md](.github/instructions/packages.instructions.md), which it
 applies to changes under `packages/`. Keep the two in step when a rule changes.
 
+## Scope of review
+
+Review checks three things: the app works as described on the releases it declares, it does not
+harm the TV or the user, and it does not itself deliver pirated or adult content. Do not judge an
+app's taste, usefulness, design or code style.
+
+Copyrighted material inside a package, such as game data or artwork from an original product, is
+left to the maintainers to decide for each submission. Many restoration and preservation projects
+are in this position. Mention it if you see it, but don't request changes for it.
+
+## Declared releases must work
+
+`requirements.webosRelease` must be the oldest release the app actually runs on. Check the app
+against that release's engines, not only a current TV:
+
+* Web apps: webOS 3 runs Chrome 38, webOS 4 Chrome 53, webOS 5 Chrome 68, webOS 6 Chrome 79 and
+  webOS 22 (7.x) Chrome 87. Common failures are `<script type="module">` loaded from `file://`
+  (fails up to webOS 5), module workers, `Array.prototype.flat`, `globalThis`, and CSS
+  `aspect-ratio` or `@layer` (missing up to 7.x).
+* JS services run on the system's Node.js: 0.12 on webOS 4 and 8 on webOS 5. Newer syntax or APIs,
+  such as `0o` literals, `Object.assign` or newer `fs` options, crash the service at start.
+* Native apps: webOS 4.5 and newer run on ARMv8, older releases on ARMv7, and the GLES version
+  differs by chip. The binary's CPU flags and the GL version it asks for must fit the floor.
+
+When a feature can't work on some release, the app should say so on screen. A blank page, a silent
+exit or a status the app doesn't have ("running" when it isn't) is a bug.
+
+## Remote control
+
+Every function must be reachable with the remote's arrow keys and OK. Controls that only respond to
+the pointer, or text fields that only open the keyboard on a pointer click, are bugs.
+
 ## Package ID
 
 A package's ID (the `id` in its `appinfo.json`, and the name of its file in `packages/`) must be
@@ -71,6 +103,20 @@ Apps that change the system, usually with root through Homebrew Channel, need ex
   directory, not a copy, so it goes away with the app.
 * A boot script must return quickly. One that blocks for long can trip Homebrew Channel's failsafe
   mode; anything slow has to run in the background.
+* Root changes, boot hooks and patches to the system or to other apps are applied only after the
+  user asks for them, not on first launch.
+* A patcher checks that it is on a supported firmware or target before changing anything, and
+  otherwise refuses with a clear message, with its controls disabled.
+* The app offers a way to undo what it changed, and an "uninstall" inside the app really removes it.
+* A boot hook must not assume devices or services are ready at boot; anything that waits or
+  retries runs in the background.
+* A server the app runs on the TV, such as a phone pairing page, an upload endpoint or a remote
+  API, should run only while it is needed, run without root, and accept requests only after
+  pairing with a code shown on the TV. It must not send `Access-Control-Allow-Origin: *`, and
+  uploads must be size-limited.
+* An app must not download and install code or packages by itself, least of all as root: updates
+  come through this repository and Homebrew Channel. A web app that loads its code from the
+  developer's server is allowed, flagged `NonFreeNet`, but installing executables is not.
 * After uninstall, check what is left: init.d links, mounts, running processes, patched files,
   data outside the app's directory. A leftover is only acceptable if it causes no problem; one
   that does, such as a dangling boot link, a mount over deleted files, a daemon still running or a
