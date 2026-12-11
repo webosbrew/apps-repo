@@ -61,12 +61,17 @@ the user asks for one for this test.
 >
 > Walk through:
 > 1. Install (record the version installed and `/etc/starfish-release`). Launch from the app list.
-> 2. First screen renders; no blank page, broken layout or focus trap. Capture errors (journal/PmLog, the
+> 2. On the floor VM especially: features newer than that release's engine (see AGENTS.md "Declared
+>    releases must work") show up as blank pages, crashed services or silent exits; record them.
+>    First screen renders; no blank page, broken layout or focus trap. Capture errors (journal/PmLog, the
 >    web inspector for web apps).
-> 3. The main features the package description promises, with the remote only. For video, a short play.
+> 3. The main features the package description promises, with the remote only (arrows and OK; a
+>    pointer-only control is a finding). For video, a short play.
 > 4. Back and Home behave sensibly; the app can be left and relaunched.
 > 5. Anything it changes on the system (services, init.d, mounts, settings): survives a reboot
->    (`stop`/`start`) if it should, and doesn't break the TV. An init.d entry should be a symlink to a
+>    (`stop`/`start`) if it should, and doesn't break the TV. Note whether each change was applied only
+>    after you asked for it, whether the app can undo it, and any server it opens on the network:
+>    root or not, address, pairing, CORS headers, upload limits, and whether it closes when unused. An init.d entry should be a symlink to a
 >    script in the app's own dir, not a copy. Time the script at boot: it must never block for long (that
 >    can trip Homebrew Channel's failsafe mode), so anything slow has to run in the background.
 > 6. Uninstall; check what is left behind (`/var/lib/webosbrew`, init.d links, mounts, running processes,
