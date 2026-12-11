@@ -41,7 +41,8 @@ def generate(packages: List[PackageInfo], output_path: Path, siteurl: str):
     # The index and the app list change whenever any package does.
     newest = max(modified.values(), default=None)
 
-    entries = [_entry(f'{base}/', newest), _entry(f'{base}/apps/', newest), _entry(f'{base}/submit')]
+    entries = [_entry(f'{base}/', newest), _entry(f'{base}/apps/', newest), _entry(f'{base}/submit'),
+               _entry(f'{base}/anti-features')]
     entries += [_entry(f'{base}/apps/{pkg_id}/', pkg_modified)
                 for pkg_id, pkg_modified in sorted(modified.items())]
 

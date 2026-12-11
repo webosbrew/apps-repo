@@ -103,6 +103,7 @@ FOOTER_SECTIONS = [
     {'title': 'Resources', 'links': [
         {'text': 'Develop', 'href': 'https://www.webosbrew.org/develop'},
         {'text': 'Submit an App', 'href': '/submit'},
+        {'text': 'Anti-features', 'href': '/anti-features'},
     ]},
     {'title': 'Links', 'links': [
         {'text': 'webosbrew', 'href': 'https://github.com/webosbrew/', 'icon': 'bi-github'},
@@ -115,6 +116,8 @@ FOOTER_SECTIONS = [
 APP_CATEGORIES = repogen.conf.categories()
 FEATURED_APPS = repogen.conf.home().get('featured', [])
 APP_GROUPS = repogen.conf.groups()
+# Named and described here; packages flag them with `antiFeatures`.
+ANTI_FEATURES = repogen.conf.anti_features()
 
 # Following packages will have their IPKs downloaded and hosted on the site
 HOST_PACKAGES: set[str] = {

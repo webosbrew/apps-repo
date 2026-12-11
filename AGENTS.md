@@ -43,3 +43,46 @@ members. The groups and their leads are listed in [conf/groups.yml](conf/groups.
   that group. Ask for it in review if it is missing.
 * A submission does not choose the lead, and does not add a group to `conf/groups.yml` for its own
   app. Both are the maintainers' call.
+
+## Pirate sources
+
+IPTV, torrent and other streaming apps must not ship or point to pirate sources: built-in
+playlists, portal or Xtream hosts, torrent indexers, trackers, scrapers or add-on lists that lead
+to them. The user adds their own sources. This is the README's no-piracy rule applied to what
+the app contains, so check the package and its source, not only the description.
+
+## Changes to the TV
+
+Apps that change the system, usually with root through Homebrew Channel, need extra care:
+
+* A boot hook in `/var/lib/webosbrew/init.d` should be a symlink to a script in the app's own
+  directory, not a copy, so it goes away with the app.
+* A boot script must return quickly. One that blocks for long can trip Homebrew Channel's failsafe
+  mode; anything slow has to run in the background.
+* After uninstall, check what is left: init.d links, mounts, running processes, patched files,
+  data outside the app's directory. A leftover is only acceptable if it causes no problem; one
+  that does, such as a dangling boot link, a mount over deleted files, a daemon still running or a
+  patch still applied, must be fixed before the app is listed.
+
+## Pools and anti-features
+
+The pool is about the code's licence and nothing else: `main` when the source is publicly available,
+including source-available licences such as CC BY-NC, and `non-free` when it is closed. Do not ask
+for `non-free` because of what an app connects to or needs.
+
+Those other concerns are anti-features, flagged in the package file with `antiFeatures`: each key
+from [conf/anti-features.yml](conf/anti-features.yml) maps to a one-line, plain-text reason. Ask
+for the matching one, with a reason naming the service, data or content, when the app:
+
+* depends on a closed network service, such as a streaming site or a third-party proxy for one:
+  `NonFreeNet`; or on one particular instance of a service: `TetheredNet`.
+* ships non-free assets, such as artwork or music it has no free licence for: `NonFreeAssets`.
+* needs non-free data the user must own and supply, such as the files of a game they bought, or
+  another non-free app: `NonFreeDep`.
+* tracks and reports the user's activity, such as analytics or crash reporting on by default:
+  `Tracking`.
+* shows advertising: `Ads`.
+* is mainly used for content not suitable for all audiences: `NSFW`.
+
+The lint reports unknown keys and empty reasons; whether a flag is missing, or its reason is
+accurate, is the reviewer's call.

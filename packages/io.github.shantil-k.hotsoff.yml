@@ -1,0 +1,47 @@
+title: HotsOff
+iconUri: https://raw.githubusercontent.com/Shantil-K/HotsOff/main/assets/iconLarge.png
+manifestUrl: https://github.com/Shantil-K/HotsOff/releases/latest/download/io.github.shantil-k.hotsoff.manifest.json
+category: multimedia
+pool: main
+requirements:
+  webosRelease: '>=3.0'
+description: |
+  # HotsOff
+
+  > Patch-based ad-block layer for the stock Hotstar app on rooted LG webOS TVs.
+  > Built on [OffCore](https://github.com/Shantil-K/OffCore), a fork of [AmazOff](https://github.com/azoffshowy/AmazOff).
+
+  **HotsOff** patches the installed Hotstar app:
+  - Remove live / match ads (requests the clean, non ad-stitched stream)
+  - Remove pre-rolls, mid-rolls and the ads shown under the player when paused
+  - Remove the "Upgrade" / "Subscribe" button and subscription nudges
+  - Suppress third-party telemetry (Coralogix, Google Tag Manager, Moat, Firebase logging)
+
+  Because the stock app itself is patched, every launch path opens the ad-free version.
+  HotsOff does not touch DRM, subscriptions or premium content.
+
+  ## Status
+
+  - **Development stage:** early / experimental
+  - **Tested on:** LG C2, webOS 25 (rooted)
+  - **Requires:** webOS 3.0 or later (the stock Hotstar app does not support older releases)
+
+  ## How it works
+
+  The Hotstar webOS app is a thin launcher for `livingroom.hotstar.com`. HotsOff places a
+  WebAppManager user script (`webOSUserScripts/userScript.js`) in the installed Hotstar app
+  folder, which removes ad data from the app's network traffic. **Stop Service** removes it again;
+  with **Autostart** on it comes back at the next boot, so turn Autostart off too to keep it removed.
+
+  ## Usage
+
+  1. Launch **HotsOff**
+  2. Press **Start Service**
+  3. **Recommended:** enable **Autostart** so the patch is re-applied at every boot (Autostart runs only
+     at boot: after a Hotstar update, reboot the TV or press **Start Service** again)
+  4. **Launch Hotstar**: a "HotsOff loaded" toast confirms the patch
+
+  If something goes wrong, check the **Details** page log.
+screenshots:
+  - url: https://raw.githubusercontent.com/Shantil-K/HotsOff/main/Screenshot.png
+    caption: HotsOff main screen
