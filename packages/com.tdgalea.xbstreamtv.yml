@@ -1,12 +1,11 @@
 title: xbStreamTV
-  iconUri: https://raw.githubusercontent.com/TDGalea/xbStreamTV/main/webos/app/icon_large.png
-  manifestUrl: https://github.com/TDGalea/xbStreamTV/releases/latest/download/com.tdgalea.xbstreamtv.manifest.json
-  category: game
-  pool: main
-  antiFeatures:
-    NonFreeNet: Needs a Microsoft account and Xbox network services to sign in and start a stream.
-  description: Stream your Xbox One or Series S/X to your TV over your home network, in the spirit of
-    [Greenlight](https://github.com/unknownskl/greenlight) and [Moonlight-TV](https://github.com/mariotaku/moonlight-tv)
+iconUri: https://raw.githubusercontent.com/TDGalea/xbStreamTV/main/webos/app/icon_large.png
+manifestUrl: https://github.com/TDGalea/xbStreamTV/releases/latest/download/com.tdgalea.xbstreamtv.manifest.json
+category: game
+pool: main
+antiFeatures:
+  NonFreeNet: Needs a Microsoft account and Xbox network services to sign in and start a stream.
+description: Stream your Xbox One or Series S/X to your TV over your home network. Based on [Greenlight](https://github.com/unknownskl/greenlight) and [Moonlight-TV](https://github.com/mariotaku/moonlight-tv).
 
     ## Features
 
