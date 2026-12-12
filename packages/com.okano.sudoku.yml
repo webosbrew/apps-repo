@@ -3,10 +3,14 @@ iconUri: https://github.com/nerezo/webos-sudoku/raw/main/app/icon.png
 manifestUrl: https://github.com/nerezo/webos-sudoku/releases/latest/download/com.okano.sudoku.manifest.json
 category: game
 pool: main
+screenshots:
+  - https://github.com/nerezo/webos-sudoku/raw/main/docs/screenshot-1.jpg
 description: |
   A tiny, dependency-free Sudoku game for LG webOS TVs. Pure HTML/CSS/JS,
-  roughly 6 KB, no network access, no ads, no tracking. Works with a Magic
+  roughly 8 KB, no network access, no ads, no tracking. Works with a Magic
   Remote (pointer clicks) or a classic D-pad remote (arrow keys + number
   keys), and runs on old webOS 3.x Chromium engines as well as modern ones.
+  Supports five languages (Turkish, English, German, French, Spanish) and
+  five color themes.
 
   Source: https://github.com/nerezo/webos-sudoku
