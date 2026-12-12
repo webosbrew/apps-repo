@@ -3,6 +3,7 @@ iconUri: https://github.com/nerezo/webos-sudoku/raw/main/app/icon.png
 manifestUrl: https://github.com/nerezo/webos-sudoku/releases/latest/download/com.okano.sudoku.manifest.json
 category: game
 pool: main
+shortDescription: Tiny Sudoku for webOS TVs: 5 languages, 5 color themes.
 screenshots:
   - https://github.com/nerezo/webos-sudoku/raw/main/docs/screenshot-1.jpg
 description: |
