@@ -1,0 +1,25 @@
+title: xbStreamTV
+  iconUri: https://raw.githubusercontent.com/TDGalea/xbStreamTV/main/webos/app/icon_large.png
+  manifestUrl: https://github.com/TDGalea/xbStreamTV/releases/latest/download/com.tdgalea.xbstreamtv.manifest.json
+  category: game
+  pool: main
+  antiFeatures:
+    NonFreeNet: Needs a Microsoft account and Xbox network services to sign in and start a stream.
+  description: Stream your Xbox One or Series S/X to your TV over your home network, in the spirit of
+    [Greenlight](https://github.com/unknownskl/greenlight) and [Moonlight-TV](https://github.com/mariotaku/moonlight-tv)
+
+    ## Features
+
+    - Sign in on the TV with a QR code (or a code at https://microsoft.com/link)
+    - 1080p60 H.264 through the TV's hardware decoder, with low-latency audio
+    - The TV remote works as a controller; controllers paired to the Xbox work as normal
+    - Bitrate cap and audio buffer settings
+
+    ## Requirements
+
+    - An Xbox One or Series S/X with Remote features enabled
+    - Tested on webOS 4.10; newer versions should work but are not yet confirmed
+
+    ## Source code
+
+    [GitHub](https://github.com/TDGalea/xbStreamTV) - MIT License
