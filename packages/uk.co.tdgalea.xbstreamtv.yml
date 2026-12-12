@@ -1,6 +1,6 @@
 title: xbStreamTV
 iconUri: https://raw.githubusercontent.com/TDGalea/xbStreamTV/main/webos/app/icon_large.png
-manifestUrl: https://github.com/TDGalea/xbStreamTV/releases/latest/download/com.tdgalea.xbstreamtv.manifest.json
+manifestUrl: https://github.com/TDGalea/xbStreamTV/releases/latest/download/uk.co.tdgalea.xbstreamtv.manifest.json
 category: game
 pool: main
 antiFeatures:
