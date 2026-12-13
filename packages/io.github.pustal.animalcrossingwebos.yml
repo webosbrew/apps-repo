@@ -41,4 +41,5 @@ shortDescription: Animal Crossing (GameCube) native port for WebOS.
 screenshots:
   - url: https://raw.githubusercontent.com/pustal/Animal-Crossing-WebOS/main/docs/images/web-page.png
     caption: Upload page
-antiFeatures.NonFreeDep: Requires the user to provide its own copy of the game in ISO format (trimmed ISO supported).
+antiFeatures:
+  NonFreeDep: Requires the user to provide a legally obtained copy of the Animal Crossing (GameCube) game data.
