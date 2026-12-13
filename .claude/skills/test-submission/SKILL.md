@@ -51,6 +51,11 @@ the user asks for one for this test.
 > `beanjar elements` to read the screen (look at every screenshot you rely on), `beanjar remote press KEY`
 > (needs `beanjar vnc start`, pick a free `--port`; stop it at the end).
 >
+> For a home screen, launcher or dock: check the installed appinfo declares `"appCategory": ["home"]`;
+> install Home Chooser (packages/org.webosbrew.homechooser.yml), open it once, install the launcher,
+> select it there and press Home; uninstall the launcher and check Home goes back to LG Home. With Home
+> Chooser installed the launcher must not take over Home itself. Report it as "Home Chooser compatibility".
+>
 > Run the VM in mode=mitm (`beanjar mitm --help`) and keep its traffic inspector's flows for the whole
 > walkthrough; clear them before the first launch so they start there.
 >
@@ -72,6 +77,10 @@ the user asks for one for this test.
 > 7. Network: from the traffic inspector, list every host the app contacted, with what for (verified from
 >    the requests, or inferred), and whether it happened before the user agreed to anything. Note
 >    analytics, crash reporting, remote code and third-party services.
+>
+> If LG's crash dialog appears (a WebAppMgr or other system crash), copy `/var/log/reports/librdx/*.gz` and
+> `/var/log/messages` out of the VM with `beanjar shell` before stopping it: the reports live in RAM and
+> are lost when the VM stops. Note the paths in the report.
 >
 > Keep the screenshots you cite in `/tmp/<app>-<vm>.shots/` (don't delete them). One-line progress note at
 > each milestone. Final report: VM, firmware, webOS version, each step's result with evidence (screenshot

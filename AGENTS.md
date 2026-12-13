@@ -44,6 +44,18 @@ members. The groups and their leads are listed in [conf/groups.yml](conf/groups.
 * A submission does not choose the lead, and does not add a group to `conf/groups.yml` for its own
   app. Both are the maintainers' call.
 
+## Home screens and launchers
+
+A home screen, launcher or dock must work with [Home Chooser](https://github.com/webosbrew/home-chooser)
+(`org.webosbrew.homechooser`), which is how an owner picks what the Home button opens:
+
+* Its `appinfo.json` declares `"appCategory": ["home"]`, so Home Chooser lists it.
+* With Home Chooser installed, it leaves the Home button to Home Chooser: no `disableHome`
+  setting, key filter or Home redirection of its own.
+* For its app list it should use Home Chooser's launcher API (`requiredPermissions`:
+  `org.webosbrew.homechooser.applications`) rather than root of its own. See
+  [Writing a launcher for Home Chooser](https://github.com/webosbrew/home-chooser/blob/main/docs/launcher-api.md).
+
 ## Pirate sources
 
 IPTV, torrent and other streaming apps must not ship or point to pirate sources: built-in
