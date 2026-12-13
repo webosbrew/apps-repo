@@ -42,4 +42,4 @@ screenshots:
   - url: https://raw.githubusercontent.com/pustal/Animal-Crossing-WebOS/main/docs/images/web-page.png
     caption: Upload page
 antiFeatures:
-  NonFreeDep: Requires the user to provide a legally obtained copy of the Animal Crossing (GameCube) in ISO format (trimmed ISO supported).
+  NonFreeDep: Requires the user to provide a legally obtained copy of Animal Crossing (GameCube) in ISO format (trimmed ISO supported).
