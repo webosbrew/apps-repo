@@ -4,8 +4,9 @@ iconUri: https://panel.spectreplayers.com/tv/webos.png
 manifestUrl: https://panel.spectreplayers.com/tv/webos.json
 category: multimedia
 pool: non-free
+# First version verified by the catalog checker for the ES2020 bundle.
 requirements:
-  webosRelease: '>=5.0'
+  webosRelease: '>=7.4'
 screenshots:
   - url: https://panel.spectreplayers.com/tv/preview.png
     caption: The classic home screen with Live TV selected in the local demo
