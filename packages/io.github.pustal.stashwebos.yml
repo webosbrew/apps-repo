@@ -56,5 +56,7 @@ description: |
   Stash project.
 shortDescription: An unofficial client for [Stash](https://github.com/stashapp/stash).
 # Sponsor information, like .github/FUNDING.yml
+antiFeatures:
+  NSFW: although neither this app nor the original project / server application contain any explicit material, it is designed to manage adult content that the user owns
 funding:
   ko_fi: pustal
