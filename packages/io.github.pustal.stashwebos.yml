@@ -54,6 +54,7 @@ description: |
   Sign in with an API key or with your Stash username and password.
   Requires your own Stash server (v0.27 or newer). Not affiliated with the
   Stash project.
+shortDescription: An unofficial client for [Stash](https://github.com/stashapp/stash).
 # Sponsor information, like .github/FUNDING.yml
 funding:
   ko_fi: pustal
