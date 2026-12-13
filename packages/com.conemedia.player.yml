@@ -3,6 +3,8 @@ iconUri: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/reposit
 manifestUrl: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/repository/com.conemedia.player.manifest.json
 category: multimedia
 pool: non-free
+requirements:
+  webosRelease: '>=4.4'
 shortDescription: Media player for USB, DLNA, Jellyfin, Emby, Plex, WebDAV and IPTV
 description: |
   # MedioPlayer
