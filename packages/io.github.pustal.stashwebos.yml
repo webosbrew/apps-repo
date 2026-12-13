@@ -11,7 +11,7 @@ category: multimedia
 # Open source
 pool: main
 # Adult content: left out of the listing without adult apps (sfw/api/apps.json).
-nsfw: true
+# nsfw: true
 # The app targets the browser engine of webOS 4 (Chromium 53) and newer.
 requirements:
   webosRelease: '>=5.0'
