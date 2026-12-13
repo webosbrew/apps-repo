@@ -32,6 +32,7 @@ description: |
   - The game's "Check for updates" looks for new releases of this app
 
   A non-commercial fan project, not affiliated with or endorsed by SEGA.
+shortDescription: Native Sonic 3 - Angel Island Revisited port for WebOS.
 # Screenshots shown above the description
 screenshots:
   - url: https://raw.githubusercontent.com/pustal/Sonic-3-A.I.R.-Knuckles-Web/main/docs/images/web-page.png
@@ -40,3 +41,5 @@ screenshots:
     caption: Setup screen on the TV
   - url: https://raw.githubusercontent.com/pustal/Sonic-3-A.I.R.-Knuckles-Web/main/docs/images/menu.png
     caption: The app's menu
+antiFeatures:
+  NonFreeDep: Requires the user to provide a legally obtained copy of the Sonic 3 and Knuckles ROM.
