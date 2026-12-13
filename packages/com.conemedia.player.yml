@@ -6,6 +6,11 @@ pool: non-free
 requirements:
   webosRelease: '>=4.4'
 shortDescription: Media player for USB, DLNA, Jellyfin, Emby, Plex, WebDAV and IPTV
+screenshots:
+  - url: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/screenshots/home.jpg
+    caption: Home screen
+  - url: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/screenshots/rete-locale.jpg
+    caption: Local network servers
 description: |
   # MedioPlayer
 
@@ -20,8 +25,21 @@ description: |
     also from network shares; language detected automatically; customizable size,
     color, position and background
   * **Continue watching**, with automatic playback of the next file in the folder
-  * **9 languages** (Italian, English, German, French, Portuguese, Spanish, Russian,
-    Chinese, Japanese), chosen from the TV language
+
+  ## Languages
+
+  The interface is available in 9 languages and follows the language of the TV
+  (English is used for any other language):
+
+  * Italiano (Italian)
+  * English
+  * Deutsch (German)
+  * Français (French)
+  * Español (Spanish)
+  * Português (Portuguese)
+  * Русский (Russian)
+  * 中文 (Chinese)
+  * 日本語 (Japanese)
 
   > MedioPlayer is a player only: it ships with no channels, playlists or content.
   > You play your own files and streams you are legally entitled to use.
