@@ -41,6 +41,7 @@ description: |
     in the menu, if you own it
 
   A non-commercial fan project, not affiliated with or endorsed by SEGA.
+shortDescription: Native port of Retro Engine games (Sonic Mania, 1, 2, CD and Nexus) for WebOS.
 # Screenshots shown above the description
 screenshots:
   - url: https://raw.githubusercontent.com/pustal/SonicWebMania/main/docs/images/setup-screen.png
@@ -51,3 +52,5 @@ screenshots:
     caption: Achievements
   - url: https://raw.githubusercontent.com/pustal/SonicWebMania/main/docs/images/web-page.png
     caption: Transfer page
+antiFeatures:
+  NonFreeDep: Requires the user to provide asset files from legally obtained copy of any of the games.
