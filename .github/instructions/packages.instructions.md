@@ -28,6 +28,12 @@ Check each of these and comment on any that fail. Skip style nits.
 - If the PR description ticks "built with a coding agent", check that it also confirms
   testing on a real webOS TV; ask how the generated code was reviewed if nothing says so.
 
+## Home screens and launchers
+- A home screen, launcher or dock must work with Home Chooser (`org.webosbrew.homechooser`):
+  `"appCategory": ["home"]` in its appinfo.json, and with Home Chooser installed it must not
+  take over the Home button itself (`disableHome`, its own key filter or Home redirection).
+  Its app list should come from Home Chooser's launcher API rather than its own root.
+
 ## Changes to the TV
 - An init.d boot entry should be a symlink to a script in the app's own directory, not a
   copy. The script must return quickly and run anything slow in the background: a boot
