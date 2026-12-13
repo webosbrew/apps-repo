@@ -1,0 +1,27 @@
+title: MedioPlayer
+iconUri: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/repository/icon160.png
+manifestUrl: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/repository/com.conemedia.player.manifest.json
+category: multimedia
+pool: non-free
+shortDescription: Media player for USB, DLNA, Jellyfin, Emby, Plex, WebDAV and IPTV
+description: |
+  # MedioPlayer
+
+  A media player for LG webOS TVs, designed for the remote control.
+
+  ## Features
+
+  * **Local files** from USB drives and internal storage
+  * **Network sources**: DLNA/UPnP servers, WebDAV, Jellyfin, Emby and Plex
+  * **IPTV**: your own M3U playlists (HLS and MPEG-TS), with favorite channels
+  * **Subtitles**: external SRT/ASS/VTT files and text subtitles embedded in MKV files,
+    also from network shares; language detected automatically; customizable size,
+    color, position and background
+  * **Continue watching**, with automatic playback of the next file in the folder
+  * **9 languages** (Italian, English, German, French, Portuguese, Spanish, Russian,
+    Chinese, Japanese), chosen from the TV language
+
+  > MedioPlayer is a player only: it ships with no channels, playlists or content.
+  > You play your own files and streams you are legally entitled to use.
+
+  Also available for Android and Windows: https://github.com/medioman-ita/MedioPlayer/releases/latest
