@@ -9,6 +9,8 @@ shortDescription: Media player for USB, DLNA, Jellyfin, Emby, Plex, WebDAV and I
 screenshots:
   - url: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/screenshots/home.jpg
     caption: Home screen
+  - url: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/screenshots/iptv.jpg
+    caption: IPTV channels from the user's own playlist
   - url: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/screenshots/rete-locale.jpg
     caption: Local network servers
 description: |
