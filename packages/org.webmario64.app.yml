@@ -34,9 +34,13 @@ description: |
 
   A non-commercial fan project, not affiliated with or endorsed by Nintendo
   or HarbourMasters.
+shortDescription: Super Mario 64 native port for WebOS.
 # Screenshots shown above the description
 screenshots:
   - url: https://raw.githubusercontent.com/pustal/Web-Mario-64/main/docs/images/web-page.png
     caption: Transfer page
   - url: https://raw.githubusercontent.com/pustal/Web-Mario-64/main/docs/images/setup-screen.png
     caption: Setup screen on the TV
+antiFeatures:
+  NonFreeDep: Requires the user to provide a legally obtained copy of the Super Mario 64 (USA or Japanese) ROM in .z64, .n64 or
+  .v64 format.
