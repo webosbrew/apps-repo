@@ -28,7 +28,11 @@ description: |
   - After every scan the list is also saved as webspace-report.txt in the
     app's folder
   - Made for the remote, with colour-key shortcuts
+shortDescription: Lists the apps installed on the TV and the storage each one uses.
 # Screenshots shown above the description
 screenshots:
   - url: https://raw.githubusercontent.com/pustal/WebSpace/main/docs/images/screenshot.png
     caption: The list of apps (sample data)
+# Sponsor information, like .github/FUNDING.yml
+funding:
+  ko_fi: pustal
