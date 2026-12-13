@@ -42,5 +42,4 @@ screenshots:
   - url: https://raw.githubusercontent.com/pustal/Web-Mario-64/main/docs/images/setup-screen.png
     caption: Setup screen on the TV
 antiFeatures:
-  NonFreeDep: Requires the user to provide a legally obtained copy of the Super Mario 64 (USA or Japanese) ROM in .z64, .n64 or
-  .v64 format.
+  NonFreeDep: Requires the user to provide a legally obtained copy of the Super Mario 64 (USA or Japanese) ROM in .z64, .n64 or .v64 format.
