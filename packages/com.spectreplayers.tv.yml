@@ -1,0 +1,29 @@
+title: Spectre Player
+shortDescription: Play your own live TV and video playlists with the TV remote.
+iconUri: https://panel.spectreplayers.com/tv/webos.png
+manifestUrl: https://panel.spectreplayers.com/tv/webos.json
+category: multimedia
+pool: non-free
+requirements:
+  webosRelease: '>=5.0'
+screenshots:
+  - url: https://panel.spectreplayers.com/tv/preview.png
+    caption: The classic home screen with Live TV selected in the local demo
+antiFeatures:
+  NonFreeNet: Personal playback uses the proprietary DreamStar Control service.
+  TetheredNet: Device registration and playlist assignment use the Spectre Player panel.
+  NonFreeAssets: The package includes Spectre Player branding and original menu artwork.
+description: |
+  Browse the program guide, save favorite channels and resume movies or series
+  with the TV remote. Audio and subtitle selection depends on the stream and TV.
+
+  Choose the built-in demo to try the controls with local clips. To play your
+  own media, pair the TV with the [Spectre Player panel](https://panel.spectreplayers.com/self)
+  and add a source you have permission to use. The app supplies no TV service,
+  third-party playlists or provider accounts.
+
+  Personal playback has a 7-day trial and then requires a paid player license.
+  The community edition installs separately from the LG store package.
+
+  [Privacy notice](https://panel.spectreplayers.com/privacy?lang=en)
+  · [Support](https://panel.spectreplayers.com/support?lang=en)
