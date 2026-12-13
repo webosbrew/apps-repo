@@ -6,17 +6,28 @@ pool: main
 requirements:
   root: required
 description: |
-  See exactly who your TV talks to: per-remote-host byte counters for WAN,
-  LAN and multicast traffic, with per-minute history.
+  See what your TV talks to: how many bytes it sends to and receives from every
+  remote host, what kind of host that is, and when.
 
-  - **Top talkers**: sent/received totals per host over 24h
-  - **Host names**: learned passively from DNS answers seen on the wire —
-    no extra lookups, no tracking
-  - **Categories**: LG endpoints, telemetry/ads, media apps, Google,
-    CDN/infra — so "is LG phoning home?" is one glance away
-  - **Per-host chart**: select a row to see its traffic over time
+  - **Every host, with a name**, learned from the DNS answers and TLS server
+    names in the TV's own traffic. Nothing is looked up, so the monitor adds no
+    traffic of its own
+  - **Kinds**: ads & tracking, LG, streaming, Google, CDN & cloud, home network.
+    Select one to list its hosts and chart only its traffic
+  - **Time ranges**: the last hour, 24 hours, 7 days or 30 days
+  - **Per-host chart**: select a host to see when it was active
+  - Made for the remote; the same page opens from a laptop at `http://<tv>:8899/`
 
-  The app reads a tiny JSON API served by `trafficmon.py`, a dependency-free
-  Python 2.7 daemon (AF_PACKET counters + passive DNS). The daemon must be
-  deployed over SSH and started from a webosbrew `init.d` hook — full
-  instructions in the repo README. Pure-black OLED-friendly UI.
+  A small daemon (Python 2.7, part of the package) does the counting, also while
+  the app is closed. The app sets it up through the Homebrew Channel's root
+  service the first time you open it: a boot link in `init.d` that points into the
+  app's folder, and its data under `/var/lib/trafficmon`. Removing the app stops
+  the daemon. It sees addresses, sizes and names, never content, and nothing
+  leaves the TV.
+screenshots:
+  - url: https://raw.githubusercontent.com/dzienisz/trafficmon-webos/main/docs/overview.png
+    caption: All traffic of the last 24 hours
+  - url: https://raw.githubusercontent.com/dzienisz/trafficmon-webos/main/docs/ads.png
+    caption: Only ads and tracking, over 7 days
+  - url: https://raw.githubusercontent.com/dzienisz/trafficmon-webos/main/docs/host.png
+    caption: The traffic of one host
