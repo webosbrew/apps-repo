@@ -13,6 +13,8 @@ screenshots:
     caption: IPTV channels from the user's own playlist
   - url: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/screenshots/rete-locale.jpg
     caption: Local network servers
+  - url: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/screenshots/aggiungi-server.jpg
+    caption: Adding a Jellyfin, Emby, Plex or WebDAV server
 description: |
   # MedioPlayer
 
