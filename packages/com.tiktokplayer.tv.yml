@@ -1,0 +1,11 @@
+title: TikTok TV
+iconUri: https://raw.githubusercontent.com/tiktok-tv-project/tiktok-tv-webos/main/icon.png
+manifestUrl: https://raw.githubusercontent.com/tiktok-tv-project/tiktok-tv-webos/main/com.tiktokplayer.tv.manifest.json
+category: multimedia
+pool: non-free
+description: |
+  TikTok TV is a third-party video viewer for webOS TVs with remote-control navigation and video search.
+
+  Source and releases: https://github.com/tiktok-tv-project/tiktok-tv-webos
+antiFeatures:
+  NonFreeNet: The app relies on third-party video services.
