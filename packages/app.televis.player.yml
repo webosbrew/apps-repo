@@ -3,6 +3,8 @@ iconUri: https://raw.githubusercontent.com/BQRA/televis-webos/main/assets/televi
 manifestUrl: https://github.com/BQRA/televis-webos/releases/latest/download/app.televis.player.manifest.json
 category: multimedia
 pool: non-free
+requirements:
+  webosRelease: '>=5.3'
 screenshots:
   - url: https://raw.githubusercontent.com/BQRA/televis-webos/main/assets/screenshots/home.webp
     caption: Personalized home screen
@@ -40,3 +42,4 @@ description: |
   Distribution: https://github.com/BQRA/televis-webos
 antiFeatures:
   NonFreeNet: Requires Televis backend services for account management, playlist configuration, subscription management and watch history synchronization.
+  TetheredNet: Requires the fixed Televis Supabase instance for account and playlist services.
