@@ -49,12 +49,14 @@ description: |
 
   ## Safety
 
-  - **RAM only:** a bind mount over the system file. Nothing is written to firmware partitions; switch
-    off or reboot and LG's original is back.
+  - **RAM only:** a bind mount over the system file. Nothing is written to firmware partitions. Switch it
+    off in the app and LG's original is back; without autostart a reboot does the same. With autostart the
+    patch comes back at every cold boot until you switch it off.
   - The plugin is chosen by GStreamer version and load-checked in an isolated instance before overlaying;
     unknown or unusual files keep LG's behaviour and the demuxer never posts an error.
-  - The patch is copied to `/media/developer/mkvdv/`; with autostart enabled it stays active when the app
-    is uninstalled. Press **Remove everything** first to remove it completely.
+  - **Uninstalling the app removes the patch:** it stays active until the next restart, then the boot
+    script sees that the app is gone, leaves LG's original in place and deletes itself and its files in
+    `/media/developer/mkvdv/`. Press **Remove everything** before uninstalling to get rid of it right away.
 
   ## Status
 
