@@ -8,12 +8,6 @@
         {% if package.pool == 'non-free' %}
         <span class="badge text-bg-primary position-absolute bottom-0 end-0">Non-free</span>
         {% endif %}
-        {% if package.antiFeatures %}
-        {# Only a marker; the app's page lists the anti-features with their reasons. #}
-        {% set af_names = ANTI_FEATURES|selectattr('key', 'in', package.antiFeatures)|map(attribute='name')|join(', ') %}
-        <span class="badge text-bg-warning position-absolute top-0 end-0" title="Anti-features: {{ af_names }}">
-            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span class="visually-hidden">, anti-features: {{ af_names }}</span></span>
-        {% endif %}
     </div>
     <div class="fw-medium text-truncate">{{ package.title }}</div>
 </a>
