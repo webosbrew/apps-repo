@@ -1,0 +1,42 @@
+title: Televis
+iconUri: https://raw.githubusercontent.com/BQRA/televis-webos/main/assets/televis-webos-icon.png
+manifestUrl: https://github.com/BQRA/televis-webos/releases/latest/download/app.televis.player.manifest.json
+category: multimedia
+pool: non-free
+screenshots:
+  - url: https://raw.githubusercontent.com/BQRA/televis-webos/main/assets/screenshots/home.webp
+    caption: Personalized home screen
+  - url: https://raw.githubusercontent.com/BQRA/televis-webos/main/assets/screenshots/live-tv.webp
+    caption: Live TV and programme guide
+  - url: https://raw.githubusercontent.com/BQRA/televis-webos/main/assets/screenshots/movie-detail.webp
+    caption: Movie details
+  - url: https://raw.githubusercontent.com/BQRA/televis-webos/main/assets/screenshots/sports.webp
+    caption: Sports fixtures and results
+  - url: https://raw.githubusercontent.com/BQRA/televis-webos/main/assets/screenshots/player.webp
+    caption: Media player with audio and subtitle controls
+  - url: https://raw.githubusercontent.com/BQRA/televis-webos/main/assets/screenshots/playlists.webp
+    caption: Playlist and account management
+shortDescription: Modern IPTV player designed for the big screen.
+description: |
+  Televis is a modern IPTV player designed for LG webOS TVs, offering a TV-first interface and intuitive remote control navigation.
+
+  Features:
+
+  - Personalized home screen
+  - Live TV with electronic programme guide (EPG)
+  - Movies and TV series
+  - Sports fixtures and results
+  - Continue watching and watch history synchronization
+  - Multiple playlist management
+  - Audio track and subtitle selection
+  - Xtream Codes integration
+
+  Televis does not provide, host or distribute any media content. Users must supply their own legally authorized IPTV sources.
+
+  A 15-day free trial and premium access options are available.
+
+  Website: https://televis.app
+
+  Distribution: https://github.com/BQRA/televis-webos
+antiFeatures:
+  NonFreeNet: Requires Televis backend services for account management, playlist configuration, subscription management and watch history synchronization.
