@@ -1,0 +1,18 @@
+title: Bluetooth HID Fix
+iconUri: https://github.com/RF1705/Bluetooth-HID-Fix/releases/latest/download/icon160.png
+manifestUrl: https://github.com/RF1705/Bluetooth-HID-Fix/releases/latest/download/com.rf1705.bluetoothhidfix.manifest.json
+category: system
+pool: main
+shortDescription: Bluetooth HID output report compatibility fix for affected LG TVs.
+description: |
+  Experimental compatibility utility for rooted LG webOS TVs with affected MediaTek Bluedroid firmware.
+
+  Corrects HID output reports incorrectly transmitted as feature reports. The underlying patch was tested with Nintendo Switch Online SNES controller player LEDs.
+
+  The app checks the exact library SHA-256 before applying a verified one-byte change to a temporary copy. It never overwrites the original firmware or distributes LG binaries.
+
+  The fix is opt-in and uses the existing Homebrew startup hook mechanism. Disable the fix and fully reboot before uninstalling. Bluetooth devices may briefly disconnect during startup.
+
+  **Root is required.** Only explicitly verified firmware is supported; other versions are skipped.
+
+  [Source code and instructions](https://github.com/RF1705/Bluetooth-HID-Fix) · [Support development](https://buymeacoffee.com/rf1705)
