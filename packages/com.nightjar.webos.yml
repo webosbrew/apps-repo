@@ -1,3 +1,4 @@
+# Nightjar for webOS 4.4, maintained at https://github.com/harleybong/nightjar_webos_4.4
 title: Nightjar for webOS 4.4
 iconUri: https://raw.githubusercontent.com/harleybong/nightjar_webos_4.4/main/protocol/webos/package/icon_large.png
 manifestUrl: https://github.com/harleybong/nightjar_webos_4.4/releases/latest/download/com.nightjar.webos.manifest.json
