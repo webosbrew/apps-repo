@@ -1,0 +1,43 @@
+title: OpenXCloud
+
+iconUri: https://raw.githubusercontent.com/batjeciftci/openxcloud/main/native-app/webos/app/icon_large.png
+manifestUrl: https://github.com/batjeciftci/openxcloud/releases/latest/download/io.github.batjeciftci.openxcloud.manifest.json
+
+category: game
+pool: main
+
+# Max 80 characters (schema-enforced).
+shortDescription: Native cloud and console streaming client for webOS
+
+requirements:
+  webosRelease: '>=4.0'
+
+antiFeatures:
+  NonFreeNet: Requires Microsoft Xbox Cloud Gaming and Xbox Remote Play services.
+
+description: |
+  OpenXCloud is a native client for **Xbox Cloud Gaming (xCloud)** and **Xbox Remote Play
+  (xHome)** on LG webOS TVs. It is written in C++ with an SDL UI and the TV's hardware
+  video/audio paths (NDL), with no browser, WebView or JavaScript runtime.
+
+  - Microsoft device-code sign-in with QR code, or scan the link on a phone/computer.
+  - Browse the cloud catalog with filters, search and a TV-first 5-column grid.
+  - Start Remote Play on an Xbox console from the home screen, including across networks
+    using STUN NAT traversal.
+  - Hardware-decoded H.264 video and low-latency audio, with WebRTC NACK/RTX loss recovery
+    and adaptive bitrate reduction on unstable Wi-Fi.
+  - Xbox, DualSense and DualShock controllers via raw evdev (up to four local pads),
+    plus remote-control play with configurable deadzone and A/B and X/Y layout mapping.
+  - Video quality, frame-rate mode, maximum bitrate, audio buffer, performance HUD and
+    in-session log overlay in the in-app settings.
+  - Legacy webOS 4 TVs use the NDL v1 path (720p/30, Remote Play capped at 720p); webOS 5+
+    uses the NDL v2/modern path.
+
+  Requires an Xbox Game Pass Ultimate subscription for cloud titles and/or an Xbox console
+  with Remote Play enabled. OpenXCloud is a community project and is not affiliated with
+  Microsoft, Xbox or LG.
+
+  Source code, releases and issue tracker:
+  https://github.com/batjeciftci/openxcloud
+
+  Tested on LG 55SM8600PLA (webOS 4.10.2) and LG OLED65G45LW (webOS 11.2.0).
