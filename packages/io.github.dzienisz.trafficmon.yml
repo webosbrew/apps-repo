@@ -16,14 +16,22 @@ description: |
     Select one to list its hosts and chart only its traffic
   - **Time ranges**: the last hour, 24 hours, 7 days or 30 days
   - **Per-host chart**: select a host to see when it was active
-  - Made for the remote; the same page opens from a laptop at `http://<tv>:8899/`
+  - Made for the remote: arrows, OK and Back
 
   A small daemon (Python 2.7, part of the package) does the counting, also while
-  the app is closed. The app sets it up through the Homebrew Channel's root
-  service the first time you open it: a boot link in `init.d` that points into the
-  app's folder, and its data under `/var/lib/trafficmon`. Removing the app stops
-  the daemon. It sees addresses, sizes and names, never content, and nothing
-  leaves the TV.
+  the app is closed. The app reads it through its own Luna service and sets both
+  up the first time you open it, with root from the Homebrew Channel: a boot
+  link in `init.d` that points into the package, and the data under
+  `/var/lib/trafficmon`.
+
+  It sees addresses, sizes and names, never content. Nothing listens on the
+  network: the data is read on the TV only, through the app. (A page for a
+  browser on your home network can be switched on by hand; it has no password,
+  so every device on that network can then read the data. See the README.)
+
+  After the app is removed the daemon removes its boot link and stops, within
+  about three minutes. The collected data stays in `/var/lib/trafficmon` until
+  you delete it.
 screenshots:
   - url: https://raw.githubusercontent.com/dzienisz/trafficmon-webos/main/docs/overview.png
     caption: All traffic of the last 24 hours
