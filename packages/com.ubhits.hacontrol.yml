@@ -1,0 +1,40 @@
+title: Home Assistant
+shortDescription: Smart home dashboard & ambient wall display for any Home Assistant server
+iconUri: https://raw.githubusercontent.com/UbhiTS/lg-ha-control/main/app/largeIcon-v8.png
+detailIconUri: https://raw.githubusercontent.com/UbhiTS/lg-ha-control/main/store-assets/store-icon-400x400.png
+manifestUrl: https://github.com/UbhiTS/lg-ha-control/releases/latest/download/com.ubhits.hacontrol.manifest.json
+category: utility
+pool: main
+requirements:
+  webosRelease: '>=3.5'
+screenshots:
+  - url: https://raw.githubusercontent.com/UbhiTS/lg-ha-control/main/store-assets/screenshot-1-home.png
+    caption: "Home Cockpit with live telemetry sparklines, Net Grid gauge, weather, energy and calendar"
+  - url: https://raw.githubusercontent.com/UbhiTS/lg-ha-control/main/store-assets/screenshot-2-weather.png
+    caption: "Weather & Forecast Pro with live sun path, 48h temperature/rain graph, 8-day outlook and moon phase"
+  - url: https://raw.githubusercontent.com/UbhiTS/lg-ha-control/main/store-assets/screenshot-3-energy.png
+    caption: "Energy Dashboard with real-time and daily solar, battery, grid, water and gas flow"
+  - url: https://raw.githubusercontent.com/UbhiTS/lg-ha-control/main/store-assets/screenshot-4-rooms.png
+    caption: "Rooms Split-View with reorderable rooms rail and per-room controls"
+  - url: https://raw.githubusercontent.com/UbhiTS/lg-ha-control/main/store-assets/screenshot-5-people.png
+    caption: "People & Devices presence, battery, location and telemetry cards"
+  - url: https://raw.githubusercontent.com/UbhiTS/lg-ha-control/main/store-assets/screenshot-6-lights.png
+    caption: "Lights & Smart Plugs with brightness dimming, RGB presets and room filters"
+  - url: https://raw.githubusercontent.com/UbhiTS/lg-ha-control/main/store-assets/screenshot-7-thermostats.png
+    caption: "Thermostats & Room Climate overview"
+  - url: https://raw.githubusercontent.com/UbhiTS/lg-ha-control/main/store-assets/screenshot-8-cameras.png
+    caption: "Live Camera Grid and fullscreen streaming"
+  - url: https://raw.githubusercontent.com/UbhiTS/lg-ha-control/main/store-assets/screenshot-9-signin.png
+    caption: "Zero-token QR code phone pairing, direct TV OAuth2 sign-in and interactive Demo Mode"
+description: |
+  A fast, standalone, **100% generic** LG webOS TV dashboard and ambient wall display for controlling any self-hosted [Home Assistant](https://www.home-assistant.io/) server using either the **D-Pad** or **LG Magic Remote Air Mouse + Scroll Wheel**.
+
+  ### Key Features
+
+  - **Home Cockpit:** Live greeting & indoor climate banner with clickable status pills (`Open`, `Lights`, `Fans`, `HVAC`, `People Home`), 24h telemetry sparklines, Net Grid gauge, clock/weather bento, energy bars and monthly calendar.
+  - **Weather & Forecast Pro:** Live Sun Path arc, interactive 12h/24h/Tomorrow/48h temperature & rain chart, 8-day forecast and Moon Phase card.
+  - **Energy Dashboard:** Auto-discovers Home Assistant Energy preferences (`energy/get_prefs`) and recorder statistics with Live/Today flow diagrams for solar, battery, grid, water and gas.
+  - **Whole-Home Controls:** Rooms split-view, People & Devices, Lights & Smart Plugs (dimming + RGB), Fans, Thermostats, Media Players, Doors & Security, Routines, Vacuum, Notifications and Live Cameras (with optional `go2rtc` low-latency streaming).
+  - **Ambient / Wall-Display Mode:** Rotating fullscreen dashboards (Clock & Home, Weather & Comparative Room Climates, Energy, Fullscreen Wall Calendar) with 60-second OLED burn-in pixel shift and configurable idle auto-start.
+  - **Zero-Token Pairing & Demo Mode:** Bundled webOS JS service provides LAN discovery, QR-code phone OAuth2 pairing, direct TV sign-in with auto-refreshing tokens, plus an interactive **Demo Mode** to try every screen without a server.
+  - **Wide Compatibility & Privacy:** Written in pure ES5 for webOS 3.5 (Chromium 38 / Node 0.12) through modern webOS TVs. No root required, no tracking, and all traffic stays strictly on your local network between your TV and your Home Assistant instance.
