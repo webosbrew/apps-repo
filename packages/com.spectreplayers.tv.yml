@@ -1,6 +1,6 @@
 title: Spectre Player
 shortDescription: Play your own live TV and video playlists with the TV remote.
-iconUri: https://panel.spectreplayers.com/tv/webos.png
+iconUri: https://raw.githubusercontent.com/mamidag/spectre-player-downloads/main/webos/webos.png
 manifestUrl: https://raw.githubusercontent.com/mamidag/spectre-player-downloads/main/webos/webos.json
 category: multimedia
 pool: non-free
@@ -8,7 +8,7 @@ pool: non-free
 requirements:
   webosRelease: '>=7.4'
 screenshots:
-  - url: https://panel.spectreplayers.com/tv/preview.png
+  - url: https://raw.githubusercontent.com/mamidag/spectre-player-downloads/main/webos/preview.png
     caption: The classic home screen with Live TV selected in the local demo
 antiFeatures:
   NonFreeNet: Personal playback uses the proprietary DreamStar Control service.
@@ -25,6 +25,9 @@ description: |
   the [Spectre Player panel](https://panel.spectreplayers.com/self). Pair your TV
   and add an authorized playlist from a phone or computer. The panel assigns
   the playlist to the TV. Direct URL entry on the TV is unavailable.
+  The Servers screen shows the player access period separately from the
+  playlist provider’s expiry date. Redeeming a service code refreshes both
+  the home screen and the Servers screen.
 
   The player is free and requires no paid player subscription. It includes no
   TV service, third-party playlists or provider accounts. Your own provider
