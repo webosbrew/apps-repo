@@ -1,0 +1,54 @@
+# Test IPTV source for IPTV/M3U player testing. Driven by up.sh, which sets the variables.
+# Four containers: nginx (port TEST_IPTV_PORT), the Xtream mock, and two ffmpeg writers for the live HLS channels.
+services:
+  web:
+    # Pinned. To bump: see SKILL.md.
+    image: nginx:1.27.5-alpine
+    container_name: ${TEST_IPTV_NAME:-test-iptv}
+    restart: "no"
+    ports:
+      - "${TEST_IPTV_PORT:-8097}:80"
+    volumes:
+      - ${TEST_IPTV_DIR}/www:/www:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [xtream]
+
+  xtream:
+    image: python:3.13.5-alpine3.22
+    container_name: ${TEST_IPTV_NAME:-test-iptv}-xtream
+    user: "${TIPTV_UID}:${TIPTV_GID}"
+    restart: "no"
+    command: ["python3", "-I", "/app/xtream.py"]
+    volumes:
+      - ./xtream.py:/app/xtream.py:ro
+      - ${TEST_IPTV_DIR}/xtream.json:/data/xtream.json:ro
+
+  # Live HLS writers: stream-copy a looping 60 s source in real time into a sliding window of 6 segments of 6 s.
+  # The start number comes from the clock, so the media sequence keeps rising across restarts.
+  news:
+    image: linuxserver/ffmpeg:7.1.1
+    container_name: ${TEST_IPTV_NAME:-test-iptv}-news
+    user: "${TIPTV_UID}:${TIPTV_GID}"
+    restart: "no"
+    entrypoint: ["ffmpeg"]
+    command: ["-hide_banner", "-loglevel", "warning", "-re", "-stream_loop", "-1", "-i", "/src/news.mp4",
+              "-c", "copy", "-f", "hls", "-hls_time", "6", "-hls_list_size", "6",
+              "-hls_flags", "delete_segments+independent_segments", "-hls_start_number_source", "epoch",
+              "-hls_segment_filename", "/out/seg_%d.ts", "/out/index.m3u8"]
+    volumes:
+      - ${TEST_IPTV_DIR}/src/news.mp4:/src/news.mp4:ro
+      - ${TEST_IPTV_DIR}/www/hls/news:/out
+
+  sport:
+    image: linuxserver/ffmpeg:7.1.1
+    container_name: ${TEST_IPTV_NAME:-test-iptv}-sport
+    user: "${TIPTV_UID}:${TIPTV_GID}"
+    restart: "no"
+    entrypoint: ["ffmpeg"]
+    command: ["-hide_banner", "-loglevel", "warning", "-re", "-stream_loop", "-1", "-i", "/src/sport.mp4",
+              "-c", "copy", "-f", "hls", "-hls_time", "6", "-hls_list_size", "6",
+              "-hls_flags", "delete_segments+independent_segments", "-hls_start_number_source", "epoch",
+              "-hls_segment_filename", "/out/seg_%d.ts", "/out/index.m3u8"]
+    volumes:
+      - ${TEST_IPTV_DIR}/src/sport.mp4:/src/sport.mp4:ro
+      - ${TEST_IPTV_DIR}/www/hls/sport:/out
