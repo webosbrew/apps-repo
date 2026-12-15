@@ -16,9 +16,10 @@ antiFeatures:
   NonFreeAssets: The package includes Spectre Player branding and original menu artwork.
 description: |
   Browse the program guide, save favorite channels and resume movies or series
-  with the TV remote. When you return from full screen, the live TV list shows
-  the current channel and its category together. Audio and subtitle selection
-  depends on the stream and TV.
+  with the TV remote. The live TV list keeps your channel in view as the catalog
+  loads, even when you scroll quickly. Press Back from full screen to return to
+  the same channel and category. Hold OK to open channel actions.
+  Audio and subtitle selection depends on the stream and TV.
 
   Try the built-in demo with local sample clips. Playing your own media requires
   the [Spectre Player panel](https://panel.spectreplayers.com/self). Pair your TV
