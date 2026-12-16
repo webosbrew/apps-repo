@@ -16,9 +16,13 @@ description: |
   identify it by key code, even when the printed shortcut varies by region. You can also
   choose a button by name.
 
+  - Assign different actions to a single press, a long press or a double press.
+  - Set app-specific rules and choose what happens in other apps.
+  - Test an action before saving it, and back up or restore your mappings.
   - Disable a shortcut, open an installed app or copy another button.
   - Adjust OLED light, energy saving, eye comfort and screen power.
-  - Trigger a Home Assistant webhook, send IR, HDMI-CEC or TCP commands, or toggle PicCap.
+  - Trigger a Home Assistant automation with the webhook preset.
+  - Send IR, HDMI-CEC or TCP commands, or toggle PicCap.
   - Control supported webOS services, such as volume and mute.
   - Turn off the Magic Remote pointer or enable infrared input alongside Bluetooth.
 
