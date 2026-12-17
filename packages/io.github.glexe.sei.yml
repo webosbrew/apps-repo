@@ -1,0 +1,46 @@
+title: Sei
+iconUri: https://raw.githubusercontent.com/glexe/sei/main/app/public/largeIcon.png
+manifestUrl: https://github.com/glexe/sei/releases/latest/download/io.github.glexe.sei.manifest.json
+category: launcher
+pool: main
+requirements:
+  webosRelease: '>=10.0'
+shortDescription: An ad-free home screen with no background processes
+description: |
+  Sei replaces LG Home with a quiet, ad-free home screen for rooted LG webOS TVs.
+
+  - Every app in one grid, with a dock row. Hold OK to move or delete an app.
+  - HDMI inputs show the logo of the connected device.
+  - Files: browse USB storage and play video in a built-in player that remembers where you stopped.
+  - Wallpapers, weather, date and time.
+  - 26 languages, following the TV by default.
+
+  ## How it becomes Home
+
+  Sei installs its home screen as a newer version of `com.webos.app.home` in `/media/system/apps`, the directory LG
+  uses for system app updates, and webOS starts it wherever it would start LG Home. LG's own files are not changed, and
+  there is no boot script, key filter or background process.
+
+  **Sei does not work with Home Chooser.** Use one or the other: while Sei is installed, it also opens where
+  Home Chooser offers LG Home.
+
+  ## Requirements
+
+  A rooted TV with webOS 25 (platform version 10) or newer and Homebrew Channel 0.8.0 or newer.
+  Tested on one TV, an LG OLED C3 with webOS 11.2.
+
+  ## Install and uninstall
+
+  Open Sei after installing it, choose **Install** and restart the TV. To go back, uninstall Sei in Homebrew Channel and
+  press Home: Sei offers to restart the TV, and LG Home returns.
+screenshots:
+  - url: https://raw.githubusercontent.com/glexe/sei/main/docs/home.jpg
+    caption: Home screen
+  - url: https://raw.githubusercontent.com/glexe/sei/main/docs/apps.jpg
+    caption: All apps
+  - url: https://raw.githubusercontent.com/glexe/sei/main/docs/files.jpg
+    caption: Files on a USB drive
+  - url: https://raw.githubusercontent.com/glexe/sei/main/docs/wallpapers.jpg
+    caption: Wallpaper settings
+antiFeatures:
+  NonFreeAssets: The bundled wallpapers are Unsplash photos, under the Unsplash License.
