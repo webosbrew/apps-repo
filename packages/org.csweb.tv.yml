@@ -11,6 +11,8 @@ screenshots:
     caption: Search, with results from the Internet Archive and YouTube
   - url: https://raw.githubusercontent.com/sostk/cloudstream-webos-native/main/docs/screenshots/title.jpg
     caption: A title's page
+  - url: https://raw.githubusercontent.com/sostk/cloudstream-webos-native/main/docs/screenshots/player.jpg
+    caption: The player, on an LG C1
   - url: https://raw.githubusercontent.com/sostk/cloudstream-webos-native/main/docs/screenshots/library.jpg
     caption: Library
   - url: https://raw.githubusercontent.com/sostk/cloudstream-webos-native/main/docs/screenshots/extensions.jpg
@@ -27,6 +29,6 @@ description: |
   - HLS and DASH playback with subtitles, audio tracks and a choice of quality
 
   **On its first start the app downloads that runtime** (about 75 MB) from this project's GitHub release,
-  checks its SHA-256 and keeps it in the app's folder. Run on an LG C1 (webOS 6.5).
+  checks its SHA-256 and keeps it in the app's folder. Tried on an LG C1 (webOS 6.5).
 
   Not made by the CloudStream project. Free software (GPL-3.0-or-later).
