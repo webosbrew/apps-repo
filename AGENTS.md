@@ -7,6 +7,10 @@ GitHub Copilot code review reads this file, and also the shorter checklist in
 [.github/instructions/packages.instructions.md](.github/instructions/packages.instructions.md), which it
 applies to changes under `packages/`. Keep the two in step when a rule changes.
 
+A finding cites the rule it rests on by the heading of its section here (the GitHub anchor, such as
+`AGENTS.md#declared-releases-must-work`). How the reviews are run is in
+[docs/review-pipeline.md](docs/review-pipeline.md).
+
 ## Scope of review
 
 Review checks three things: the app works as described on the releases it declares, it does not
@@ -29,7 +33,14 @@ against that release's engines, not only a current TV:
 * JS services run on the system's Node.js: 0.12 on webOS 4 and 8 on webOS 5. Newer syntax or APIs,
   such as `0o` literals, `Object.assign` or newer `fs` options, crash the service at start.
 * Native apps: webOS 4.5 and newer run on ARMv8, older releases on ARMv7, and the GLES version
-  differs by chip. The binary's CPU flags and the GL version it asks for must fit the floor.
+  differs by chip. The binary's CPU flags and the GL version it asks for must fit the floor: an
+  app that needs GLES 3 has a floor of webOS 4.5 or newer.
+* Native media apps built on ss4s must ship the backends for the oldest release they declare, such
+  as the `lgnc` backend that covers webOS 1 to 3. An app that ships only newer backends breaks on
+  the older releases it declares.
+
+If the developer does not mean to support the older releases, the fix is to raise
+`requirements.webosRelease`, not to ship an app that fails there.
 
 When a feature can't work on some release, the app should say so on screen. A blank page, a silent
 exit or a status the app doesn't have ("running" when it isn't) is a bug.
@@ -38,6 +49,32 @@ exit or a status the app doesn't have ("running" when it isn't) is a bug.
 
 Every function must be reachable with the remote's arrow keys and OK. Controls that only respond to
 the pointer, or text fields that only open the keyboard on a pointer click, are bugs.
+
+## Use the platform's APIs
+
+An app talks to the system through webOSTV.js and the documented Luna bridge, not through
+hand-rolled raw Luna or bridge calls. Those may work on the developer's own firmware and fail on
+others. Ask for the documented API, or for the call to be removed when the app can do without it.
+
+## One app per pull request
+
+A pull request adds one new app, so each is reviewed and decided on its own. An app and its
+companion package count as one. The lint warns when a pull request adds more.
+
+## Forks and rebrands
+
+An app that is a near-copy of one already listed should go upstream as a contribution, not be
+listed beside it. A fork that goes its own way is listed as its own app: it has its own title, ID
+and icon, so it can't be taken for the original, and it keeps the original's licence and
+attribution. The ID rule below says what the ID may not borrow, and a fork also joins the original's
+group when there is one.
+
+## No needless root or boot hooks
+
+An app that doesn't need root doesn't use it. Its data, and its service's, belong in the app's or
+the service's own directory, not in `/var/lib` or elsewhere on the system. Nothing starts at boot
+unless the function needs it. Ask to drop each `requiredPermissions` entry the app doesn't use:
+they are often copied from LG's sample apps.
 
 ## Package ID
 
@@ -117,6 +154,10 @@ Apps that change the system, usually with root through Homebrew Channel, need ex
 * An app must not download and install code or packages by itself, least of all as root: updates
   come through this repository and Homebrew Channel. A web app that loads its code from the
   developer's server is allowed, flagged `NonFreeNet`, but installing executables is not.
+* Replacing or patching a system app, such as LG's home app, is acceptable in principle. Check that
+  it works on every release the package declares, and that the store apps still launch and pass
+  their DRM checks afterwards. For the Home button, the Home Screens and launchers rule applies:
+  Home Chooser decides what it opens.
 * After uninstall, check what is left: init.d links, mounts, running processes, patched files,
   data outside the app's directory. A leftover is only acceptable if it causes no problem; one
   that does, such as a dangling boot link, a mount over deleted files, a daemon still running or a
@@ -127,6 +168,10 @@ Apps that change the system, usually with root through Homebrew Channel, need ex
 The pool is about the code's licence and nothing else: `main` when the source is publicly available,
 including source-available licences such as CC BY-NC, and `non-free` when it is closed. Do not ask
 for `non-free` because of what an app connects to or needs.
+
+A closed-source wrapper around a service is acceptable in `non-free` when it adds something of its
+own, such as a TV interface for that service, with the matching anti-feature (`NonFreeNet`). It is
+not a reason to refuse the app.
 
 Those other concerns are anti-features, flagged in the package file with `antiFeatures`: each key
 from [conf/anti-features.yml](conf/anti-features.yml) maps to a one-line, plain-text reason. Ask
@@ -144,3 +189,25 @@ for the matching one, with a reason naming the service, data or content, when th
 
 The lint reports unknown keys and empty reasons; whether a flag is missing, or its reason is
 accurate, is the reviewer's call.
+
+## Screenshots and description
+
+* Screenshot URLs point to a commit or a release asset, not to a branch such as `main`, so the
+  image doesn't change or disappear when the branch moves. Lint checks that each one is HTTPS and
+  readable as an image; the rest is the reviewer's call.
+* Images at the start or the end of the description belong in `screenshots:`. They stay inline only
+  when they are part of the text.
+* Screenshots show the app's real screen at 16:9, as it looks on a TV. Marketing slides are fine.
+* Keep the original project's description, its wording and its structure, rather than rewriting it.
+  The description is honest about what the app does and what it needs.
+
+## Not worth commenting on
+
+* Licence-file layout or formatting.
+* OpenGL ES 3.1 fallbacks: TVs ship GLES 2.0, 3.0 or 3.2.
+* Trademark worries about an app's logo.
+* Fixes to the package YAML that the maintainers can make themselves, such as the description,
+  screenshot URLs, wording or typos, category. Ask only for what the developer must change: the
+  app, its manifest or its release. A missing `antiFeatures` or `group` is still named in the
+  review, as the sections above say.
+* Fixes that don't exist on webOS, such as SDL message boxes or dialogs, which are not supported.
