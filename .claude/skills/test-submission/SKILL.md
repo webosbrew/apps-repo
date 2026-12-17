@@ -119,8 +119,9 @@ The PR comment draft:
 - Contains only the problems, each with the evidence and the fix the developer must make, and a few
   screenshots. No "what works" list.
 - Leaves out anything the maintainers can fix in the package YAML (description, screenshots,
-  screenshot URLs, wording, category). Ask only for what the developer must change: the app,
-  its manifest or its release. Offer a patch PR for the rest when the author agrees.
+  screenshot URLs, wording, category, `group`, `antiFeatures`). Ask only for what the developer
+  must change: the app, its manifest or its release. Offer a patch PR for the rest when the author
+  agrees. Tell the user separately which group and anti-features you think apply; they set them.
 - Cites the rule by its AGENTS.md section heading.
 - Is shown to the user, and posted only after the user confirms it. Add the `needs-fix` label when
   changes are requested.

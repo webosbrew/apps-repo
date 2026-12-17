@@ -108,8 +108,9 @@ Several apps are clients or forks of the same thing, such as the Jellyfin client
 such a group with `group: <slug>`, and the site shows the group as one tile that unfolds to its
 members. The groups and their leads are listed in [conf/groups.yml](conf/groups.yml).
 
-* A new package that is another client or fork of an app already in a group should set `group` to
-  that group. Ask for it in review if it is missing.
+* Which group a package is in is the maintainers' call, and they set or change `group` in the
+  package file themselves. A submitter may declare it. When a new package looks like a member of a
+  group and doesn't say so, note it for the maintainers; don't ask the submitter to change it.
 * A submission does not choose the lead, and does not add a group to `conf/groups.yml` for its own
   app. Both are the maintainers' call.
 
@@ -170,12 +171,15 @@ including source-available licences such as CC BY-NC, and `non-free` when it is 
 for `non-free` because of what an app connects to or needs.
 
 A closed-source wrapper around a service is acceptable in `non-free` when it adds something of its
-own, such as a TV interface for that service, with the matching anti-feature (`NonFreeNet`). It is
-not a reason to refuse the app.
+own, such as a TV interface for that service, flagged with the matching anti-feature (`NonFreeNet`).
+It is not a reason to refuse the app.
 
 Those other concerns are anti-features, flagged in the package file with `antiFeatures`: each key
-from [conf/anti-features.yml](conf/anti-features.yml) maps to a one-line, plain-text reason. Ask
-for the matching one, with a reason naming the service, data or content, when the app:
+from [conf/anti-features.yml](conf/anti-features.yml) maps to a one-line, plain-text reason.
+Anti-features are the maintainers' call: a submitter may declare them, and the maintainers add,
+change or remove them in the package file as they see fit. A review doesn't ask the submitter for
+them; it notes for the maintainers which flag applies, with a reason naming the service, data or
+content, when the app:
 
 * depends on a closed network service, such as a streaming site or a third-party proxy for one:
   `NonFreeNet`; or on one particular instance of a service: `TetheredNet`.
@@ -188,7 +192,7 @@ for the matching one, with a reason naming the service, data or content, when th
 * is mainly used for content not suitable for all audiences: `NSFW`.
 
 The lint reports unknown keys and empty reasons; whether a flag is missing, or its reason is
-accurate, is the reviewer's call.
+accurate, is for the reviewer to note and the maintainers to decide.
 
 ## Screenshots and description
 
@@ -207,7 +211,7 @@ accurate, is the reviewer's call.
 * OpenGL ES 3.1 fallbacks: TVs ship GLES 2.0, 3.0 or 3.2.
 * Trademark worries about an app's logo.
 * Fixes to the package YAML that the maintainers can make themselves, such as the description,
-  screenshot URLs, wording or typos, category. Ask only for what the developer must change: the
-  app, its manifest or its release. A missing `antiFeatures` or `group` is still named in the
-  review, as the sections above say.
+  screenshot URLs, wording or typos, category, `group` and `antiFeatures`. Ask only for what the
+  developer must change: the app, its manifest or its release. A missing group or anti-feature is
+  noted for the maintainers, as the sections above say, not asked of the submitter.
 * Fixes that don't exist on webOS, such as SDL message boxes or dialogs, which are not supported.

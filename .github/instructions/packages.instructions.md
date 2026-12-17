@@ -95,8 +95,10 @@ heading in AGENTS.md.
 
 ## Anti-features
 - The pool is only about the licence. Do not ask for `non-free` because of what an app
-  connects to or needs; ask for the matching anti-feature instead.
-- Ask for `antiFeatures` with a one-line reason naming the service, data or content when the
+  connects to or needs; an anti-feature covers that instead.
+- Anti-features are the maintainers' call; a submitter may declare them. Don't ask the
+  submitter for them: note for the maintainers which `antiFeatures` key applies, with a
+  one-line reason naming the service, data or content, when the
   app depends on a closed network service (`NonFreeNet`) or one instance of a service
   (`TetheredNet`), ships non-free assets (`NonFreeAssets`), needs data the user must own
   such as a bought game, or another non-free app (`NonFreeDep`), tracks the user
@@ -104,8 +106,9 @@ heading in AGENTS.md.
   conf/anti-features.yml.
 
 ## Groups
-- An app that is another client or fork of an app in conf/groups.yml should set
-  `group: <slug>` and use that group's category.
+- The group is the maintainers' call; a submitter may declare `group: <slug>`. If an app looks
+  like another client or fork of an app in conf/groups.yml and has no group, note it for the
+  maintainers; don't ask the submitter to change it.
 - A submission must not add a group or change a group's lead in conf/groups.yml.
 
 ## Protected files
@@ -117,5 +120,5 @@ heading in AGENTS.md.
 - OpenGL ES 3.1 fallbacks: TVs ship GLES 2.0, 3.0 or 3.2.
 - Trademark worries about a logo.
 - Fixes to the package YAML the maintainers can make themselves (screenshot URLs, wording,
-  category). Ask only for what the developer must change: the app, its manifest or its release.
+  category, `group`, `antiFeatures`). Ask only for what the developer must change: the app, its manifest or its release.
 - Fixes that don't exist on webOS, such as SDL message boxes or dialogs.
