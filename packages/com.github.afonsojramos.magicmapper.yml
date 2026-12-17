@@ -25,12 +25,17 @@ description: |
   - Send IR, HDMI-CEC or TCP commands, or toggle PicCap.
   - Control supported webOS services, such as volume and mute.
   - Turn off the Magic Remote pointer or enable infrared input alongside Bluetooth.
+  - Check for other mappers and startup scripts that may interfere with the remote.
 
   ## Requirements
 
-  Magic Mapper requires a rooted LG TV and Homebrew Channel running as root. Setup installs
-  a background service and a startup hook so your mappings work after you close the editor
-  and when the TV starts. Webhooks require `/usr/bin/curl`.
+  Magic Mapper requires a rooted LG TV and Homebrew Channel running as root. Setup starts
+  a background service as root and installs a startup hook. Your mappings keep working
+  after you close the editor and when the TV restarts. Webhooks require `/usr/bin/curl`.
+
+  Run only one mapper at a time. If you use the built-in mapper in Luma, stop it before
+  setting up Magic Mapper. To remove the app and its mappings, choose **Settings →
+  Uninstall Magic Mapper**.
 
   The native Rust and SDL-webOS app implements the button and action rules of
   [Magic Mapper](https://github.com/andrewfraley/magic_mapper). It runs without Python.
