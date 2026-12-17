@@ -1,0 +1,58 @@
+# PeerTube for webOS: https://github.com/pustal/Peertube-for-WebOS
+# The file name (without .yml) is the app id, as in appinfo.json.
+
+# Display name of the application
+title: PeerTube
+# Publicly accessible HTTPS link to the icon image itself (not a github.com/.../blob/ page)
+iconUri: https://raw.githubusercontent.com/pustal/Peertube-for-WebOS/main/assets/icons/source/icon-512.png
+# The manifest of the latest release (written by `npm run package` in Peertube-for-WebOS)
+manifestUrl: https://github.com/pustal/Peertube-for-WebOS/releases/latest/download/io.github.pustal.peertube.manifest.json
+category: multimedia
+# Open source (GPL-3.0-or-later)
+pool: main
+# The app targets the browser engine of webOS 4 (Chromium 53) and newer.
+requirements:
+  webosRelease: '>=4.0'
+# Shown above the description (images from the app's README)
+screenshots:
+  - url: https://raw.githubusercontent.com/pustal/Peertube-for-WebOS/main/docs/screenshots/home.jpg
+    caption: Home
+  - url: https://raw.githubusercontent.com/pustal/Peertube-for-WebOS/main/docs/screenshots/video.jpg
+    caption: Video page
+  - url: https://raw.githubusercontent.com/pustal/Peertube-for-WebOS/main/docs/screenshots/player.jpg
+    caption: Player
+  - url: https://raw.githubusercontent.com/pustal/Peertube-for-WebOS/main/docs/screenshots/channel.jpg
+    caption: Channel
+  - url: https://raw.githubusercontent.com/pustal/Peertube-for-WebOS/main/docs/screenshots/setup.jpg
+    caption: Choosing an instance
+description: |
+  An unofficial client for [PeerTube](https://joinpeertube.org), the
+  federated video platform, made for the TV remote and careful with the TV's
+  small storage. No account needed, but you can sign in to use yours
+  (subscriptions, notifications, likes, Watch later, playlists you can
+  edit, resume across devices).
+
+  - Choose any instance, or one of the largest from the public directory;
+    save several as tabs in the sidebar, each with its own sign-in
+  - Home rows (continue watching, followed channels, live, trending,
+    recent, most liked), a Videos and a Live section with sorting
+  - Search on the instance or on all of PeerTube (Sepia Search)
+  - Follow channels from any instance, without an account: their new
+    videos in one feed
+  - Video, channel and playlist pages, with Play all and Shuffle; comments
+  - Player with PeerTube's adaptive HLS stream (hls.js: quick to jump into
+    long videos and to resume) or a fixed quality, falling back by itself
+    when a stream won't play; seek previews, subtitles, audio tracks,
+    speed, live streams
+  - Resume and "Continue watching", kept on the TV
+  - Sensitive videos hidden by default
+  - Thumbnails are shrunk and kept in a bounded cache, so the app doesn't
+    fill the TV's storage
+
+  Not affiliated with Framasoft or the PeerTube project.
+shortDescription: An unofficial client for PeerTube, the federated video platform.
+# antiFeatures:
+#  NSFW: I don't think this should be tagged as NSFW. Sensitive videos are hidden by default, and although its search and view can be easily turned on, I don't see it much more NSFW than an internet browser with a taggable NSFW search function. I'll leave this commented here anyway in case it's deemed so.
+# Sponsor information, like .github/FUNDING.yml
+funding:
+  ko_fi: pustal
