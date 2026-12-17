@@ -17,8 +17,8 @@ section there. Both produce a draft for a maintainer first; see Rollout.
 `pr-check.yml` ("PR Check") runs `package-lint.yml` for changed packages. For each one it runs
 `repogen.lintpkg` on the package file, `repogen.downloadipk` to fetch the IPK from the manifest, and
 `repogen.check_compat`, which runs `webosbrew-ipk-verify` against firmware data. The results are
-uploaded as an artifact. `package-report.yml` ("PR: Report results") runs on `workflow_run`, with
-no permissions, reads the artifact and posts the report. The PR job itself has no secrets.
+uploaded as an artifact. `package-report.yml` ("PR: Report results") runs on `workflow_run`
+with only the permission to comment, reads the artifact and posts the report. The PR job itself has no secrets.
 
 ## Static, mechanical checks
 
