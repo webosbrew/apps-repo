@@ -1,0 +1,17 @@
+title: Spotify AdFree
+iconUri: https://raw.githubusercontent.com/oledburn/spotify-webos/main/largeIcon.png
+manifestUrl: https://github.com/oledburn/spotify-webos/releases/latest/download/spotify-beehive.manifest.json
+category: streaming
+pool: main
+shortDescription: Spotify TV app with ad blocking
+description: |
+  **BE SURE TO UNINSTALL THE OFFICIAL SPOTIFY TV APP BEFORE INSTALLING**
+
+  # spotify-webos
+  Spotify app for webOS without ads
+
+  ## Features
+  * Advertisements blocking
+
+  ## Pre-requisites
+  * Official Spotify app needs to be uninstalled before installation.
