@@ -28,6 +28,8 @@ screenshots:
     caption: Settings, SponsorBlock
   - url: https://raw.githubusercontent.com/foxi69/youtube-webos/main/docs/assets/settings-remote.jpg
     caption: Settings, the remote's buttons
+requirements:
+  webosRelease: '>=3.0'
 antiFeatures:
   NonFreeNet: Streams from YouTube, a closed service.
 funding:
