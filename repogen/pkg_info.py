@@ -133,6 +133,8 @@ class PackageInfo(TypedDict):
     detailIconUri: NotRequired[str]
     funding: NotRequired[dict]
     screenshots: NotRequired[List[Screenshot]]
+    # Anti-feature key (conf/anti-features.yml) to the reason it applies, in plain text.
+    antiFeatures: NotRequired[dict[str, str]]
     # Added at build time from GitHub, see repogen/stats.py.
     stats: NotRequired[dict]
     pool: str
@@ -204,6 +206,8 @@ def from_package_info(pkgid: str, content: PackageRegistry, offline=False) -> Pa
         pkginfo['funding'] = content['funding']
     if 'screenshots' in content:
         pkginfo['screenshots'] = normalize_screenshots(content['screenshots'])
+    if 'antiFeatures' in content:
+        pkginfo['antiFeatures'] = content['antiFeatures']
     pkginfo['pool'] = valid_pool(content['pool'])
     if 'requirements' in content:
         pkginfo['requirements'] = content['requirements']

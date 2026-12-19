@@ -19,7 +19,7 @@ from repogen.pkg_info import PackageInfo
 from repogen.siteurl import siteurl
 
 MANIFEST_KEYS = ('id', 'title', 'iconUri', 'manifestUrl', 'manifest', 'manifestUrlBeta', 'manifestBeta', 'pool',
-                 'category', 'detailIconUri', 'requirements', 'screenshots', 'stats')
+                 'category', 'detailIconUri', 'requirements', 'screenshots', 'stats', 'antiFeatures')
 
 # Where each pool's API lives, under api/ on the site.
 POOL_DIRS = {'main': '', 'non-free': 'non-free'}
@@ -34,6 +34,9 @@ FULL_DESCRIPTION = 'apps/{id}/full_description.html'
 CATEGORIES = 'categories.json'
 CATEGORY = 'categories/{category}.json'
 CATEGORY_PAGE = 'categories/{category}/{page}.json'
+
+# Shared by every pool, so it lives in api/ itself rather than in a pool's directory.
+ANTI_FEATURES = 'anti-features.json'
 
 
 def fix_manifest_url(item: PackageInfo, app_dir: Path):
@@ -180,6 +183,14 @@ def generate(packages: List[PackageInfo], api_dir: Path, apps_dir: Path = None, 
     print('Generated json data for %d packages.' % len(packages))
 
 
+def generate_anti_features(api_dir: Path, anti_features: List[dict]):
+    """Write api/anti-features.json, the names and descriptions of the keys packages use in
+    `antiFeatures`. `anti_features` is conf/anti-features.yml, whose order the list keeps."""
+    with ensure_open(api_dir.joinpath(ANTI_FEATURES), 'w', encoding='utf-8') as f:
+        json.dump({'antiFeatures': [{'id': a['key'], 'name': a['name'], 'description': a['description']}
+                                    for a in anti_features]}, f, indent=2)
+
+
 if __name__ == '__main__':
     import argparse
 
@@ -191,3 +202,4 @@ if __name__ == '__main__':
     from repogen import conf
 
     generate(pkg_info.list_packages(Path(args.input_dir)), Path(args.output_dir), categories=conf.categories())
+    generate_anti_features(Path(args.output_dir), conf.anti_features())
