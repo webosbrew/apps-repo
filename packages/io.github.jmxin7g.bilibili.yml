@@ -1,0 +1,25 @@
+title: Bilibili for WebOS
+iconUri: https://raw.githubusercontent.com/jmxin7g/bilibili-for-webos/homebrew-v1.2.1/source/app/large-icon-bilibili-solid.png
+manifestUrl: https://github.com/jmxin7g/bilibili-for-webos/releases/download/homebrew-v1.2.1/io.github.jmxin7g.bilibili.manifest.json
+category: streaming
+pool: main
+requirements:
+  webosRelease: '>=11.2'
+antiFeatures:
+  NonFreeNet: Uses Bilibili's video and account services.
+  NonFreeAssets: Includes the Bilibili logo and app icon.
+description: |
+  Bilibili for WebOS is an independent MIT-licensed client for watching Bilibili on LG TVs.
+
+  Use the remote to browse recommendations, trending videos and channels, search with the on-screen keyboard, and select episodes. Playback supports danmaku, available subtitles and resume. Scan the login QR code with the Bilibili mobile app to access followed creators, favorites and viewing history.
+
+  The app and its service run on the TV. This Homebrew package uses `io.github.jmxin7g.bilibili`, the ID of the earlier Homebrew build.
+
+  [Source code](https://github.com/jmxin7g/bilibili-for-webos)
+screenshots:
+  - url: https://raw.githubusercontent.com/jmxin7g/bilibili-for-webos/v1.2.1/docs/screenshots/search.jpg
+    caption: Search with the TV remote
+  - url: https://raw.githubusercontent.com/jmxin7g/bilibili-for-webos/v1.2.1/docs/screenshots/video-detail.jpg
+    caption: Video details
+  - url: https://raw.githubusercontent.com/jmxin7g/bilibili-for-webos/v1.2.1/docs/screenshots/player.jpg
+    caption: Playback controls
