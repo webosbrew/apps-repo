@@ -1,0 +1,36 @@
+title: YouTube Foxtended
+iconUri: https://raw.githubusercontent.com/foxi69/youtube-webos/main/homebrew/icon.png
+manifestUrl: https://raw.githubusercontent.com/foxi69/youtube-webos/main/homebrew/manifest.json
+category: streaming
+pool: main
+shortDescription: YouTube TV app with ad blocking, SponsorBlock, DeArrow and a programmable remote
+description: |
+  YouTube for LG TVs with ad blocking, SponsorBlock, Return YouTube Dislike and DeArrow. For webOS 3 and newer.
+
+  ## Features
+  * No ads on Home, Search and Shorts
+  * [SponsorBlock](https://sponsor.ajay.app/): every kind of part: skip it, be asked first, or only see it
+  * Playback speed from 0.25x to 2x (webOS 4 and newer)
+  * The colour buttons and 0-9 can run an action: sleep timer, sound only, chapters, subtitles, speed
+  * Feed filters: Shorts, live, watched, short or old videos, blocked channels and title keywords
+  * Automatically translated subtitles
+  * OLED care: black screen while the sound plays, true black interface
+
+  The settings open with the GREEN button on the remote.
+
+  ## Casting from a phone
+  This is a separate app next to YouTube. The TV starts a cast by the name "YouTube", so if the official app or
+  another ad-free YouTube app is installed too, the cast opens there. Uninstall it to cast to this one.
+screenshots:
+  - url: https://raw.githubusercontent.com/foxi69/youtube-webos/main/docs/assets/settings-home-feed.jpg
+    caption: Settings, Home feed
+  - url: https://raw.githubusercontent.com/foxi69/youtube-webos/main/docs/assets/settings-sponsorblock.jpg
+    caption: Settings, SponsorBlock
+  - url: https://raw.githubusercontent.com/foxi69/youtube-webos/main/docs/assets/settings-remote.jpg
+    caption: Settings, the remote's buttons
+requirements:
+  webosRelease: '>=3.0'
+antiFeatures:
+  NonFreeNet: Streams from YouTube, a closed service.
+funding:
+  ko_fi: foxi69
