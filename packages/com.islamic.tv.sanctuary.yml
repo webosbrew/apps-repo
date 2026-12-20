@@ -1,0 +1,26 @@
+title: Islamic TV OS
+iconUri: https://raw.githubusercontent.com/Islamicdevcoder/islamic-tv-os/v5.2.0/server/mobile-assets/app-icon-512.png
+manifestUrl: https://github.com/Islamicdevcoder/islamic-tv-os/releases/latest/download/com.islamic.tv.sanctuary.manifest.json
+category: utility
+pool: main
+description: |
+  An ad-free, open-source Islamic home sanctuary for LG webOS TVs (MIT).
+
+  ### Features
+  - **Offline Prayer Times & Hijri Calendar:** Astronomical local calculation with live countdown and selectable calculation methods — no accounts or tracking.
+  - **Interactive Mushaf & Curated Library:** Full Mushaf reader with verse audio, plus an offline library of authentic Quranic verses, Sahih Bukhari & Muslim Hadiths, and morning/evening Adhkar.
+  - **5 Visual Themes & 15 Languages:** Full RTL and LTR support, large living-room typography, and TV remote D-pad navigation.
+  - **No Root Required:** Runs standalone as a standard webOS app. Optional rooted mode adds background PulseAudio Adhan, hardware backlight night dimming, LAN remote control, and Home Assistant MQTT integration.
+
+  Source: https://github.com/Islamicdevcoder/islamic-tv-os
+screenshots:
+  - url: https://raw.githubusercontent.com/Islamicdevcoder/islamic-tv-os/v5.2.0/docs/gallery/01-home-sanctuary.webp
+    caption: Home Sanctuary & Prayer Clock
+  - url: https://raw.githubusercontent.com/Islamicdevcoder/islamic-tv-os/v5.2.0/docs/gallery/02-mushaf-tafsir.webp
+    caption: Interactive Mushaf & Tafsir
+  - url: https://raw.githubusercontent.com/Islamicdevcoder/islamic-tv-os/v5.2.0/docs/gallery/03-reading-10books.webp
+    caption: Offline Islamic Reading Library
+  - url: https://raw.githubusercontent.com/Islamicdevcoder/islamic-tv-os/v5.2.0/docs/gallery/04-masjid-dhikr.webp
+    caption: Adhkar & Masjid Focus Mode
+  - url: https://raw.githubusercontent.com/Islamicdevcoder/islamic-tv-os/v5.2.0/docs/gallery/05-themes-languages.webp
+    caption: Five Themes & 15 Languages
