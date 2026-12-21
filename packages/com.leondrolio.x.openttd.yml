@@ -1,6 +1,6 @@
 title: OpenTTD
-iconUri: https://raw.githubusercontent.com/7coil/webos-openttd/webos/os/webos/public/icon.png
-manifestUrl: https://github.com/7coil/webos-openttd/releases/latest/download/manifest.json
+iconUri: https://raw.githubusercontent.com/LucaBarbaLata/webos-openttd/webos/os/webos/public/icon.png
+manifestUrl: https://github.com/LucaBarbaLata/webos-openttd/releases/latest/download/manifest.json
 category: game
 pool: main
 description: |
