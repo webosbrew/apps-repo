@@ -1,5 +1,5 @@
 title: Bluetooth HID Fix
-iconUri: https://github.com/RF1705/Bluetooth-HID-Fix/releases/latest/download/icon160.png
+iconUri: https://raw.githubusercontent.com/RF1705/Bluetooth-HID-Fix/daa927a1ff3f3007e3f9df1e4be243e503a748de/assets/icon160.png
 manifestUrl: https://github.com/RF1705/Bluetooth-HID-Fix/releases/latest/download/com.rf1705.bluetoothhidfix.manifest.json
 category: system
 pool: main
