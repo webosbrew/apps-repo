@@ -4,6 +4,17 @@ iconUri: https://raw.githubusercontent.com/xtivio/xtivio-iptv/main/web/icon.png
 manifestUrl: https://github.com/xtivio/xtivio-iptv/releases/latest/download/com.xtivio.iptv.manifest.json
 category: multimedia
 pool: main
+screenshots:
+  - url: https://raw.githubusercontent.com/xtivio/xtivio-iptv/main/screenshots/live.jpg
+    caption: Live TV
+  - url: https://raw.githubusercontent.com/xtivio/xtivio-iptv/main/screenshots/player.jpg
+    caption: Player
+  - url: https://raw.githubusercontent.com/xtivio/xtivio-iptv/main/screenshots/categories.jpg
+    caption: Categories
+  - url: https://raw.githubusercontent.com/xtivio/xtivio-iptv/main/screenshots/sources.jpg
+    caption: Playlist sources
+requirements:
+  webosRelease: '>=4.4'
 shortDescription: Free IPTV player for Xtream, M3U and Stalker playlists.
 description: |
   Xtivio is a free, open-source IPTV player for LG webOS (also on Android, Android TV, Windows and Samsung Tizen).
