@@ -1,0 +1,30 @@
+title: TV AI Control
+iconUri: https://raw.githubusercontent.com/rafelis1997/webos-mcp/main/tv-app/icon160.png
+manifestUrl: https://github.com/rafelis1997/webos-mcp/releases/latest/download/com.github.rafelis1997.webosmcp.manifest.json
+category: utility
+pool: main
+requirements:
+  webosRelease: '>=5.0'
+shortDescription: On-TV AI voice assistant, MCP server & web remote for rooted LG TVs
+description: |
+  On-TV AI Voice Assistant, MCP Server (OAuth 2.1), Embedded Tailscale Funnel, and full Web Remote & Configuration UI (`/remote`) for rooted LG webOS Smart TVs.
+
+  Features:
+
+  - **Magic Remote Voice Assistant**: Replaces the Alexa button non-destructively (reversible `mount --bind`) with a glowing bottom bar + dismissible right-side reading card for longer answers.
+  - **Multi-Provider AI**: Configure API keys and pick models for **Google Gemini** (native voice + free tier), **Anthropic Claude**, and **OpenAI GPT** right from `/remote`.
+  - **100% Web-Configurable (`/remote`)**: Configure AI keys & models, Tailscale Funnel (with live login QR/link), Voice Dictionary, Wake-on-LAN, Sleep Timer, MCP OAuth pairing PINs, and guardrails from your phone or PC — no SSH required.
+  - **Screen Vision Q&A & Live Background Web Search**: Ask what movie, game, or streamer is on screen, translate text, check weather, currency, or streaming availability without opening a browser.
+  - **Fast App Navigation**: Deep links + CDP DOM automation (auto-selects first profile, direct Twitch channel jump, Crunchyroll/Stremio search).
+  - **Scenes, Picture Control & Wake-on-LAN**: Voice presets (Cinema, PS5, Night, Audio-Only), sleep timer, and Moonlight Wake-on-LAN auto-discovery.
+
+  Requirements:
+
+  - Rooted LG webOS TV (webOS 5.0 or later) with Homebrew Channel root service
+  - An API key from Google AI Studio (free tier available), Anthropic, or OpenAI
+
+  Source: https://github.com/rafelis1997/webos-mcp (MIT)
+antiFeatures:
+  NonFreeNet: Connects to third-party AI APIs (Google Gemini, Anthropic Claude, or OpenAI GPT) and optionally Tailscale Funnel.
+funding:
+  github: [rafelis1997]
