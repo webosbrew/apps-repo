@@ -1,0 +1,19 @@
+# apps-repo: packages/com.xtivio.iptv.yml  (the file is named after the app id; the guide's example is packages/org.webosbrew.hbchannel.yml)
+title: Xtivio
+iconUri: https://raw.githubusercontent.com/xtivio/xtivio-iptv/main/web/icon.png
+manifestUrl: https://github.com/xtivio/xtivio-iptv/releases/latest/download/com.xtivio.iptv.manifest.json
+category: multimedia
+pool: main
+shortDescription: Free IPTV player for Xtream, M3U and Stalker playlists.
+description: |
+  Xtivio is a free, open-source IPTV player for LG webOS (also on Android, Android TV, Windows and Samsung Tizen).
+  It plays the playlists you already have: Xtream Codes, M3U and Stalker/MAG portals, with live TV, an EPG, movies,
+  series and catch-up.
+
+  * Lightweight, no ads, no analytics, no tracking.
+  * Several playlists, and sports scores and tables.
+
+  **Xtivio contains no channels, streams or playlists.** It is a player only: you bring your own subscription or
+  playlist from a provider you are entitled to use.
+
+  Source code (GPL v3 or later): https://github.com/xtivio/xtivio-iptv
