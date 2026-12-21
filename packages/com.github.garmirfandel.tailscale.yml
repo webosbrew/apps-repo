@@ -3,6 +3,8 @@ iconUri: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-app/main
 manifestUrl: https://github.com/GarmirFandel/webos-tailscale-app/releases/latest/download/manifest.json
 category: utility
 pool: main
+requirements:
+  webosRelease: '>=5.0'
 screenshots:
   - url: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-app/main/screenshots/main.png
     caption: Connection, this TV's addresses and the devices in the tailnet
@@ -40,7 +42,7 @@ description: |
 
   Notes:
 
-  - Tested on webOS 6 (arm64). The installer picks the right build for arm, arm64, 386 and amd64 TVs.
+  - Needs webOS 5 or later. Tested on webOS 6 (arm64). The installer picks the right build for arm, arm64, 386 and amd64 TVs.
   - Tailscale goes to `/media/developer/bin` and starts from `/var/lib/webosbrew/init.d/tailscaled`, the
     same layout as the [command-line installer](https://github.com/GarmirFandel/webos-tailscale), so an
     existing installation is picked up as is.
