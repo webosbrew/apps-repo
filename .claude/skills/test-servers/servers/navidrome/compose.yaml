@@ -1,0 +1,19 @@
+# Test Navidrome. Driven by up.sh, which sets the variables.
+services:
+  navidrome:
+    # Pinned. To bump: see SKILL.md.
+    image: deluan/navidrome:0.65.0
+    container_name: ${NAME}
+    user: "${T_UID}:${T_GID}"
+    restart: "no"
+    ports:
+      - "${PORT}:4533"
+    environment:
+      ND_MUSICFOLDER: /music
+      ND_DATAFOLDER: /data
+      ND_SCANSCHEDULE: "0"
+      ND_LOGLEVEL: info
+      ND_ENABLEUSEREDITING: "false"
+    volumes:
+      - ${D}/data:/data
+      - ${ROOT}/music:/music:ro

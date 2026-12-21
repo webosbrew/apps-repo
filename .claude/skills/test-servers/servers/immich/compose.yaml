@@ -1,0 +1,48 @@
+# Test Immich: the release's own compose set (v3.4.2: server, valkey, postgres with vectorchord) without the
+# machine-learning container. Driven by up.sh, which sets the variables. To bump: see SKILL.md.
+services:
+  immich:
+    image: ghcr.io/immich-app/immich-server:v3.4.2
+    container_name: ${NAME}
+    user: "${T_UID}:${T_GID}"
+    restart: "no"
+    ports:
+      - "${PORT}:2283"
+    environment:
+      DB_HOSTNAME: ${NAME}-db
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      DB_DATABASE_NAME: immich
+      REDIS_HOSTNAME: ${NAME}-redis
+      IMMICH_MACHINE_LEARNING_ENABLED: "false"
+    volumes:
+      - ${D}/library:/data
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+  redis:
+    image: docker.io/valkey/valkey:9@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd
+    container_name: ${NAME}-redis
+    restart: "no"
+  db:
+    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
+    container_name: ${NAME}-db
+    restart: "no"
+    shm_size: 128mb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d immich"]
+      interval: 2s
+      retries: 60
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: immich
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+    volumes:
+      # A named volume: postgres wants its own uid, so a bind mount would not be removable by the invoking user.
+      - db:/var/lib/postgresql/data
+volumes:
+  db:
+    name: ${NAME}-db
