@@ -1,0 +1,40 @@
+title: Outplay
+iconUri: https://raw.githubusercontent.com/dasunNimantha/outplay/main/webos/repo/icon160.png
+detailIconUri: https://raw.githubusercontent.com/dasunNimantha/outplay/main/webos/repo/icon320.png
+manifestUrl: https://github.com/dasunNimantha/outplay/releases/latest/download/com.dasun.outplay.manifest.json
+category: homemedia
+pool: main
+shortDescription: Native media player for USB drives, SMB and NFS shares and DLNA servers
+requirements:
+  webosRelease: '>=5.0'
+screenshots:
+  - url: https://raw.githubusercontent.com/dasunNimantha/outplay/main/docs/screenshots/home.jpg
+    caption: Home
+  - url: https://raw.githubusercontent.com/dasunNimantha/outplay/main/docs/screenshots/player-options.jpg
+    caption: Quick settings while playing
+  - url: https://raw.githubusercontent.com/dasunNimantha/outplay/main/docs/screenshots/folder-grid.jpg
+    caption: Folder
+  - url: https://raw.githubusercontent.com/dasunNimantha/outplay/main/docs/screenshots/music.jpg
+    caption: Music
+  - url: https://raw.githubusercontent.com/dasunNimantha/outplay/main/docs/screenshots/photo-viewer.jpg
+    caption: Photos
+  - url: https://raw.githubusercontent.com/dasunNimantha/outplay/main/docs/screenshots/themes.jpg
+    caption: Themes
+description: |
+  A lightweight replacement for the built-in media player. Pick a file and play it: no server,
+  no account, no library to build.
+
+  - **Sources:** USB drives and hard disks, TV storage, SMB and NFS shares, DLNA servers (Plex,
+    Jellyfin, MiniDLNA).
+  - **Video:** decoded by the TV's hardware decoder (H.264, HEVC including 10-bit); FFmpeg is
+    bundled for formats the system player refuses, such as DTS audio.
+  - **Subtitles and tracks:** SRT, ASS and bitmap subtitles (PGS, VobSub), subtitle size and timing,
+    audio and subtitle track selection, chapters, resume.
+  - **Music, photos and PDFs:** music with cover art, tags, lyrics and a spectrum; a photo viewer
+    with slideshow; a PDF reader.
+  - Six colour themes.
+
+  Root is not required: SMB and NFS shares are read by the app itself. Without root, USB drives on
+  webOS 9 and later are not visible to apps.
+
+  Source code (GPLv3): https://github.com/dasunNimantha/outplay
