@@ -11,7 +11,10 @@ description: |
   This version is not built, maintained, distributed, etc. by OpenTTD Team.  
 
   ## Usage
-
+  
+  On first launch OpenTTD offers to download its graphics (OpenGFX), so the TV needs an internet connection.
+  For sound effects and music, open Check Online Content in the main menu, download OpenSFX and OpenMSX,
+  then pick them in Game Options.
   Use a mouse and keyboard connected to the television set for the best experience.
 
   ## Licencing
