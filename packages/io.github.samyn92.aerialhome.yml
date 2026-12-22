@@ -1,6 +1,6 @@
 title: Aerial Home
 iconUri: https://raw.githubusercontent.com/samyn92/aerial-home/main/docs/icon160.png
-manifestUrl: https://github.com/samyn92/aerial-home/releases/latest/download/io.aerialhome.manifest.json
+manifestUrl: https://github.com/samyn92/aerial-home/releases/latest/download/io.github.samyn92.aerialhome.manifest.json
 category: launcher
 pool: main
 requirements:
