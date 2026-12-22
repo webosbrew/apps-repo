@@ -1,7 +1,7 @@
 title: webOS Doom Launcher
 iconUri: https://raw.githubusercontent.com/pajretX/webos-doom-launcher/main/icon160.png
 manifestUrl: https://github.com/pajretX/webos-doom-launcher/releases/latest/download/com.doom.launcher.manifest.json
-category: games
+category: game
 pool: main
 description: |
   All-in-one **DOOM** launcher for rooted **LG webOS Smart TVs**, bundling two native engines in a single package:
