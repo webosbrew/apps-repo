@@ -1,0 +1,55 @@
+# Prepared Homebrew listing for JellyNative. After maintainer review and publication,
+# copy to packages/io.github.danielseim.jellynative.yml in a fork of webosbrew/apps-repo.
+# Submission requires disclosure of AI-assisted development and meaningful human review.
+title: JellyNative
+iconUri: https://raw.githubusercontent.com/DanielSeim/jellynative/main/pkg/icon160.png
+detailIconUri: https://raw.githubusercontent.com/DanielSeim/jellynative/main/pkg/icon320.png
+manifestUrl: https://github.com/DanielSeim/jellynative/releases/latest/download/io.github.danielseim.jellynative.manifest.json
+category: homemedia
+group: jellyfin
+pool: main
+shortDescription: Native Jellyfin client with hardware video and original FLAC playback
+screenshots:
+  - url: https://raw.githubusercontent.com/DanielSeim/jellynative/v1.0.0/docs/jellynative-screenshots/home.jpg
+    caption: Native Home with generated movie and music libraries
+  - url: https://raw.githubusercontent.com/DanielSeim/jellynative/v1.0.0/docs/jellynative-screenshots/music-player.jpg
+    caption: Fullscreen original music playback
+  - url: https://raw.githubusercontent.com/DanielSeim/jellynative/v1.0.0/docs/jellynative-screenshots/video-zoom.jpg
+    caption: Native video plane with Zoom on an isolated test film
+requirements:
+  # Firmware symbol compatibility is checked from 4.4.2 (the oldest available image).
+  # Physical runtime verification for this project is the B4 running 10.2.2.
+  webosRelease: '>=4.0'
+description: |
+  JellyNative is an independent, unofficial Jellyfin client for LG webOS televisions.
+  It builds on the open-source Native Jelly and PlxNative projects and uses a GPU-rendered
+  native interface and the television's hardware video decoder.
+
+  ### Features
+
+  * Your Jellyfin Home, favorites, movies, series, music libraries, playlists, search and Live TV.
+  * Remote navigation and horizontally scrolling single-row library tabs, in German and English.
+  * Native video playback, audio and subtitle selection, seek, resume, queue, and quality controls.
+  * Native aspect selection on supported exported-window firmware and playback speed on
+    supported seekable direct video. The device record describes the measured rates and limits.
+  * Fullscreen original music playback, albums, artists, songs, shuffle, repeat and background playback.
+  * Original FLAC is decoded to PCM without a lossy substitute. The system audio sink can
+    resample that PCM according to the television's own output configuration.
+  * Password sign-in or Quick Connect to the viewer's own unmodified Jellyfin server.
+  * The release disables external analytics and crash uploading.
+
+  ### Compatibility
+
+  Real-device acceptance has been performed on an LG OLED B4 running webOS 10.2.2.
+  Static firmware checks cover additional 32-bit ARM webOS versions; other actual devices
+  and standard unrooted Developer Mode installation and rollback have yet to be verified.
+  See the [installation and device record](https://github.com/DanielSeim/jellynative/blob/main/docs/jellynative-install.md)
+  for tested media formats, measurements and known limitations.
+
+  JellyNative uses its own app, service and storage IDs. Use the server's HTTPS address where
+  available, particularly on the internet. Install through the standard supported mechanism
+  for your television.
+
+  The project is distributed under GPL-3.0-or-later with the corresponding source.
+  It is independent of the Jellyfin project and LG Electronics.
+  [Source, releases and issue reports](https://github.com/DanielSeim/jellynative).
