@@ -1,0 +1,45 @@
+title: Stremio Native
+iconUri: https://raw.githubusercontent.com/rafelis1997/stremio-webos-native/main/assets/largeIcon.png
+manifestUrl: https://github.com/rafelis1997/stremio-webos-native/releases/latest/download/com.github.rafelis1997.stremionative.manifest.json
+category: streaming
+pool: main
+requirements:
+  webosRelease: '>=5.0'
+shortDescription: Native 60fps C++ Stremio client for LG webOS; bring your own account & addons
+screenshots:
+  - url: https://raw.githubusercontent.com/rafelis1997/stremio-webos-native/main/docs/screenshots/home.jpg
+    caption: Home screen with Hero artwork, Continue Watching, and catalog carousels at 1080p 60fps
+  - url: https://raw.githubusercontent.com/rafelis1997/stremio-webos-native/main/docs/screenshots/intro.jpg
+    caption: Native launch transition animation while Home catalogs load in the background
+description: |
+  # Stremio Native
+
+  *Stremio&trade; is a trademark of its owner. This project is unofficial and is not
+  affiliated with, endorsed by, or sponsored by Stremio. The name is used only to describe
+  protocol and account compatibility.*
+
+  A true native **60 FPS C++17** Stremio client built specifically for LG webOS Smart TVs (ARMv7).
+
+  You bring your own **Stremio account** and your own **addons**. The app ships with no
+  third-party streaming sources, hosts or indexes nothing, and plays only the media streams
+  returned by the addons configured in your account.
+
+  ## Features
+
+  - **Locked 60 FPS Native UI at 1920x1080** powered by C++17, Borealis (SDL2-webOS + NanoVG GLES2), and PowerVR TBDR optimizations
+  - **4K HDR10 / Dolby Vision hardware playback** via native LG webOS `StarfishMediaAPIs`, multi-track audio switching, and video scaling modes
+  - **Full Stremio Account & Addon Sync**: QR code (`link.stremio.com`) or email login, Addon Collection management, Continue Watching, Library filter/sort, and watched bitfield sync
+  - **Stremio Theater TV UI**: Home, Movies, Series, Discover (dynamic addon/catalog/genre filters), Library, Search (native webOS virtual keyboard & voice input), Addons, and Settings
+  - **HTTP/2 Multiplexed Image Reactor**: Single-thread `curl_multi` async downloader, fixed-point ARMv7 decoder, debounced next-title prefetching, and shimmer loading skeletons
+  - **Subtitle Engine**: External SRT/VTT subtitles from user-installed subtitle addons, live sync offset, customizable styling, and 11 UI locales from `Stremio/stremio-translations`
+  - **LG Magic Remote & Hardware Keys**: Full D-pad, Magic Remote pointer hover/click/scroll, Play/Pause/RW/FF, and color shortcut keys
+  - **Zero Root Required**: Runs inside the standard webOS sandbox with no system modifications or background daemons
+
+  Tested on LG NanoCell `55NANO77SRA` (`K8LPN`, ARMv7, PowerVR BXE-4-32, webOS 25).
+
+  ## Open source
+
+  GPL-3.0. Source code, Borealis webOS patch, build scripts, and third-party license list:
+  https://github.com/rafelis1997/stremio-webos-native
+funding:
+  github: [ rafelis1997 ]
