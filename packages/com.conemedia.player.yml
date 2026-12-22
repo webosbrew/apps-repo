@@ -1,0 +1,53 @@
+title: MedioPlayer
+iconUri: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/repository/icon160.png
+manifestUrl: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/repository/com.conemedia.player.manifest.json
+category: multimedia
+pool: non-free
+requirements:
+  webosRelease: '>=4.4'
+shortDescription: Media player for DLNA, Jellyfin, Emby, Plex, WebDAV and IPTV
+screenshots:
+  - url: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/screenshots/home.jpg
+    caption: Home screen
+  - url: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/screenshots/iptv.jpg
+    caption: IPTV channels from the user's own playlist
+  - url: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/screenshots/rete-locale.jpg
+    caption: Local network servers
+  - url: https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/screenshots/aggiungi-server.jpg
+    caption: Adding a Jellyfin, Emby, Plex or WebDAV server
+description: |
+  # MedioPlayer
+
+  A media player for LG webOS TVs, designed for the remote control.
+
+  ## Features
+
+  * **Network sources**: DLNA/UPnP servers, WebDAV, Jellyfin, Emby and Plex
+  * **Network streams**: HTTP/HTTPS, HLS and DASH addresses, M3U and PLS playlists
+  * **IPTV**: your own M3U playlists (HLS and MPEG-TS), with favorite channels and
+    an on-screen number pad for remotes without number keys
+  * **Subtitles**: external SRT/ASS/VTT files and text subtitles embedded in MKV files,
+    from network shares and servers; language detected automatically; customizable size,
+    color, position and background
+  * **Picture format**: original, stretch, 16:9, 4:3, fit and fill, also for 4K videos
+  * **Continue watching**, with automatic playback of the next file in the folder
+
+  ## Languages
+
+  The interface is available in 9 languages and follows the language of the TV
+  (English is used for any other language):
+
+  * Italiano (Italian)
+  * English
+  * Deutsch (German)
+  * Français (French)
+  * Español (Spanish)
+  * Português (Portuguese)
+  * Русский (Russian)
+  * 中文 (Chinese)
+  * 日本語 (Japanese)
+
+  > MedioPlayer is a player only: it ships with no channels, playlists or content.
+  > You play your own files and streams you are legally entitled to use.
+
+  Also available for Android, Windows and Linux: https://github.com/medioman-ita/MedioPlayer/releases/latest
