@@ -1,4 +1,5 @@
 title: webOS Doom Launcher
+shortDescription: DOOM launcher for rooted LG TVs (LZDoom & Crispy Doom).
 iconUri: https://raw.githubusercontent.com/pajretX/webos-doom-launcher/main/icon160.png
 manifestUrl: https://github.com/pajretX/webos-doom-launcher/releases/latest/download/com.doom.launcher.manifest.json
 category: game
