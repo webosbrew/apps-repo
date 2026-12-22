@@ -1,7 +1,7 @@
 title: Aerial Home
 iconUri: https://raw.githubusercontent.com/samyn92/aerial-home/main/docs/icon160.png
 manifestUrl: https://github.com/samyn92/aerial-home/releases/latest/download/io.aerialhome.manifest.json
-category: system
+category: launcher
 pool: main
 requirements:
   webosRelease: '>=6.0'
@@ -12,7 +12,10 @@ description: |
   - Dock and "More apps" drawer, HDMI inputs, reordering
   - Icon styles (TV, App Store, monochrome) and a per-app icon picker
   - Clock, date, greeting and weather; English and German
-  - Replaces LG's home screen (Home button via LG Input Hook, and at power-on)
+  - Shows newly installed apps within about a second
+  - Opens with the Home button: choose it in [Home Chooser](https://github.com/webosbrew/home-chooser).
+    Without Home Chooser it can replace LG's home screen itself, using LG Input Hook for the
+    Home button
 
   Tested on webOS 6.5. Requires root.
 
