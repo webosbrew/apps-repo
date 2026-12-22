@@ -1,18 +1,18 @@
 title: Tailscale Manager
-iconUri: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-app/main/assets/icon160.png
-manifestUrl: https://github.com/GarmirFandel/webos-tailscale-app/releases/latest/download/manifest.json
+iconUri: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-manager/main/assets/icon160.png
+manifestUrl: https://github.com/GarmirFandel/webos-tailscale-manager/releases/latest/download/manifest.json
 category: utility
 pool: main
 requirements:
   webosRelease: '>=5.0'
 screenshots:
-  - url: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-app/main/screenshots/main.png
+  - url: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-manager/main/screenshots/main.png
     caption: Connection, this TV's addresses and the devices in the tailnet
-  - url: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-app/main/screenshots/peer.png
+  - url: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-manager/main/screenshots/peer.png
     caption: A device's details, with exit node, ping and QR code
-  - url: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-app/main/screenshots/settings.png
+  - url: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-manager/main/screenshots/settings.png
     caption: Settings
-  - url: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-app/main/screenshots/versions.png
+  - url: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-manager/main/screenshots/versions.png
     caption: Choosing a Tailscale version, for troubleshooting
 shortDescription: Install, update and control Tailscale on rooted TVs
 description: |
@@ -48,4 +48,4 @@ description: |
     existing installation is picked up as is.
   - MagicDNS and subnet routes are not offered: webOS has a read-only `/etc` and no policy routing.
 
-  Source: https://github.com/GarmirFandel/webos-tailscale-app
+  Source: https://github.com/GarmirFandel/webos-tailscale-manager
