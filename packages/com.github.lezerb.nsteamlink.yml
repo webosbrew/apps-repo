@@ -17,3 +17,6 @@ description: |
 screenshots:
   - url: https://raw.githubusercontent.com/LeZerb/nsteamlink/main/docs/images/controls.png
     caption: Controls while streaming
+
+antiFeatures:
+  NonFreeDep: Needs the proprietary Steam client running on a PC, and the games you own there.
