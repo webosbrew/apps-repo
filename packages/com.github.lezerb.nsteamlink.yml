@@ -1,0 +1,19 @@
+title: NSteamLink
+shortDescription: Steam Remote Play client for webOS TV
+iconUri: https://raw.githubusercontent.com/LeZerb/nsteamlink/main/packaging/webos/icon_large.png
+manifestUrl: https://github.com/LeZerb/nsteamlink/releases/latest/download/com.github.lezerb.nsteamlink.manifest.json
+category: game
+pool: main
+description: |
+  NSteamLink streams the Steam games on your PC to your LG TV.
+
+  - Works with controllers, and the TV remote can act as a controller or mouse.
+  - Pair once, then start recent games from the home screen.
+  - Hardware video decoding.
+
+  Your PC needs Steam with Remote Play enabled, on the same network as the TV.
+
+  This is a webOS port of [kxn/nsteamlink](https://github.com/kxn/nsteamlink).
+screenshots:
+  - url: https://raw.githubusercontent.com/LeZerb/nsteamlink/main/docs/images/controls.png
+    caption: Controls while streaming
