@@ -1,0 +1,51 @@
+title: Tailscale Manager
+iconUri: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-manager/main/assets/icon160.png
+manifestUrl: https://github.com/GarmirFandel/webos-tailscale-manager/releases/latest/download/manifest.json
+category: utility
+pool: main
+requirements:
+  webosRelease: '>=5.0'
+screenshots:
+  - url: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-manager/main/screenshots/main.png
+    caption: Connection, this TV's addresses and the devices in the tailnet
+  - url: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-manager/main/screenshots/peer.png
+    caption: A device's details, with exit node, ping and QR code
+  - url: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-manager/main/screenshots/settings.png
+    caption: Settings
+  - url: https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-manager/main/screenshots/versions.png
+    caption: Choosing a Tailscale version, for troubleshooting
+shortDescription: Install, update and control Tailscale on rooted TVs
+description: |
+  Install, update and control [Tailscale](https://tailscale.com) on a rooted LG webOS TV, from the couch with
+  the remote.
+
+  Unofficial project, not affiliated with or endorsed by Tailscale Inc. or LG. Tailscale is a registered
+  trademark of Tailscale Inc.
+
+  Features:
+
+  - Installs Tailscale and keeps it updated: official static builds from the stable track of
+    `pkgs.tailscale.com`, checked against their published SHA-256, tested on the TV before they replace the
+    old binaries, and rolled back if the new daemon does not start
+  - Connection switch, this TV's addresses, and the devices in your tailnet with their details
+    (direct or relayed connection, ping, QR code of the address)
+  - Log in with a QR code, choose the TV's name in the tailnet, several accounts with switching
+  - Choose an exit node
+  - Optional start with the TV, and a TV notification when Tailscale or this app has a new version
+  - Tailscale's warnings and an expiring device key shown on the TV
+  - For troubleshooting, go back to one of the last stable Tailscale versions
+
+  Requirements:
+
+  - Rooted LG webOS TV with Homebrew Channel (the app asks it for root access by itself)
+  - Internet access from the TV to download Tailscale
+
+  Notes:
+
+  - Needs webOS 5 or later. Tested on webOS 6 (arm64). The installer picks the right build for arm, arm64, 386 and amd64 TVs.
+  - Tailscale goes to `/media/developer/bin` and starts from `/var/lib/webosbrew/init.d/tailscaled`, the
+    same layout as the [command-line installer](https://github.com/GarmirFandel/webos-tailscale), so an
+    existing installation is picked up as is.
+  - MagicDNS and subnet routes are not offered: webOS has a read-only `/etc` and no policy routing.
+
+  Source: https://github.com/GarmirFandel/webos-tailscale-manager
