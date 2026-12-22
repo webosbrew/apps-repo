@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://repo.webosbrew.org/schemas/packages/AntiFeature.json",
+  "title": "PackageAntiFeature",
+  "description": "Key of an anti-feature. Their names and descriptions are in conf/anti-features.yml, published as api/anti-features.json",
+  "type": "string",
+  "enum": [
+    "Ads",
+    "Tracking",
+    "NonFreeNet",
+    "TetheredNet",
+    "NonFreeAssets",
+    "NonFreeDep",
+    "NonFreeAdd",
+    "NoSourceSince",
+    "KnownVuln",
+    "NSFW"
+  ]
+}

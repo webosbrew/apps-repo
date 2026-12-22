@@ -1,0 +1,17 @@
+# Test Music Assistant. Driven by up.sh, which sets the variables.
+# Bridge network, not host: MA's stream server defaults to port 8097, which test-iptv uses on this PC, so up.sh moves
+# it to ${STREAM_PORT} and publishes the LAN address in MA's stream settings; no discovery (mDNS) across the bridge.
+services:
+  music-assistant:
+    # Pinned. To bump: see SKILL.md.
+    image: ghcr.io/music-assistant/server:2.10.15
+    container_name: ${NAME}
+    user: "${T_UID}:${T_GID}"
+    restart: "no"
+    ports:
+      - "${PORT}:8095"
+      - "${STREAM_PORT}:${STREAM_PORT}"
+      - "8927:8927"
+    volumes:
+      - ${D}/data:/data
+      - ${ROOT}/music:/music:ro

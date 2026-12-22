@@ -1,10 +1,11 @@
 title: Sendspin Cinema
 iconUri: https://raw.githubusercontent.com/zonya/sendspin-cinema-webos/main/icon.png
 manifestUrl: https://github.com/zonya/sendspin-cinema-webos/releases/latest/download/com.sendspin.cinema.manifest.json
-category: multimedia
+category: homemedia
 pool: main
 requirements:
   webosRelease: '>=7.0'
+shortDescription: Cinema-style Music Assistant player with album-art theming
 description: |
   A cinema-inspired **Music Assistant** player for LG webOS TVs.
 

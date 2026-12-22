@@ -1,0 +1,41 @@
+title: Magic Mapper
+iconUri: https://raw.githubusercontent.com/afonsojramos/magic-mapper-webos/main/largeIcon.png
+manifestUrl: https://github.com/afonsojramos/magic-mapper-webos/releases/latest/download/com.github.afonsojramos.magicmapper.manifest.json
+category: utility
+pool: main
+shortDescription: Remap LG Magic Remote buttons directly on your TV
+requirements:
+  webosRelease: ">=7.4"
+screenshots:
+  - url: https://raw.githubusercontent.com/afonsojramos/magic-mapper-webos/main/assets/screenshots/remote-buttons.png
+    caption: Remote buttons and their current mappings
+  - url: https://raw.githubusercontent.com/afonsojramos/magic-mapper-webos/main/assets/screenshots/action-catalog.png
+    caption: Catalogue of actions a button can run
+description: |
+  Choose a button on your LG Magic Remote and change what it does. Press the button to
+  identify it by key code, even when the printed shortcut varies by region. You can also
+  choose a button by name.
+
+  - Assign different actions to a single press, a long press or a double press.
+  - Set app-specific rules and choose what happens in other apps.
+  - Test an action before saving it, and back up or restore your mappings.
+  - Disable a shortcut, open an installed app or copy another button.
+  - Adjust OLED light, energy saving, eye comfort and screen power.
+  - Trigger a Home Assistant automation with the webhook preset.
+  - Send IR, HDMI-CEC or TCP commands, or toggle PicCap.
+  - Control supported webOS services, such as volume and mute.
+  - Turn off the Magic Remote pointer or enable infrared input alongside Bluetooth.
+  - Check for other mappers and startup scripts that may interfere with the remote.
+
+  ## Requirements
+
+  Magic Mapper requires a rooted LG TV and Homebrew Channel running as root. Setup starts
+  a background service as root and installs a startup hook. Your mappings keep working
+  after you close the editor and when the TV restarts. Webhooks require `/usr/bin/curl`.
+
+  Run only one mapper at a time. If you use the built-in mapper in Luma, stop it before
+  setting up Magic Mapper. To remove the app and its mappings, choose **Settings →
+  Uninstall Magic Mapper**.
+
+  The native Rust and SDL-webOS app implements the button and action rules of
+  [Magic Mapper](https://github.com/andrewfraley/magic_mapper). It runs without Python.
