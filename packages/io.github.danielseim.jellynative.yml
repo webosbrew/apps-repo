@@ -25,6 +25,12 @@ description: |
   It builds on the open-source Native Jelly and PlxNative projects and uses a GPU-rendered
   native interface and the television's hardware video decoder.
 
+  A central development goal is a seamless transition from the official Jellyfin TV client
+  to JellyNative. Its familiar look and feel, screen layouts, menu structure and navigation
+  flows are the design reference so existing Jellyfin users can feel at home immediately.
+  JellyNative follows the official client's interface conventions rather than those of other
+  custom clients.
+
   ### Features
 
   * Your Jellyfin Home, favorites, movies, series, music libraries, playlists, search and Live TV.
