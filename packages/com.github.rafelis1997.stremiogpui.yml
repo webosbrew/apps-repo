@@ -1,0 +1,23 @@
+title: Stremio GPUI
+iconUri: https://raw.githubusercontent.com/rafelis1997/stremio-gpui/v0.1.1/packaging/largeIcon.png
+manifestUrl: https://github.com/rafelis1997/stremio-gpui/releases/latest/download/com.github.rafelis1997.stremiogpui.manifest.json
+category: streaming
+pool: main
+shortDescription: Browse your Stremio library and play streams from your add-ons on LG TVs
+screenshots:
+  - url: https://github.com/rafelis1997/stremio-gpui/releases/download/v0.1.1/stremio-gpui-home.jpg
+    caption: Home screen with the featured title and catalog carousel
+  - url: https://github.com/rafelis1997/stremio-gpui/releases/download/v0.1.1/stremio-gpui-details.jpg
+    caption: Movie details with synopsis, playback and library controls
+antiFeatures:
+  TetheredNet: Account pairing and library sync use the Stremio account service.
+description: |
+  An unofficial Stremio client for LG webOS TVs with a 32-bit ARM userspace and OpenGL ES.
+  The interface uses Rust and GPUI, and video playback uses the webOS Starfish player.
+
+  Pair a Stremio account by QR code to browse your library, continue watching, or select
+  streams from your configured add-ons. Use the remote to choose episodes, seek, and
+  switch between available audio tracks and subtitles.
+
+  Tested on an ARMv7 LG TV with OpenGL ES 3.2.
+  [Source code and build instructions](https://github.com/rafelis1997/stremio-gpui).
