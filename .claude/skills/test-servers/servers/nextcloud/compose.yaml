@@ -1,0 +1,21 @@
+# Test Nextcloud (+ Memories app, installed by up.sh). One container, SQLite. Driven by up.sh, which sets the variables.
+services:
+  nextcloud:
+    # Pinned. Memories 11.1 supports Nextcloud 34-35. To bump: see SKILL.md.
+    image: nextcloud:34.0.6-apache
+    container_name: ${NAME}
+    # Root inside: the apache image binds port 80 and files belong to www-data. State lives in a named volume.
+    restart: "no"
+    ports:
+      - "${PORT}:80"
+    environment:
+      SQLITE_DATABASE: nextcloud
+      NEXTCLOUD_ADMIN_USER: beanjar
+      NEXTCLOUD_ADMIN_PASSWORD: beanjar-test
+      NEXTCLOUD_TRUSTED_DOMAINS: localhost 127.0.0.1
+    volumes:
+      - html:/var/www/html
+      - ${ROOT}/photos:/seed/photos:ro
+volumes:
+  html:
+    name: ${NAME}

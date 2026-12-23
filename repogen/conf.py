@@ -1,4 +1,5 @@
-"""Editorial settings kept as data in conf/: categories, homepage picks, app groups.
+"""Editorial settings kept as data in conf/: categories, homepage picks, app groups,
+anti-features.
 
 Each file is validated against its schema in content/schemas/conf/ when it is loaded,
 so a mistake there stops the build instead of quietly changing the site."""
@@ -41,6 +42,23 @@ def categories() -> list[dict]:
 
 def home() -> dict:
     return load('home', 'Home.json')
+
+
+def anti_features() -> list[dict]:
+    """conf/anti-features.yml, checked to list every key in AntiFeature.json exactly once.
+
+    The schema restricts the keys a package may use, and this file names and describes
+    them; the two must agree, or a package could use a key the site cannot explain."""
+    entries = load('anti-features', 'AntiFeatures.json')
+    with validators.schemas_dir().joinpath('packages/AntiFeature.json').open() as f:
+        defined = json.load(f)['enum']
+    listed = [a['key'] for a in entries]
+    duplicated = sorted({key for key in listed if listed.count(key) > 1})
+    missing = [key for key in defined if key not in listed]
+    if duplicated or missing:
+        raise ValueError(f'conf/anti-features.yml must list every anti-feature once; '
+                         f'duplicated: {duplicated or "none"}, missing: {missing or "none"}')
+    return entries
 
 
 def groups() -> list[dict]:

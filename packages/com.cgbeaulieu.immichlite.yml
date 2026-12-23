@@ -1,7 +1,8 @@
 title: immich lite
 iconUri: https://raw.githubusercontent.com/cgbeaulieu/immich-lite/main/app/largeIcon.png
 manifestUrl: https://github.com/cgbeaulieu/immich-lite/releases/latest/download/com.cgbeaulieu.immichlite.manifest.json
-category: multimedia
+category: homemedia
+group: immich
 pool: main
 requirements:
   webosRelease: '>=3.0'
