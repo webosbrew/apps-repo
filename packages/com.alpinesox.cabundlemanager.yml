@@ -1,6 +1,6 @@
 title: CA Bundle Manager
 iconUri: https://raw.githubusercontent.com/alpinesox/lg-homebrew-ca-bundle-updater/main/assets/icon.svg
-manifestUrl: https://github.com/alpinesox/lg-homebrew-ca-bundle-updater/releases/download/v0.1.6/manifest.json
+manifestUrl: https://github.com/alpinesox/lg-homebrew-ca-bundle-updater/releases/download/v0.1.7/manifest.json
 category: system
 pool: main
 requirements:
