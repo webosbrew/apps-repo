@@ -1,0 +1,41 @@
+title: Ridge for Proton VPN
+iconUri: https://raw.githubusercontent.com/Diederiki/ridge-webos/main/app/largeIcon.png
+manifestUrl: https://github.com/Diederiki/ridge-webos/releases/latest/download/io.github.diederiki.ridge.manifest.json
+category: utility
+pool: main
+requirements:
+  webosRelease: '>=5.0'
+shortDescription: Control a Proton VPN WireGuard connection with your TV remote.
+antiFeatures:
+  NonFreeNet: Designed for the Proton VPN service and requires a user-supplied profile.
+description: |
+  Ridge is an independent WireGuard client for rooted LG TVs. It stores one profile and lets you connect or disconnect from the remote. It is not affiliated with Proton.
+
+  Download a Linux WireGuard configuration from Proton. Pair a phone on a trusted home network and compare the four digits before saving, or import over an existing SSH connection. Ridge never asks for your Proton password.
+
+  **Requirements**
+
+  - Homebrew Channel with root access, Node.js 8 or later and /dev/net/tun
+  - Support for 32-bit ARMv7 binaries and the system tools in the technical notes
+  - A Proton VPN account and a compatible IPv4 profile
+
+  **Network and privacy**
+
+  - The temporary phone page uses local HTTP with client-side file encryption. Use only a trusted network.
+  - Ridge routes IPv4, temporarily sets system DNS and pauses IPv6 on the active adapter. There is no kill switch or automatic connection on boot.
+  - Disconnect and remove the saved profile before uninstalling. A normal uninstall can leave the root-only configuration on the TV.
+
+  Tested on webOS 5. Other firmware versions are unverified. Screenshots use demo data.
+
+  [Setup, source and limitations](https://github.com/Diederiki/ridge-webos)
+screenshots:
+  - url: https://raw.githubusercontent.com/Diederiki/ridge-webos/main/screenshots/ready.png
+    caption: Ready to connect with a demo profile
+  - url: https://raw.githubusercontent.com/Diederiki/ridge-webos/main/screenshots/pair.png
+    caption: Pairing instructions with an inactive example code
+  - url: https://raw.githubusercontent.com/Diederiki/ridge-webos/main/screenshots/before-connecting.png
+    caption: Review the network changes before connecting
+  - url: https://raw.githubusercontent.com/Diederiki/ridge-webos/main/screenshots/connected.png
+    caption: Example of an active connection
+  - url: https://raw.githubusercontent.com/Diederiki/ridge-webos/main/screenshots/profile.png
+    caption: Replace or remove the saved profile
