@@ -11,12 +11,16 @@ pool: main
 shortDescription: A native Jellyfin client for LG webOS TVs with the look of Litefin
 
 screenshots:
-  - url: https://raw.githubusercontent.com/mac-lucky/jellyrust/v0.13.0/docs/screenshots/jellyrust/home.jpg
+  - url: https://raw.githubusercontent.com/mac-lucky/jellyrust/cdcd9a142ddcba3407ad5bc173280372fdeb824e/docs/screenshots/jellyrust/home.jpg
     caption: Home
-  - url: https://raw.githubusercontent.com/mac-lucky/jellyrust/v0.13.0/docs/screenshots/jellyrust/detail.jpg
+  - url: https://raw.githubusercontent.com/mac-lucky/jellyrust/cdcd9a142ddcba3407ad5bc173280372fdeb824e/docs/screenshots/jellyrust/detail.jpg
     caption: A film's page
-  - url: https://raw.githubusercontent.com/mac-lucky/jellyrust/v0.13.0/docs/screenshots/jellyrust/player.jpg
+  - url: https://raw.githubusercontent.com/mac-lucky/jellyrust/cdcd9a142ddcba3407ad5bc173280372fdeb824e/docs/screenshots/jellyrust/player.jpg
     caption: Playback
+  - url: https://raw.githubusercontent.com/mac-lucky/jellyrust/cdcd9a142ddcba3407ad5bc173280372fdeb824e/docs/screenshots/jellyrust/library.jpg
+    caption: Library
+  - url: https://raw.githubusercontent.com/mac-lucky/jellyrust/cdcd9a142ddcba3407ad5bc173280372fdeb824e/docs/screenshots/jellyrust/settings.jpg
+    caption: Settings
 
 requirements:
   webosRelease: '>=4.0'
