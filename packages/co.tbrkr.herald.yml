@@ -1,9 +1,18 @@
 title: Herald
 iconUri: https://raw.githubusercontent.com/iwinties/herald/main/custom_components/herald/brand/icon.png
-manifestUrl: https://github.com/iwinties/herald/releases/download/v0.11.8/co.tbrkr.herald.json
+manifestUrl: https://github.com/iwinties/herald/releases/latest/download/co.tbrkr.herald.json
 category: utility
 pool: non-free
+requirements:
+  webosRelease: '>=7.0'
 shortDescription: Home Assistant messages and camera views on webOS TV 22 and later.
+screenshots:
+  - url: https://raw.githubusercontent.com/iwinties/apps-repo/28dd9c71fabb60c36320bb00866719b9ceaad131/herald/webos-doorbell.jpg
+    caption: Doorbell camera with two reply buttons. Captured on the webOS emulator.
+  - url: https://raw.githubusercontent.com/iwinties/apps-repo/28dd9c71fabb60c36320bb00866719b9ceaad131/herald/webos-message.jpg
+    caption: A short message with two buttons. Captured on the webOS emulator.
+  - url: https://raw.githubusercontent.com/iwinties/apps-repo/28dd9c71fabb60c36320bb00866719b9ceaad131/herald/webos-controls.jpg
+    caption: Status labels and two Home Assistant controls. Captured on the webOS emulator.
 description: |
   Pair Herald with Home Assistant to display a short message or a camera
   while you watch TV. Start with a text notification in an app you use.
