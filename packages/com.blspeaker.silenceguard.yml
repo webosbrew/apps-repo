@@ -1,0 +1,21 @@
+title: BL speaker Silence Guard
+iconUri: https://raw.githubusercontent.com/italoskakalia-hub/BL_Speaker_Silence_Guard/main/app/largeIcon.png
+manifestUrl: https://github.com/italoskakalia-hub/BL_Speaker_Silence_Guard/releases/latest/download/com.blspeaker.silenceguard.manifest.json
+category: utility
+pool: main
+shortDescription: Stops Bluetooth speakers cutting the first word after silence
+requirements:
+  webosRelease: '>=6.0'
+screenshots:
+  - url: https://raw.githubusercontent.com/italoskakalia-hub/BL_Speaker_Silence_Guard/main/docs/screenshot.png
+    caption: Settings screen
+description: |
+  Some Bluetooth speakers and amplifier boards mute themselves in quiet moments and cut the first word that follows.
+  This app plays a very quiet sound all the time, so the speaker never falls silent. It keeps playing on top of
+  streaming apps and live TV, and starts by itself when the TV boots.
+
+  - No root needed
+  - Three sounds (noise, 15 Hz, 18 kHz), adjustable level and a 5-beep test
+  - English and Greek
+
+  Tested on one TV: LG 43NANO756PR, webOS 6, with a Bluetooth amplifier board. Soundbars, optical and HDMI ARC are untested.
