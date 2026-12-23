@@ -1,0 +1,24 @@
+title: Herald
+iconUri: https://raw.githubusercontent.com/iwinties/herald/main/custom_components/herald/brand/icon.png
+manifestUrl: https://github.com/iwinties/herald/releases/latest/download/co.tbrkr.herald.json
+category: utility
+pool: non-free
+requirements:
+  webosRelease: '>=7.0'
+shortDescription: Home Assistant messages and camera views on webOS TV 22 and later.
+screenshots:
+  - url: https://raw.githubusercontent.com/iwinties/apps-repo/79f2fac33a346e167bf57e0272d6c8dc0bd9cbd2/herald/webos-doorbell.jpg
+    caption: Doorbell camera with two reply buttons. Captured on LG webOS 24 firmware in Beanjar.
+  - url: https://raw.githubusercontent.com/iwinties/apps-repo/79f2fac33a346e167bf57e0272d6c8dc0bd9cbd2/herald/webos-message.jpg
+    caption: A short message with two buttons. Captured on LG webOS 24 firmware in Beanjar.
+  - url: https://raw.githubusercontent.com/iwinties/apps-repo/79f2fac33a346e167bf57e0272d6c8dc0bd9cbd2/herald/webos-controls.jpg
+    caption: Status labels and two Home Assistant controls. Captured on LG webOS 24 firmware in Beanjar.
+description: |
+  Pair Herald with Home Assistant to display a short message or a camera
+  while you watch TV. Start with a text notification in an app you use.
+
+  This LG receiver is a proprietary preview with optional paid features.
+  Overlays depend on the TV and foreground app. Installing from Homebrew
+  Channel alone does not enable automatic startup after a reboot.
+
+  [Installation and startup options](https://herald.tbrkr.co/lg-webos-tv-notifications)
