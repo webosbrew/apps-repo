@@ -1,0 +1,56 @@
+title: JellyRust
+
+iconUri: https://raw.githubusercontent.com/mac-lucky/jellyrust/main/pkg/icon160.png
+detailIconUri: https://raw.githubusercontent.com/mac-lucky/jellyrust/main/pkg/icon320.png
+
+manifestUrl: https://github.com/mac-lucky/jellyrust/releases/latest/download/com.macluckylab.jellyrust.manifest.json
+
+category: multimedia
+pool: main
+
+shortDescription: A native Jellyfin client for LG webOS TVs with the look of Litefin
+
+screenshots:
+  - url: https://raw.githubusercontent.com/mac-lucky/jellyrust/cdcd9a142ddcba3407ad5bc173280372fdeb824e/docs/screenshots/jellyrust/home.jpg
+    caption: Home
+  - url: https://raw.githubusercontent.com/mac-lucky/jellyrust/cdcd9a142ddcba3407ad5bc173280372fdeb824e/docs/screenshots/jellyrust/detail.jpg
+    caption: A film's page
+  - url: https://raw.githubusercontent.com/mac-lucky/jellyrust/cdcd9a142ddcba3407ad5bc173280372fdeb824e/docs/screenshots/jellyrust/player.jpg
+    caption: Playback
+  - url: https://raw.githubusercontent.com/mac-lucky/jellyrust/cdcd9a142ddcba3407ad5bc173280372fdeb824e/docs/screenshots/jellyrust/library.jpg
+    caption: Library
+  - url: https://raw.githubusercontent.com/mac-lucky/jellyrust/cdcd9a142ddcba3407ad5bc173280372fdeb824e/docs/screenshots/jellyrust/settings.jpg
+    caption: Settings
+
+requirements:
+  webosRelease: '>=4.0'
+
+description: |
+  An unofficial, native Jellyfin client for LG webOS televisions with the look of [Litefin](https://github.com/MoazSalem/litefin).
+
+  JellyRust is a fork of [Native Jelly](https://github.com/sostk/native-jelly). It draws its interface directly on the GPU and hands video to the television's own hardware decoder, and it looks like Litefin: a pure black theme, the left rail, Litefin's home rows, detail pages and player controls. It installs as its own app, beside Native Jelly or Litefin.
+
+  **What it does**
+
+  * Sign in to your Jellyfin server with a Quick Connect code approved from another device
+  * Several Jellyfin users on one television, with **Who's watching?** at start
+  * Home, your libraries, Favorites, Random, Search and Continue Watching
+  * Plays a file directly when the television can decode it; anything else is converted by your server, which also records where you stopped and what you finished
+  * Audio and subtitle tracks follow what your server remembers for you, with a preference for dubbed or voice-over audio
+  * Litefin's settings: theme modes, Home, library and details layouts, player buttons, subtitle styles and a PIN for each profile
+  * Optional, each off until you set it up: Seerr for Discover and requests, and MDBList ratings
+  * English, Polish, Spanish, Russian and Belarusian
+
+  **Scope - please read before installing**
+
+  * **Video playback is verified on two televisions:** an LG C1 (2021) on webOS 6.5.3 and an LG C5 (2025) on webOS 10.3.1. On every other firmware from webOS 4.0 up the app is only known to pass a static compatibility check. If you try it on another set, please [report what happened](https://github.com/mac-lucky/jellyrust/issues), whether it worked or not.
+  * **Movies and TV shows only.** No music, photos or live TV.
+  * **Mark as watched at 80%:** stopping a title past 80% marks it played on your server. Settings > Playback changes it.
+
+  No telemetry: the app contains no crash-reporting or analytics code, and unless you set up Seerr or MDBList, the only server it talks to is your Jellyfin server.
+
+  Screenshots show openly licensed films from the Blender Foundation and others, credited in [CREDITS.md](https://github.com/mac-lucky/jellyrust/blob/main/docs/screenshots/CREDITS.md).
+
+  Not affiliated with, endorsed by, or sponsored by the Jellyfin project, LG Electronics, Native Jelly or Litefin.
+
+  Source, release notes and issues: https://github.com/mac-lucky/jellyrust
