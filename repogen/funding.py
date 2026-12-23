@@ -18,6 +18,7 @@ _CRYPTO = {
     'ethereum': ('Ethereum', 'bi-currency-exchange'),
     'litecoin': ('Litecoin', 'bi-coin'),
     'monero': ('Monero', 'bi-coin'),
+    'nano': ('Nano', 'bi-coin'),
 }
 
 
