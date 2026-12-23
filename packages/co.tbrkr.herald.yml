@@ -1,0 +1,15 @@
+title: Herald
+iconUri: https://raw.githubusercontent.com/iwinties/herald/main/custom_components/herald/brand/icon.png
+manifestUrl: https://github.com/iwinties/herald/releases/download/v0.11.8/co.tbrkr.herald.json
+category: utility
+pool: non-free
+shortDescription: Home Assistant messages and camera views on webOS TV 22 and later.
+description: |
+  Pair Herald with Home Assistant to display a short message or a camera
+  while you watch TV. Start with a text notification in an app you use.
+
+  This LG receiver is a proprietary preview with optional paid features.
+  Overlays depend on the TV and foreground app. Installing from Homebrew
+  Channel alone does not enable automatic startup after a reboot.
+
+  [Installation and startup options](https://herald.tbrkr.co/lg-webos-tv-notifications)
