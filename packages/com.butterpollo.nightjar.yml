@@ -1,0 +1,26 @@
+title: Nightjar
+iconUri: https://ramazankara.github.io/nightjar/webos/icon.png
+manifestUrl: https://github.com/RamazanKara/nightjar/releases/latest/download/com.butterpollo.nightjar.manifest.json
+category: game
+pool: main
+shortDescription: Play games from your PC, a client for Sunshine and other Moonlight hosts
+requirements:
+  webosRelease: '>=4.4'
+description: |
+  Nightjar is a Moonlight-compatible client for streaming PC games and the
+  desktop to your LG TV, from a Sunshine or Rubylight host on your local
+  network, with gamepad, keyboard and mouse support.
+
+  This package installs the official universal build for LG TVs from 2018
+  onward. On webOS 5 and newer it uses the DirectMedia v2 pipeline, and on
+  webOS 4 TVs it falls back to the legacy NDL v1 video path with SDL audio.
+  The stream resolution follows what the TV decoder reports it can play,
+  with 1440p and 4K selectable in Settings on webOS 4 TVs that support it.
+
+  Tested on an LG 65UK6500 running webOS 4.4.3, streaming from a Rubylight
+  host at 1920x1080 at 60 fps.
+
+  You need a Sunshine or Rubylight host running on your PC.
+  Source code and releases: https://github.com/RamazanKara/nightjar (GPL-3.0)
+funding:
+  github: [RamazanKara]
