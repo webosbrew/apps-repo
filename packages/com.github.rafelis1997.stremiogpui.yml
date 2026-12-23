@@ -4,6 +4,11 @@ manifestUrl: https://github.com/rafelis1997/stremio-gpui/releases/latest/downloa
 category: streaming
 pool: main
 shortDescription: Browse your Stremio library and play streams from your add-ons on LG TVs
+screenshots:
+  - url: https://github.com/rafelis1997/stremio-gpui/releases/download/v0.1.1/stremio-gpui-home.jpg
+    caption: Home screen with the featured title and catalog carousel
+  - url: https://github.com/rafelis1997/stremio-gpui/releases/download/v0.1.1/stremio-gpui-details.jpg
+    caption: Movie details with synopsis, playback and library controls
 antiFeatures:
   TetheredNet: Account pairing and library sync use the Stremio account service.
 description: |
