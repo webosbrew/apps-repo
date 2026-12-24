@@ -1,0 +1,26 @@
+title: RustFin
+iconUri: https://github.com/harleybong/rustfin/releases/latest/download/icon.png
+manifestUrl: https://github.com/harleybong/rustfin/releases/latest/download/app.rustfin.webos.manifest.json
+category: homemedia
+group: jellyfin
+pool: main
+requirements:
+  webosRelease: '>=4.0'
+shortDescription: Lightweight client for your own Jellyfin or Ferrofin server
+description: |
+  RustFin is a lightweight movie and series client for your own Jellyfin or
+  Ferrofin server. It ships no content and no account of its own: you connect
+  it to a server you run, by local network discovery, by address, or with
+  Quick Connect.
+  The interface is a minimal ES5 web app built for the Chromium 53 engine in
+  webOS 4.4, with no backdrop blur, no rotating hero, no focus scaling, fixed
+  size artwork requested from the server at card size, short rows and a
+  virtualized library grid. A small local Rust service in the package talks
+  to the server, keeps the session and reports playback progress.
+  Features: continue watching, next episodes, recently added, libraries, search as you type, details seasons episodes cast, direct play real codec profile, audio subtitle including embedded image without burn in, quality ladder original to 144p, profiles remembered servers automatic connection, Portuguese English Spanish, dark light OLED themes.
+  Tested on a real LG 65UK6500 running webOS 4.4. Target is webOS 4.x and newer. Source code is MIT licensed.
+screenshots:
+  - url: https://github.com/harleybong/rustfin/releases/latest/download/webos-home-pt.png
+    caption: Home
+  - url: https://github.com/harleybong/rustfin/releases/latest/download/webos-player-pt.png
+    caption: Player
