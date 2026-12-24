@@ -1,5 +1,5 @@
 title: RustFin
-iconUri: https://github.com/harleybong/rustfin/releases/latest/download/icon.png
+iconUri: https://raw.githubusercontent.com/harleybong/rustfin/main/crates/rustfin-pc/assets/rustfin.png
 manifestUrl: https://github.com/harleybong/rustfin/releases/latest/download/app.rustfin.webos.manifest.json
 category: homemedia
 group: jellyfin
