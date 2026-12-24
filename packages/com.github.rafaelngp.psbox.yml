@@ -1,0 +1,19 @@
+title: PSBox Cloud Gaming
+iconUri: https://raw.githubusercontent.com/RafaelNGP/psbox-cloud-gaming/v1.9.9/ps5/sce_sys/icon0.png
+manifestUrl: https://github.com/RafaelNGP/psbox-cloud-gaming/releases/latest/download/com.github.rafaelngp.psbox.manifest.json
+category: game
+pool: main
+shortDescription: Stream games from Xbox Cloud Gaming on your LG TV.
+description: |
+  PSBox is an unofficial Xbox Cloud Gaming client for LG webOS. Sign in with
+  your own Microsoft account, browse the catalog with the LG Magic Remote
+  or a gamepad, and play with a compatible controller.
+
+  PSBox runs as a native webOS app and requires no root access.
+
+  Game availability depends on your region and account. Some titles require
+  a Game Pass plan that includes cloud gaming.
+requirements:
+  webosRelease: '>=6.0'
+antiFeatures:
+  NonFreeNet: Game streaming uses Microsoft's Xbox Cloud Gaming service.
