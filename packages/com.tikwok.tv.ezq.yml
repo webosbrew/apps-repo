@@ -1,6 +1,6 @@
 title: TikWok TV
 iconUri: https://raw.githubusercontent.com/EZQ-ER/TikWok-TV/main/usr/palm/applications/com.tikwok.tv.ezq/icon.png
-manifestUrl: https://github.com/EZQ-ER/TikWok-TV/releases/download/Stable/com.tikwok.tv.ezq.manifest.json
+manifestUrl: https://github.com/EZQ-ER/TikWok-TV/releases/download/MStable/com.tikwok.tv.ezq.manifest.json
 category: multimedia
 pool: main
 requirements:
