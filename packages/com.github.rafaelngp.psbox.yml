@@ -17,3 +17,12 @@ requirements:
   webosRelease: '>=6.0'
 antiFeatures:
   NonFreeNet: Game streaming uses Microsoft's Xbox Cloud Gaming service.
+screenshots:
+  - url: https://github.com/RafaelNGP/psbox-cloud-gaming/releases/download/v1.9.9/ps5-01_home_screen.png
+    caption: "Home (PS5 version)"
+  - url: https://github.com/RafaelNGP/psbox-cloud-gaming/releases/download/v1.9.9/ps5-02_game_details.png
+    caption: "Game details (PS5 version)"
+  - url: https://github.com/RafaelNGP/psbox-cloud-gaming/releases/download/v1.9.9/ps5-05_game_launching.png
+    caption: "Game launch (PS5 version)"
+  - url: https://github.com/RafaelNGP/psbox-cloud-gaming/releases/download/v1.9.9/ps5-06_splash_screen.png
+    caption: "Startup (PS5 version)"
