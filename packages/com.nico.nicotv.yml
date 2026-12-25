@@ -1,0 +1,26 @@
+title: Nicominecith TV
+iconUri: https://raw.githubusercontent.com/Nicominecith/Nicominecithtv/main/webos/largeIcon.png
+manifestUrl: https://raw.githubusercontent.com/Nicominecith/Nicominecithtv/main/repo/com.nico.nicotv.manifest.json
+category: streaming
+pool: non-free
+
+antiFeatures:
+  NonFreeNet: Requires the Twitch platform and its services.
+
+description: |
+  # Nicominecith TV
+
+  An unofficial Twitch client designed for LG webOS televisions.
+
+  Features:
+  - Watch Twitch livestreams
+  - Interactive Twitch chat
+  - Emote support
+  - Live notifications for followed channels
+  - Remote-friendly television interface
+  - English and German language support
+
+  This project is not affiliated with or endorsed by Twitch.
+
+  Source code:
+  https://github.com/Nicominecith/Nicominecithtv
