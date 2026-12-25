@@ -1,0 +1,68 @@
+title: HLS Stream Player
+iconUri: https://raw.githubusercontent.com/yavuzKomecoglu/hls-stream-player/main/webos/static/largeIcon.png
+manifestUrl: https://github.com/yavuzKomecoglu/hls-stream-player/releases/latest/download/com.hlsstreamplayer.tv.manifest.json
+category: multimedia
+pool: main
+requirements:
+  webosRelease: '>=4.0'
+shortDescription: Player for your own HLS / M3U playlists and Xtream Codes accounts.
+screenshots:
+  - url: https://raw.githubusercontent.com/yavuzKomecoglu/hls-stream-player/main/docs/screenshots/en/webos-home.jpg
+    caption: Home with a featured series and shelves per category
+  - url: https://raw.githubusercontent.com/yavuzKomecoglu/hls-stream-player/main/docs/screenshots/en/webos-live-tv.jpg
+    caption: Live TV with searchable categories
+  - url: https://raw.githubusercontent.com/yavuzKomecoglu/hls-stream-player/main/docs/screenshots/en/webos-movies.jpg
+    caption: Movies
+  - url: https://raw.githubusercontent.com/yavuzKomecoglu/hls-stream-player/main/docs/screenshots/en/webos-series-progress.jpg
+    caption: Series cards show the last watched episode and how far you got
+  - url: https://raw.githubusercontent.com/yavuzKomecoglu/hls-stream-player/main/docs/screenshots/en/webos-next-episode.jpg
+    caption: Next Episode button with a countdown
+  - url: https://raw.githubusercontent.com/yavuzKomecoglu/hls-stream-player/main/docs/screenshots/en/webos-welcome.jpg
+    caption: First start, before you add a playlist
+description: |
+  A free, open-source player for **your own** HLS / M3U playlists and Xtream Codes accounts. It sorts a raw playlist into Live TV, Movies and Series and shows them in an interface made for the TV remote.
+
+  **No content included.** The app does not provide, host, sell or link to any channels, movies, series or playlists. It starts empty, and you add sources you have the right to watch.
+
+  ### Sources
+
+  - M3U / M3U8 playlists by URL and Xtream Codes accounts (a pasted `get.php` link works too)
+  - Several playlists side by side, switch between them any time
+  - Account expiry date and allowed connections for Xtream Codes
+  - Very large playlists: chunked parsing, an on-device cache and virtualized grids
+
+  ### Library
+
+  - Automatic split into Live TV, Movies and Series, with episodes grouped into seasons
+  - Home page with a featured title, Continue Watching and shelves per category
+  - Category column with its own search, global search and sorting
+  - Favorites, watch history and resume
+  - Series cards show the last watched episode and your progress in it
+
+  ### Player
+
+  - Plays through the TV's built-in media player by default; hls.js can be chosen instead
+  - HLS, MPEG-TS, MP4, MKV and HEVC, as far as your TV model can decode them
+  - Audio and subtitle track selection, picture modes, channel list and CH+ / CH− zapping
+  - Next Episode button with a countdown, and automatic playback of the next episode
+  - Adjustable reconnection for live streams that drop or freeze
+
+  ### On the TV
+
+  - Works with the Magic Remote pointer and with standard remotes, including the color keys
+  - Playlists and settings survive app updates
+  - English and Turkish, following the TV's language or chosen in Settings
+
+  ### Privacy
+
+  No account, ads, analytics or backend. Playlists, favorites and history stay on the TV, and the app only contacts the playlist, stream and artwork addresses that come from your sources.
+
+  ### Good to know
+
+  - Needs webOS 4.0 or newer (2018 models and later). Root is not required.
+  - There is no program guide (EPG) in the TV app.
+  - To try it without a playlist of your own, add the [demo playlist](https://github.com/yavuzKomecoglu/hls-stream-player/tree/main/demo) of public test streams and openly licensed Blender films. The screenshots show it.
+
+  [User guide](https://github.com/yavuzKomecoglu/hls-stream-player/blob/main/docs/USER_GUIDE.md) · [Changelog](https://github.com/yavuzKomecoglu/hls-stream-player/blob/main/CHANGELOG.md) · [Report a problem](https://github.com/yavuzKomecoglu/hls-stream-player/issues)
+
+  MIT license. Source code: https://github.com/yavuzKomecoglu/hls-stream-player
