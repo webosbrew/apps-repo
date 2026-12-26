@@ -42,5 +42,5 @@ description: |
 
   Not a product of Apple or LG. Source code on [GitHub](https://github.com/chochb/webos-remoteproxy).
 funding:
-  github: chochb
+  github: [ chochb ]
   buy_me_a_coffee: chochb
