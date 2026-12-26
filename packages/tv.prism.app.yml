@@ -1,0 +1,19 @@
+title: Prism
+iconUri: https://raw.githubusercontent.com/ZiadSenior/Prism/main/assets/icon.png
+manifestUrl: https://raw.githubusercontent.com/ZiadSenior/Prism/main/api/apps/tv.prism.app/manifest.json
+category: media
+pool: main
+description: |
+  A native C11 / SDL2 / OpenGL ES 2.0 Jellyfin client for LG webOS TVs, combining Stremio Origin's smooth TV interface and video pipeline with full native Jellyfin server integration.
+
+  **Highlights:**
+  - Smooth 60/48 Hz native OpenGL ES 2.0 interface (zero Chromium overhead)
+  - Quick Connect & username/password login with multi-user profile switching
+  - Direct Play + automatic lossless HLS Remux fallback & transcode bitrate tiers
+  - Hardware-accelerated ASS (`libass`) & native Blu-ray PGS subtitles, 8 streaming presets, italic SRT/WebVTT support, and OpenSubtitles search
+  - Jellyfin SyncPlay, Trickplay seek previews, Skip Intro/Recap/Credits, Watch Paths, and IMDb/Critic/TMDB reviews
+
+  Website: https://prism-webos.vercel.app
+  Source: https://github.com/ZiadSenior/Prism (GPL-3.0)
+
+  *Independent and unofficial; not affiliated with Jellyfin or LG.*
