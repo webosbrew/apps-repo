@@ -1,0 +1,47 @@
+title: RemoteProxy
+iconUri: https://raw.githubusercontent.com/chochb/webos-remoteproxy/main/app/icon130.png
+manifestUrl: https://github.com/chochb/webos-remoteproxy/releases/latest/download/io.github.chochb.remoteproxy.manifest.json
+category: utility
+pool: main
+shortDescription: Use your Apple Siri Remotes directly on your LG TV, no extra hardware
+requirements:
+  webosRelease: '>=5.0'
+screenshots:
+  - url: https://raw.githubusercontent.com/chochb/webos-remoteproxy/main/docs/images/en/wheel.webp
+    caption: Shortcut wheel on top of the picture
+  - url: https://raw.githubusercontent.com/chochb/webos-remoteproxy/main/docs/images/en/favorites.webp
+    caption: Apps and inputs as favorites
+  - url: https://raw.githubusercontent.com/chochb/webos-remoteproxy/main/docs/images/en/home.webp
+    caption: Settings, several remotes with battery level
+  - url: https://raw.githubusercontent.com/chochb/webos-remoteproxy/main/docs/images/en/pairing.webp
+    caption: Step-by-step pairing
+description: |
+  RemoteProxy pairs an Apple Siri Remote with the TV over Bluetooth. Its buttons and touchpad
+  control the LG and, over the network or HDMI-CEC, an Apple TV and other devices.
+
+  - Button mapping for short, double and long press, swiping on the touchpad
+  - Shortcuts and favorites in a menu on top of the picture
+  - Siri button for Siri on the Apple TV or for Home Assistant Assist
+  - Dictation into the TV keyboard through Home Assistant
+  - Notifications and an experimental video doorbell through Home Assistant
+  - Several remotes, each with its own name and settings
+
+  ## Before you install
+
+  - Needs root. A filter hooks into the TV's Bluetooth service through `LD_PRELOAD`. A bug there
+    also disables the Magic Remote, so turn on SSH first.
+  - Every Siri Remote generation works on both tested TVs, OLED CX (webOS 5.6) and OLED C5
+    (webOS 10.3). Other models need a MediaTek Bluetooth chip. The app checks the TV first and
+    changes nothing if it does not fit.
+  - Port 8765 is reachable in the home network. Other devices have to be allowed on the TV.
+
+  ## Uninstalling
+
+  Choose **Setup and system → Remove from this TV** in the app. If you only delete the app, the
+  daemon starts removing itself, the filter and all pairings after about three minutes. Everything
+  is gone after about five.
+
+  Not a product of Apple or LG. Source code on [GitHub](https://github.com/chochb/webos-remoteproxy).
+funding:
+  github: [ chochb ]
+  buy_me_a_coffee: chochb
