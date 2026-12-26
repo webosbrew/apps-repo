@@ -31,7 +31,8 @@ description: |
   - Needs root. A filter hooks into the TV's Bluetooth service through `LD_PRELOAD`. A bug there
     also disables the Magic Remote, so turn on SSH first.
   - Every Siri Remote generation works on both tested TVs, OLED CX (webOS 5.6) and OLED C5
-    (webOS 10.3). Other models need a MediaTek Bluetooth chip. The app checks the TV first and changes nothing if it does not fit.
+    (webOS 10.3). Other models need a MediaTek Bluetooth chip. The app checks the TV first and
+    changes nothing if it does not fit.
   - Port 8765 is reachable in the home network. Other devices have to be allowed on the TV.
 
   ## Uninstalling
