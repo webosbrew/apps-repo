@@ -3,5 +3,8 @@ iconUri: https://raw.githubusercontent.com/lgeadriano-bot/webos-gamepad-manager/
 manifestUrl: https://raw.githubusercontent.com/lgeadriano-bot/webos-gamepad-manager/main/dist/manifest.json
 category: utility
 pool: main
+shortDescription: Pair & auto-reconnect Bluetooth gamepads on rooted webOS TVs
+screenshots:
+  - https://raw.githubusercontent.com/lgeadriano-bot/webos-gamepad-manager/main/screenshots/main.png
 description: |
   Pair Bluetooth LE / Classic gamepads (Xbox Series X/S, DualSense, 8BitDo, etc.) on rooted LG webOS TVs (4.x to 24+, tested on webOS 5.3.1), auto-reconnect them on boot, and optionally use your controller as a TV remote (automatically pauses while RetroArch is running).
