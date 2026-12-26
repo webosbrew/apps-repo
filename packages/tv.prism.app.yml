@@ -1,8 +1,18 @@
 title: Prism
 iconUri: https://raw.githubusercontent.com/ZiadSenior/Prism/main/assets/icon.png
 manifestUrl: https://raw.githubusercontent.com/ZiadSenior/Prism/main/api/apps/tv.prism.app/manifest.json
-category: media
+category: homemedia
+group: jellyfin
 pool: main
+requirements:
+  webosRelease: '>=3.0'
+screenshots:
+  - url: https://raw.githubusercontent.com/ZiadSenior/Prism/main/docs/screenshots/detail.jpg
+    caption: Title Details & Cast
+  - url: https://raw.githubusercontent.com/ZiadSenior/Prism/main/docs/screenshots/profiles.jpg
+    caption: Multi-User Profiles
+funding:
+  ko_fi: ziadsenior
 description: |
   A native C11 / SDL2 / OpenGL ES 2.0 Jellyfin client for LG webOS TVs, combining Stremio Origin's smooth TV interface and video pipeline with full native Jellyfin server integration.
 
