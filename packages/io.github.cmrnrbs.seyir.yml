@@ -1,0 +1,34 @@
+title: Seyir
+iconUri: https://raw.githubusercontent.com/cmrnrbs/seyir/main/chromium/icon.png
+manifestUrl: https://github.com/cmrnrbs/seyir/releases/latest/download/io.github.cmrnrbs.seyir.manifest.json
+category: internet
+pool: main
+shortDescription: "Browser made for the TV remote: blocks ads and cookie banners, has a TV player"
+description: |
+  A web browser made for the sofa: everything works with the arrow keys, OK and Back, and with the Magic Remote pointer. No root needed.
+
+  - A start screen with your own sites, open tabs, recent pages, search and history.
+  - Blocks ads, pop-ups and cookie banners. One press turns it off for a site. A desktop ad blocker does more, so some ads get through.
+  - Plays a page’s video full screen with controls made for the remote.
+  - A menu on every page: hold OK, or move the pointer to the top edge.
+  - Dark and light themes, and six languages: English, Turkish, German, French, Spanish and Russian.
+  - No ads, no analytics, no account needed.
+
+  **Security note:** the TV’s system lacks what Chromium’s sandbox needs, so the browser runs without its sandbox, and sites share a process. A malicious site that exploits a browser bug could read your logins and cookies for other sites. Seyir does not save passwords. Do not sign in to important accounts or enter payment details in it.
+
+  **Engine:** the browser engine is [WebOS-Chromium](https://github.com/sarahahzub/WebOS-Chromium) by sarahahzub, Chromium 151. Seyir adds its own interface to it.
+
+  **Tried on:** an LG OLED C6 (webOS 26). It is meant for webOS 24 and later; reports from other models are welcome. No DRM video (Netflix, Prime Video and the like).
+
+  **Made with AI:** the code was written with coding agents, mainly Claude Code.
+
+  Source, privacy policy and bug reports: [github.com/cmrnrbs/seyir](https://github.com/cmrnrbs/seyir)
+requirements:
+  webosRelease: '>=9.0'
+screenshots:
+  - url: https://raw.githubusercontent.com/cmrnrbs/seyir/v0.2.1/docs/screenshots/start.png
+    caption: Start screen
+  - url: https://raw.githubusercontent.com/cmrnrbs/seyir/v0.2.1/docs/screenshots/menu.png
+    caption: The menu on a page
+  - url: https://raw.githubusercontent.com/cmrnrbs/seyir/v0.2.1/docs/screenshots/player.png
+    caption: TV player
