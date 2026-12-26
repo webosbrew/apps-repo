@@ -1,0 +1,30 @@
+title: Perimeter
+iconUri: https://raw.githubusercontent.com/ByteThis/webos-tapo-camera/main/app/largeIcon.png
+manifestUrl: https://github.com/ByteThis/webos-tapo-camera/releases/latest/download/com.cmiguel.perimeter.manifest.json
+category: utility
+pool: main
+antiFeatures:
+  NonFreeNet: Cameras outside your home use the TP-Link cloud. Cameras at home do not need it.
+requirements:
+  webosRelease: '>=10.0'
+shortDescription: Live Tapo cameras on a rooted LG TV
+description: |
+  Watch your Tapo cameras live on the TV. Everything runs on the TV, without a computer or a server.
+
+  - 1 to 10 cameras on one screen, in the layout and order that you choose, and a fullscreen view in high quality
+  - Cameras at home connect directly over RTSP
+  - Cameras anywhere connect through your Tapo account. This way is not official, and TP-Link does not support it.
+  - Made for the remote, with the option to type on your phone
+
+  Needs root through Homebrew Channel, and a TV with a 64-bit (aarch64) processor. Tested on an LG G5 with webOS 10.3.1.
+
+  Before you uninstall, sign out and delete each camera in the app. This removes the saved passwords and keys from the TV.
+
+  Source: https://github.com/ByteThis/webos-tapo-camera (MIT)
+screenshots:
+  - url: https://raw.githubusercontent.com/ByteThis/webos-tapo-camera/main/docs/images/grid.jpg
+    caption: Six cameras on one screen
+  - url: https://raw.githubusercontent.com/ByteThis/webos-tapo-camera/main/docs/images/fullscreen.jpg
+    caption: Fullscreen view
+  - url: https://raw.githubusercontent.com/ByteThis/webos-tapo-camera/main/docs/images/add-camera.jpg
+    caption: Add a camera
