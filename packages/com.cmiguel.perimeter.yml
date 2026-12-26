@@ -16,7 +16,7 @@ description: |
   - Cameras anywhere connect through your Tapo account. This way is not official, and TP-Link does not support it.
   - Made for the remote, with the option to type on your phone
 
-  Needs root through Homebrew Channel, and a TV with a 64-bit (aarch64) processor. Tested on an LG G5 with webOS 10.3.1.
+  Needs root through Homebrew Channel, and a TV with webOS 10.0 or later and a 64-bit (aarch64) processor. Tested on an LG G5.
 
   Before you uninstall, sign out and delete each camera in the app. This removes the saved passwords and keys from the TV.
 
