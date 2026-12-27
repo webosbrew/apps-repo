@@ -27,6 +27,8 @@ the user asks for one for this test.
      `/etc/starfish-release` in the VM, since a `>=5.3` floor needs that point release or the nearest above);
    - the newest release the package declares or `beanjar list` has (webOS 10 or later), unless the
      floor already is;
+   - for an app that patches the system only on models it supports, also one VM whose model is
+     not on its supported list, to check that it refuses or asks before changing anything;
    - releases in between, as many as there are free VMs, up to every declared major release. A
      feature that breaks on one middle release is a finding too;
    - a host `local` VM when video decoding matters (Pi-hosted VMs cannot decode H.264).
@@ -77,7 +79,8 @@ the user asks for one for this test.
 >    root or not, address, pairing, CORS headers, upload limits, and whether it closes when unused. An init.d entry should be a symlink to a
 >    script in the app's own dir, not a copy. Time the script at boot: it must never block for long (that
 >    can trip Homebrew Channel's failsafe mode), so anything slow has to run in the background.
-> 6. Uninstall; check what is left behind (`/var/lib/webosbrew`, init.d links, mounts, running processes,
+> 6. Uninstall the way a user does (`ares-install --remove` or Homebrew Channel), without first using the
+>    app's own undo, and reboot; check what is left behind (`/var/lib/webosbrew`, init.d links, mounts, running processes,
 >    files in /tmp or /media/developer) and that the TV is as before. For each leftover, check whether it
 >    causes a problem (a dangling init.d link at the next boot, a mount over deleted files, a daemon still
 >    running, a patch still applied), reboot to see it, and say so: a leftover that causes problems is a

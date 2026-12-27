@@ -63,11 +63,15 @@ companion package count as one. The lint warns when a pull request adds more.
 
 ## Forks and rebrands
 
-An app that is a near-copy of one already listed should go upstream as a contribution, not be
-listed beside it. A fork that goes its own way is listed as its own app: it has its own title, ID
-and icon, so it can't be taken for the original, and it keeps the original's licence and
-attribution. The ID rule below says what the ID may not borrow, and a fork also joins the original's
-group when there is one.
+A modded version of an existing app is not accepted, whether the original is listed here or not:
+the same app with a new theme, a different interface layered on top, an extension or a few patches.
+Its changes go upstream as contributions, so the original's users get them too. This holds even
+when the mod has its own title, ID and icon.
+
+A fork that has become a different app, developed on its own rather than reskinned, is listed as
+its own app: it has its own title, ID and icon, so it can't be taken for the original, and it keeps
+the original's licence and attribution. The ID rule below says what the ID may not borrow, and a
+fork also joins the original's group when there is one.
 
 ## No needless root or boot hooks
 
@@ -144,7 +148,14 @@ Apps that change the system, usually with root through Homebrew Channel, need ex
 * Root changes, boot hooks and patches to the system or to other apps are applied only after the
   user asks for them, not on first launch.
 * A patcher checks that it is on a supported firmware or target before changing anything, and
-  otherwise refuses with a clear message, with its controls disabled.
+  otherwise refuses with a clear message, with its controls disabled. It identifies a supported TV
+  by model and firmware, or by the exact files it replaces, not by a component's version alone:
+  one GStreamer or kernel version spans many models. A TV it hasn't been tested on is refused, or
+  gets the change only after the user confirms that it is untested.
+* What the app installs for a system change, such as libraries, scripts and state, lives in the
+  app's own directory. `/var/lib/webosbrew` belongs to Homebrew Channel, and another app puts only
+  its `init.d` link there. A file that has to live elsewhere, such as a system registry, is
+  reverted by the app's undo.
 * The app offers a way to undo what it changed, and an "uninstall" inside the app really removes it.
 * A boot hook must not assume devices or services are ready at boot; anything that waits or
   retries runs in the background.
@@ -160,9 +171,11 @@ Apps that change the system, usually with root through Homebrew Channel, need ex
   their DRM checks afterwards. For the Home button, the Home Screens and launchers rule applies:
   Home Chooser decides what it opens.
 * After uninstall, check what is left: init.d links, mounts, running processes, patched files,
-  data outside the app's directory. A leftover is only acceptable if it causes no problem; one
-  that does, such as a dangling boot link, a mount over deleted files, a daemon still running or a
-  patch still applied, must be fixed before the app is listed.
+  data outside the app's directory. Remove the app the way a user does, from Homebrew Channel or
+  with `ares-install --remove`, without first using the app's own undo, then restart the TV. A
+  leftover is only acceptable if it causes no problem; one that does, such as a dangling boot link,
+  a mount over deleted files, a daemon still running or a patch still applied, must be fixed before
+  the app is listed.
 
 ## Pools and anti-features
 

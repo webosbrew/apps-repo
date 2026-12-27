@@ -33,8 +33,10 @@ heading in AGENTS.md.
 - One new app per pull request; an app and its companion package count as one.
 
 ## Forks and rebrands
-- A near-copy of a listed app should go upstream. A fork that goes its own way has its own title,
-  ID and icon, and keeps the original's licence and attribution.
+- A modded version of an existing app (a new theme, an interface layered on top, an extension or a
+  few patches) is not accepted, even with its own title, ID and icon: its changes go upstream.
+- A fork that has become a different app has its own title, ID and icon, and keeps the original's
+  licence and attribution.
 
 ## Package ID
 - The file name (without .yml) is the package ID and must equal the `id` in the app's manifest.
@@ -78,14 +80,21 @@ heading in AGENTS.md.
   script that blocks for long can trip Homebrew Channel's failsafe mode.
 - Root changes, boot hooks and patches only after the user asks for them, not on first launch;
   patchers refuse cleanly on unsupported firmware; there is a way to undo the change.
+- A patcher identifies a supported TV by model and firmware or the exact files it replaces, not by a
+  component version alone (one GStreamer or kernel version spans many models). An untested TV is
+  refused, or changed only after the user confirms it is untested.
+- What a system change installs (libraries, scripts, state) lives in the app's own directory.
+  `/var/lib/webosbrew` belongs to Homebrew Channel; other apps put only their `init.d` link there.
+  A file that must live elsewhere, such as a system registry, is reverted by the app's undo.
 - Boot hooks must not assume devices are ready at boot; waiting or retrying runs in the background.
 - A server on the TV runs only while needed, without root, behind pairing with a code shown on
   the TV, without `Access-Control-Allow-Origin: *`, and with size-limited uploads.
 - No self-updating: an app must not download and install code or packages itself, especially as
   root. Updates come through the repository.
 - Ask what is left after uninstall (init.d links, mounts, running processes, files outside
-  the app's directory). A leftover that causes a problem, such as a dangling boot link, a
-  mount over deleted files or a patch still applied, must be fixed.
+  the app's directory), removing the app from Homebrew Channel or `ares-install --remove` without
+  the app's own undo first, then restarting. A leftover that causes a problem, such as a dangling
+  boot link, a mount over deleted files or a patch still applied, must be fixed.
 
 ## Screenshots and description
 - Screenshot URLs pinned to a commit or release asset, not a branch. Images at the start or end
