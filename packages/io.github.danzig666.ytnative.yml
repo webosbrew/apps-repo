@@ -1,0 +1,49 @@
+title: ytnative
+iconUri: https://raw.githubusercontent.com/danzig666/ytnative/main/crates/app/pkg/largeIcon.png
+manifestUrl: https://github.com/danzig666/ytnative/releases/latest/download/io.github.danzig666.ytnative.manifest.json
+category: streaming
+pool: main
+shortDescription: Native, ad-free YouTube client modelled on SmartTube
+requirements:
+  webosRelease: '>=4.0'
+antiFeatures:
+  NonFreeNet: Depends on YouTube, a closed service.
+description: |
+  A YouTube client for LG TVs, modelled on SmartTube and written in Rust. It draws its own
+  interface instead of running in a browser, and plays video with the TV's hardware decoder.
+  It installs beside the official YouTube app and does not replace it.
+
+  ## Features
+  * No ads; up to 4K60, VP9, AV1, HDR10 and live streams
+  * [SponsorBlock](https://sponsor.ajay.app/), [DeArrow](https://dearrow.ajay.app/) and
+    [Return YouTube Dislike](https://returnyoutubedislike.com/)
+  * Works without an account, or sign in with a code or QR code for your Home, Subscriptions,
+    History, playlists and notifications; several accounts and brand accounts
+  * Playback speed, chapters, comments, live chat, subtitles, a play queue and a sleep timer
+  * Filters for Shorts, watched videos, mixes, blocked channels and AI channels
+  * Settings PIN and child mode
+  * Casting from the YouTube phone app
+  * 46 interface languages
+
+  ## Compatibility
+  Needs webOS 4 or newer. Root is not required. On webOS 4 there is no HDR yet, playback speed
+  can't be changed, and the video stays full screen beside the comments.
+
+  Some 2019 LCD TVs with a Realtek chip (such as UM7100, UM7400 and UM7600) need a one-time fix
+  before videos play. ytnative applies it when the first video is opened; see the
+  [requirements](https://github.com/danzig666/ytnative#requirements).
+
+  Not affiliated with Google, YouTube, LG or the SmartTube project.
+screenshots:
+  - url: https://raw.githubusercontent.com/danzig666/ytnative/v0.2.106/docs/screenshots/player-smarttube.jpg
+    caption: The player in 4K with the SmartTube-style controls
+  - url: https://raw.githubusercontent.com/danzig666/ytnative/v0.2.106/docs/screenshots/home.jpg
+    caption: Home
+  - url: https://raw.githubusercontent.com/danzig666/ytnative/v0.2.106/docs/screenshots/settings.jpg
+    caption: Settings
+  - url: https://raw.githubusercontent.com/danzig666/ytnative/v0.2.106/docs/screenshots/settings-sponsorblock.jpg
+    caption: SponsorBlock and DeArrow settings
+  - url: https://raw.githubusercontent.com/danzig666/ytnative/v0.2.106/docs/screenshots/search.jpg
+    caption: Search
+  - url: https://raw.githubusercontent.com/danzig666/ytnative/v0.2.106/docs/screenshots/player-youtube.jpg
+    caption: The YouTube-style player controls
