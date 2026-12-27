@@ -33,7 +33,16 @@ jobs:
 
           artifacts_url=${{ github.event.workflow_run.artifacts_url }}
 
-          gh api "$artifacts_url" -q '.artifacts[] | [.name, .archive_download_url] | @tsv' | while read artifact
+          # A re-run keeps the artifacts of every earlier attempt, all under the same
+          # run ID and name, and the API has no attempt field. Take the newest live
+          # artifact of each name, so the report is the latest attempt's.
+          gh api --paginate "${artifacts_url}?per_page=100" -q '.artifacts[]' \
+            | jq -rs '
+                map(select(.expired | not))
+                | group_by(.name)
+                | map(max_by(.created_at))
+                | .[] | [.name, .archive_download_url] | @tsv' \
+            | while read artifact
           do
             IFS=$'\t' read name url <<< "$artifact"
             gh api "$url" > "$name.zip"
@@ -47,12 +56,11 @@ jobs:
             exit
           fi
 
+          # The report holds text the submitter controls, so it never goes through a
+          # step output. An expression pastes its value into the workflow before the
+          # YAML is parsed, and a crafted app description could add inputs of its own.
+          # The comment action reads the file instead.
           echo "issue-number=$(cat 'package-lint-results/issue-number.txt')" >> "${GITHUB_OUTPUT}"
-
-          delimiter="$(openssl rand -hex 16)"
-          echo "content<<${delimiter}" >> "${GITHUB_OUTPUT}"
-          cat 'package-lint-results/lint-report.md' >> "${GITHUB_OUTPUT}"
-          echo "${delimiter}" >> "${GITHUB_OUTPUT}"
 
       - id: find_comment
         name: Find package lint results comment
@@ -69,5 +77,5 @@ jobs:
         with:
           comment-id: ${{ steps.find_comment.outputs.comment-id }}
           issue-number: ${{ steps.extract_package_lint_results.outputs.issue-number }}
-          body: ${{ steps.extract_package_lint_results.outputs.content }}
+          body-path: artifacts/package-lint-results/lint-report.md
           edit-mode: replace

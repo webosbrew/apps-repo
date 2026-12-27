@@ -1,0 +1,14 @@
+# Test Jellyfin for client-app testing. Driven by up.sh, which sets the variables.
+services:
+  jellyfin:
+    # Pinned. To bump: see SKILL.md.
+    image: jellyfin/jellyfin:12.4.20261026-211555
+    container_name: ${TEST_JELLYFIN_NAME:-test-jellyfin}
+    user: "${TJ_UID}:${TJ_GID}"
+    restart: "no"
+    ports:
+      - "${TEST_JELLYFIN_PORT:-8096}:8096"
+    volumes:
+      - ${TEST_JELLYFIN_DIR}/config:/config
+      - ${TEST_JELLYFIN_DIR}/cache:/cache
+      - ${TEST_JELLYFIN_DIR}/media:/media:ro

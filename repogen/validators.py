@@ -5,7 +5,8 @@ from typing import Any, Type
 
 import jsonschema
 from jsonschema.protocols import Validator
-from jsonschema.validators import RefResolver
+from referencing import Registry, Resource
+from referencing.exceptions import NoSuchResource
 
 
 def schemas_dir() -> Path:
@@ -23,6 +24,16 @@ class SchemaValidationError(Exception):
         super().__init__('\n'.join(errors))
 
 
+def _explain(error: jsonschema.ValidationError) -> list[jsonschema.ValidationError]:
+    """A oneOf/anyOf error only says that no branch matched. When the branches differ by
+    type, say why the branch of the value's own type rejected it instead."""
+    if error.context and any(e.validator == 'type' and not e.relative_path for e in error.context):
+        relevant = [e for e in error.context if not (e.validator == 'type' and not e.relative_path)]
+        if relevant:
+            return relevant
+    return [error]
+
+
 def _format_error(error: jsonschema.ValidationError) -> str:
     location = '/'.join(str(p) for p in error.absolute_path) or '(root)'
     return f'{location}: {error.message}'
@@ -31,21 +42,28 @@ def _format_error(error: jsonschema.ValidationError) -> str:
 def validate(validator: Validator, instance: Any) -> None:
     """Validate `instance`, collecting every error. Raises SchemaValidationError
     listing all violations so callers can report them at once."""
-    errors = sorted(validator.iter_errors(instance), key=lambda e: list(e.absolute_path))
+    errors = sorted((e for error in validator.iter_errors(instance) for e in _explain(error)),
+                    key=lambda e: list(e.absolute_path))
     if errors:
         raise SchemaValidationError([_format_error(e) for e in errors])
 
 
 def for_schema(rel_path: str) -> Validator:
-    def schema_handler(uri: str) -> Any:
-        with schemas_dir().joinpath(urllib.parse.urlparse(uri).path.removeprefix('/schemas/')).open() as rf:
-            return json.load(rf)
+    """A validator for content/schemas/<rel_path>.
 
-    schema_path = schemas_dir().joinpath(rel_path)
-    with schema_path.open() as f:
+    Every schema has an $id under https://repo.webosbrew.org/schemas/, and relative $refs
+    resolve against it, as JSON Schema specifies. Those URLs are served from content/schemas
+    here, so validation never goes to the network and sees the schemas of this checkout."""
+
+    def retrieve(uri: str) -> Resource:
+        parsed = urllib.parse.urlparse(uri)
+        if parsed.scheme != 'https' or not parsed.path.startswith('/schemas/'):
+            raise NoSuchResource(ref=uri)
+        with schemas_dir().joinpath(parsed.path.removeprefix('/schemas/')).open() as rf:
+            return Resource.from_contents(json.load(rf))
+
+    with schemas_dir().joinpath(rel_path).open() as f:
         schema = json.load(f)
-        resolver = RefResolver(base_uri=schema_path.as_uri(), referrer=schema, handlers={'https': schema_handler})
-        validator_cls: Type[jsonschema.Validator] = jsonschema.validators.validator_for(schema)
-        validator = validator_cls(resolver=resolver, schema=schema)
-        jsonschema.validate(schema, validator_cls.META_SCHEMA)
-        return validator
+    validator_cls: Type[jsonschema.Validator] = jsonschema.validators.validator_for(schema)
+    validator_cls.check_schema(schema)
+    return validator_cls(schema, registry=Registry(retrieve=retrieve))

@@ -1,8 +1,9 @@
 title: YouTube AdFree
 iconUri: https://raw.githubusercontent.com/webosbrew/youtube-webos/main/assets/largeIcon.png
 manifestUrl: https://github.com/webosbrew/youtube-webos/releases/latest/download/youtube.leanback.v4.manifest.json
-category: multimedia
+category: streaming
 pool: main
+shortDescription: YouTube TV app with ad blocking and SponsorBlock
 description: |
   **BE SURE TO UNINSTALL THE OFFICIAL YOUTUBE TV APP BEFORE INSTALLING**
 
@@ -15,9 +16,10 @@ description: |
 
   **Note:** Configuration screen can be opened by pressing GREEN button on the remote.
 
-  ## Screenshots
-  ![Configuration Screen](https://github.com/webosbrew/youtube-webos/blob/main/screenshots/1_sm.jpg?raw=true)
-  ![Segment Skipped](https://github.com/webosbrew/youtube-webos/blob/main/screenshots/2_sm.jpg?raw=true)
-
   ## Pre-requisites
   * Official YouTube app needs to be uninstalled before installation.
+screenshots:
+  - url: https://github.com/webosbrew/youtube-webos/blob/main/screenshots/1_sm.jpg?raw=true
+    caption: Configuration Screen
+  - url: https://github.com/webosbrew/youtube-webos/blob/main/screenshots/2_sm.jpg?raw=true
+    caption: Segment Skipped

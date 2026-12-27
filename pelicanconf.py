@@ -9,6 +9,8 @@ from pelican.plugins import webassets
 from webassets.cache import MemoryCache
 
 import repogen
+import repogen.conf
+import repogen.stats
 from repogen.siteurl import siteurl
 
 AUTHOR = 'webOS Homebrew Project'
@@ -23,6 +25,8 @@ THEME_TEMPLATES_OVERRIDES = ['./theme/templates']
 
 PLUGINS = [webassets, repogen]
 
+JINJA_FILTERS = {'compact_number': repogen.stats.compact_number}
+
 WEBASSETS_CONFIG = [
     ("CACHE", MemoryCache(1024)),
     ("PYSCSS_LOAD_PATHS", [pelican.themes.webosbrew.scss_dir()]),
@@ -30,14 +34,21 @@ WEBASSETS_CONFIG = [
 
 PATH = 'content'
 
-STATIC_PATHS = ['extra/CNAME', 'extra/favicon.ico', 'schemas', 'apps/icons']
-ARTICLE_EXCLUDES = ['api']
-PAGE_PATHS = ['pages', 'apps', '../packages']
+STATIC_PATHS = ['extra/CNAME', 'extra/favicon.ico', 'extra/llms.txt', 'schemas', 'apps/icons']
+# App pages come from ../packages through the repogen reader. content/apps only
+# holds generated icons, so it is not a page path.
+PAGE_PATHS = ['pages', '../packages']
+
+# The repo has no articles, so Pelican's article-driven templates would only emit
+# empty tags/categories/authors/archives pages for crawlers to index. The plugin
+# writes index.html itself.
+DIRECT_TEMPLATES = []
 
 EXTRA_PATH_METADATA = {
     'apps/icons': {'path': 'apps/icons/'},
     'extra/CNAME': {'path': 'CNAME'},
     'extra/favicon.ico': {'path': 'favicon.ico'},
+    'extra/llms.txt': {'path': 'llms.txt'},
 }
 
 MARKDOWN = {
@@ -45,6 +56,7 @@ MARKDOWN = {
         'markdown.extensions.codehilite': {'css_class': 'highlight'},
         'markdown.extensions.extra': {},
         'markdown.extensions.meta': {},
+        'repogen.mdext': {},
         'markdown.extensions.toc': {
             'permalink': True,
         },
@@ -68,8 +80,10 @@ LOAD_CONTENT_CACHE = False
 # Home/logo link target and top-nav items, consumed by the theme navbar.
 HOME_URL = '/'
 
+# Directory pages keep the trailing slash. GitHub Pages 301-redirects the
+# slashless form, so linking it directly saves a round trip.
 MENUITEMS = (
-    ('Apps', '/apps'),
+    ('Apps', '/apps/'),
     ('Develop', 'https://www.webosbrew.org/develop'),
 )
 
@@ -89,6 +103,7 @@ FOOTER_SECTIONS = [
     {'title': 'Resources', 'links': [
         {'text': 'Develop', 'href': 'https://www.webosbrew.org/develop'},
         {'text': 'Submit an App', 'href': '/submit'},
+        {'text': 'Anti-features', 'href': '/anti-features'},
     ]},
     {'title': 'Links', 'links': [
         {'text': 'webosbrew', 'href': 'https://github.com/webosbrew/', 'icon': 'bi-github'},
@@ -97,21 +112,12 @@ FOOTER_SECTIONS = [
     ]},
 ]
 
-INDEX_APP_CATEGORIES = [
-    ('multimedia', 'Multimedia'),
-    ('game', 'Games'),
-    ('amblight', 'Ambient Light'),
-    ('screensaver', 'Screensavers'),
-    ('utility', 'Utilities'),
-]
-
-# App IDs featured on the homepage, in display order. The blurb for each is
-# taken from the package's manifest (appDescription).
-FEATURED_APPS = [
-    'org.webosbrew.hbchannel',
-    'org.xbmc.kodi',
-    'com.limelight.webos',
-]
+# Editorial settings live as data in conf/, validated against content/schemas/conf/.
+APP_CATEGORIES = repogen.conf.categories()
+FEATURED_APPS = repogen.conf.home().get('featured', [])
+APP_GROUPS = repogen.conf.groups()
+# Named and described here; packages flag them with `antiFeatures`.
+ANTI_FEATURES = repogen.conf.anti_features()
 
 # Following packages will have their IPKs downloaded and hosted on the site
 HOST_PACKAGES: set[str] = {
