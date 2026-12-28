@@ -127,18 +127,23 @@ class PackageInfo(TypedDict):
     manifestUrl: str
     manifestUrlBeta: NotRequired[str]
     category: str
+    group: NotRequired[str]
     description: str
     shortDescription: NotRequired[str]
     detailIconUri: NotRequired[str]
     funding: NotRequired[dict]
     screenshots: NotRequired[List[Screenshot]]
+    # Anti-feature key (conf/anti-features.yml) to the reason it applies, in plain text.
+    antiFeatures: NotRequired[dict[str, str]]
+    # Added at build time from GitHub, see repogen/stats.py.
+    stats: NotRequired[dict]
     pool: str
     requirements: NotRequired[PackageRequirements]
     manifest: PackageManifest
     manifestBeta: NotRequired[PackageManifest]
     lastmodified: datetime
     lastmodified_str: str
-    # Only set on API output, for packages listed in FEATURED_APPS.
+    # Only set on API output, for packages featured in conf/home.yml.
     featured: NotRequired[bool]
 
 
@@ -191,6 +196,8 @@ def from_package_info(pkgid: str, content: PackageRegistry, offline=False) -> Pa
         # Raw markdown source; sanitized after conversion via sanitize_description().
         'description': content.get('description', ''),
     }
+    if 'group' in content:
+        pkginfo['group'] = content['group']
     if 'shortDescription' in content:
         pkginfo['shortDescription'] = content['shortDescription']
     if 'detailIconUri' in content:
@@ -199,6 +206,8 @@ def from_package_info(pkgid: str, content: PackageRegistry, offline=False) -> Pa
         pkginfo['funding'] = content['funding']
     if 'screenshots' in content:
         pkginfo['screenshots'] = normalize_screenshots(content['screenshots'])
+    if 'antiFeatures' in content:
+        pkginfo['antiFeatures'] = content['antiFeatures']
     pkginfo['pool'] = valid_pool(content['pool'])
     if 'requirements' in content:
         pkginfo['requirements'] = content['requirements']
