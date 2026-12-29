@@ -1,0 +1,14 @@
+{
+  "id": "io.github.thazzr.chute",
+  "version": "0.12.0",
+  "type": "web",
+  "title": "Chute",
+  "appDescription": "A client for Silo on LG webOS TVs, made for the remote control. Not an official Silo project.",
+  "iconUri": "https://raw.githubusercontent.com/Thazzr/chute/main/public/largeIcon.png",
+  "sourceUrl": "https://github.com/Thazzr/chute",
+  "rootRequired": false,
+  "ipkUrl": "io.github.thazzr.chute_0.12.0_all.ipk",
+  "ipkHash": {
+    "sha256": "171b920e475056951643889213153c304255fdab981ee276fc044bd0392fd929"
+  }
+}
