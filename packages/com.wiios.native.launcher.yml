@@ -1,0 +1,34 @@
+title: NativeWii
+iconUri: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/icon.png
+manifestUrl: https://github.com/sosaramosalexis/NativeWii/releases/latest/download/com.wiios.native.launcher.manifest.json
+category: launcher
+pool: main
+description: |
+  NativeWii is a native Wii-style launcher for LG webOS TVs, built with Rust and
+  SDL instead of a browser/WebAppMgr runtime.
+
+  - Native 32-bit ARM launcher with GPU-rendered Wii-style channel grid and animations
+  - Real app icons through Home Chooser, generated fallback artwork, HDMI disc tiles
+  - Remote and pointer navigation, channel preview, launch through Luna
+  - App Library, Move/Clear/Reset channels, persistent settings in the app jail
+  - Bundled Wii-style music and sound effects with Music & Sounds volume/mute controls
+  - Dark mode, clock format, CPU/RAM/temperature/FPS stats
+  - Home Chooser integration: select NativeWii as Home; the web WiiOS remains an
+    installable fallback
+screenshots:
+  - url: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/docs/media/home-light.png
+    caption: Light theme home
+  - url: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/docs/media/home-dark.png
+    caption: Dark theme home
+  - url: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/docs/media/channel-preview.png
+    caption: Channel preview
+  - url: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/docs/media/channels-hdmi.png
+    caption: HDMI and empty channels
+  - url: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/docs/media/options.png
+    caption: Wii Options
+  - url: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/docs/media/music-sounds.png
+    caption: Music & Sounds
+  - url: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/docs/media/app-library.png
+    caption: App Library
+funding:
+  github: [sosaramosalexis]
