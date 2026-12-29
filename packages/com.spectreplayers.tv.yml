@@ -1,0 +1,38 @@
+title: Spectre Player
+shortDescription: Play your own live TV and video playlists with the TV remote.
+iconUri: https://raw.githubusercontent.com/mamidag/spectre-player-downloads/main/webos/webos.png
+manifestUrl: https://raw.githubusercontent.com/mamidag/spectre-player-downloads/main/webos/webos.json
+category: multimedia
+pool: non-free
+# First version verified by the catalog checker for the ES2020 bundle.
+requirements:
+  webosRelease: '>=7.4'
+screenshots:
+  - url: https://raw.githubusercontent.com/mamidag/spectre-player-downloads/main/webos/preview.png
+    caption: The classic home screen with Live TV selected in the local demo
+antiFeatures:
+  NonFreeNet: Personal playback uses the proprietary DreamStar Control service.
+  TetheredNet: Device registration and playlist assignment use the Spectre Player panel.
+  NonFreeAssets: The package includes Spectre Player branding and original menu artwork.
+description: |
+  Browse the program guide, save favorite channels and resume movies or series
+  with the TV remote. The live TV list keeps your channel in view as the catalog
+  loads, even when you scroll quickly. Press Back from full screen to return to
+  the same channel and category. Hold OK to open channel actions.
+  Audio and subtitle selection depends on the stream and TV.
+
+  Try the built-in demo with local sample clips. Playing your own media requires
+  the [Spectre Player panel](https://panel.spectreplayers.com/self). Pair your TV
+  and add an authorized playlist from a phone or computer. The panel assigns
+  the playlist to the TV. Direct URL entry on the TV is unavailable.
+  The Servers screen shows the player access period separately from the
+  playlist provider’s expiry date. Redeeming a service code refreshes both
+  the home screen and the Servers screen.
+
+  The player is free and requires no paid player subscription. It includes no
+  TV service, third-party playlists or provider accounts. Your own provider
+  may charge for its service.
+  The community edition installs separately from the LG store package.
+
+  [Privacy notice](https://panel.spectreplayers.com/privacy?lang=en)
+  · [Support](https://panel.spectreplayers.com/support?lang=en)
