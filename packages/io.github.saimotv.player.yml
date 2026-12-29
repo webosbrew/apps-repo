@@ -3,6 +3,8 @@ iconUri: https://saimo-tv.com.br/icons/icon-192.png
 manifestUrl: https://github.com/SaimoTV/saimo-downloads/releases/latest/download/webosbrew.json
 category: multimedia
 pool: non-free
+requirements:
+  webosRelease: '>=4.4'
 screenshots:
   - url: https://saimo-tv.com.br/comunidade/ao-vivo.jpg
     caption: Live channel list with preview
