@@ -37,8 +37,14 @@ description: |
   **Tested on:** LG C3 (OLED), webOS 9.2.1 (firmware 23.20.59). Others have tried it on an LG C1
   (webOS 6.5.3, [#37](https://github.com/pbalazaar/home-plus/issues/37)), an LG C4 (webOS 26,
   [#44](https://github.com/pbalazaar/home-plus/issues/44)) and an LG QNED80 (webOS 25,
-  [#62](https://github.com/pbalazaar/home-plus/issues/62)). It needs webOS 5 (2020) or later: please send a
-  [compatibility report](https://github.com/pbalazaar/home-plus/issues/new?template=compatibility.yml)
+  [#62](https://github.com/pbalazaar/home-plus/issues/62)). An LG UM7400PLB (webOS 4, firmware
+  05.40.97, [#136](https://github.com/pbalazaar/home-plus/issues/136)) was tested with the webOS 4
+  audio fix included in v0.33.0.
+
+  Requires webOS 4.0 (2018) or later. On webOS 4, Control Center works inside Home+ only;
+  the Settings and Input buttons remain LG's, and Sleep Timer and Default Home App are unavailable.
+  See [COMPATIBILITY.md](https://github.com/pbalazaar/home-plus/blob/main/COMPATIBILITY.md) for details.
+  Please send a [compatibility report](https://github.com/pbalazaar/home-plus/issues/new?template=compatibility.yml)
   from yours, whether it went well or not.
 
   Not affiliated with LG, Apple, Google, Stremio, Trakt, Jellyfin, Plex or TMDB. Source, documentation and
@@ -53,4 +59,4 @@ screenshots:
   - url: https://raw.githubusercontent.com/pbalazaar/home-plus/main/docs/screenshots/recents.jpg
     caption: Recents
 requirements:
-  webosRelease: '>=5.0'
+  webosRelease: '>=4.0'
