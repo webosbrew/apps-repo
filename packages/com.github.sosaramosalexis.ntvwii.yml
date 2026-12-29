@@ -13,7 +13,7 @@ description: |
   - True 3840x2160 rendering on 4K TVs with crisp 2x masks, fonts and footer lines
   - Real app icons through Home Chooser, generated fallback artwork, HDMI disc tiles
   - Remote and pointer navigation (pointer hover selects with blue glow), channel preview
-  - App Library, Move/Clear/Reset channels, persistent settings in the app jail
+  - App Library, Move/Clear/Reset channels; empty slots stay empty across restarts; persistent settings in the app jail
   - Bundled Wii-style music and sound effects with Music & Sounds volume/mute controls
   - Dark mode, clock format, optional Live Usage CPU/RAM/temperature/FPS footer stats
   - Clean Reboot TV action and in-app Check for Updates via the Homebrew Channel service
