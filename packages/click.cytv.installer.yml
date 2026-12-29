@@ -1,0 +1,54 @@
+title: CYTV Root Setup
+iconUri: https://cytv.click/get/root.png
+manifestUrl: https://cytv.click/get/root.json
+category: utility
+pool: main
+requirements:
+  webosRelease: '>=5.0'
+shortDescription: For rooted TVs. Install Clean Your TV and configure the Home button.
+description: |
+  For a clean installation on a rooted TV.
+  For older computer-managed installations, use the computer installer for recovery.
+
+  Root Setup uses Home Chooser whenever it is installed. If another launcher
+  is active, choose **Open Home Chooser**, select LG Home and return to Setup.
+  Confirm installation. When Home Chooser opens, select Clean Your TV Home. Without Home Chooser, choose **Install
+  and activate** to let Clean Your TV handle Home directly.
+
+  If Root is incompatible and the No-root checks pass, Setup offers an
+  integrated No-root installation using local TV services. No LG pairing
+  is needed for this route. Once installed, the same tile opens your Home.
+  For an older installation, continue on the computer when prompted.
+  If Python is needed, confirm its preparation before the compatibility
+  checks. An active emergency stop keeps Root Home disabled. The maintenance
+  screen lets you restore LG Home.
+
+  ### Before you start
+
+  Your TV must already be rooted. Homebrew Channel must be able to run the
+  Installer's status check with root privileges. On webOS 11 or later, use
+  Homebrew Channel 0.8.0 or later. If the app reports access denied, update
+  Homebrew and choose **Check status**. To install No-root on an unrooted TV,
+  use CYTV No-root Setup with active Developer Mode, or the desktop or Android installer.
+
+  Setup requires webOS 5.0 or later with Node.js 8 or later and a compatible Python 3.9 or later.
+  The package includes an offline Python runtime for supported ARMv7 TVs.
+  Preparing that runtime requires at least 320 MiB free after installing CYTV
+  Installer. Allow additional space for the installer and product packages.
+
+  ### Updates and removal
+
+  Homebrew Channel updates the Installer app. Clean Your TV's System Updater
+  handles complete product updates. Removing the Installer leaves Clean Your TV
+  installed. To remove the product, use the complete removal action in the
+  Installer or the computer installer.
+
+  [Installation guide](https://github.com/Razdva122/clean-your-tv-lg-webos/blob/main/docs/INSTALL.md)
+  · [Support](https://github.com/Razdva122/clean-your-tv-lg-webos/issues)
+  · [MIT license](https://github.com/Razdva122/clean-your-tv-lg-webos/blob/main/LICENSE)
+  · [Third-party notices](https://github.com/Razdva122/clean-your-tv-lg-webos/blob/main/THIRD_PARTY_NOTICES.md)
+screenshots:
+  - url: https://cytv.click/assets/homebrew/root-checks.png
+    caption: Root Setup checks compatibility on the TV
+  - url: https://cytv.click/assets/homebrew/root-grid.png
+    caption: Home settings in the installed Root edition
