@@ -1,0 +1,29 @@
+title: Saimo TV
+iconUri: https://saimo-tv.com.br/icons/icon-192.png
+manifestUrl: https://github.com/SaimoTV/saimo-downloads/releases/latest/download/webosbrew.json
+category: multimedia
+pool: non-free
+requirements:
+  webosRelease: '>=4.4'
+screenshots:
+  - url: https://saimo-tv.com.br/comunidade/ao-vivo.jpg
+    caption: Live channel list with preview
+  - url: https://saimo-tv.com.br/comunidade/minhas-listas.jpg
+    caption: Adding your own playlist
+  - url: https://saimo-tv.com.br/comunidade/ajustes.jpg
+    caption: Settings
+shortDescription: IPTV player in Portuguese for your own M3U and Xtream playlists.
+description: |
+  IPTV player for the M3U and Xtream playlists you already have. The interface is in
+  Brazilian Portuguese.
+
+  - Live TV, movies, series and radio from your own playlists
+  - Up to 10 profiles, with a kids profile and parental control
+  - Favorites, search and continue watching
+  - Adjustable subtitles, text size, contrast and focus
+  - An account is optional and only syncs your profiles, favorites and playlists
+
+  This package does not include, suggest or download any channel, playlist or add-on.
+  You add your own legally obtained sources.
+
+  No root required. Closed source. Website: https://saimo-tv.com.br
