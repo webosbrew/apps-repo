@@ -29,10 +29,15 @@ Check each of these and comment on any that fail. Skip style nits.
   testing on a real webOS TV; ask how the generated code was reviewed if nothing says so.
 
 ## Home screens and launchers
-- A home screen, launcher or dock must work with Home Chooser (`org.webosbrew.homechooser`):
+- A home screen, launcher or dock must work with Home Chooser (`org.webosbrew.homechooser`);
+  this is a hard requirement, with no exception:
   `"appCategory": ["home"]` in its appinfo.json, and with Home Chooser installed it must not
   take over the Home button itself (`disableHome`, its own key filter or Home redirection).
   Its app list should come from Home Chooser's launcher API rather than its own root.
+- A launcher must not replace LG's Home app (e.g. a higher-version `com.webos.app.home`, or
+  `com.webos.app.fullhome` on 4.5, installed into `/media/system/apps`). If Home Chooser fails the
+  TV must still have LG Home; webOS refuses to launch such a copy on most releases, leaving no
+  Home, and uninstalling the package does not remove it.
 
 ## Changes to the TV
 - An init.d boot entry should be a symlink to a script in the app's own directory, not a
