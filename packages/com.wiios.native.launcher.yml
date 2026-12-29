@@ -1,10 +1,10 @@
-title: NativeWii
+title: NTVWii
 iconUri: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/icon.png
 manifestUrl: https://github.com/sosaramosalexis/NativeWii/releases/latest/download/com.wiios.native.launcher.manifest.json
 category: launcher
 pool: main
 description: |
-  NativeWii is a native Wii-style launcher for LG webOS TVs, built with Rust and
+  NTVWii is a native Wii-style launcher for LG webOS TVs, built with Rust and
   SDL instead of a browser/WebAppMgr runtime.
 
   - Native 32-bit ARM launcher with GPU-rendered Wii-style channel grid and animations
@@ -13,7 +13,7 @@ description: |
   - App Library, Move/Clear/Reset channels, persistent settings in the app jail
   - Bundled Wii-style music and sound effects with Music & Sounds volume/mute controls
   - Dark mode, clock format, CPU/RAM/temperature/FPS stats
-  - Home Chooser integration: select NativeWii as Home; the web WiiOS remains an
+  - Home Chooser integration: select NTVWii as Home; the web WiiOS remains an
     installable fallback
 screenshots:
   - url: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/docs/media/home-light.png
