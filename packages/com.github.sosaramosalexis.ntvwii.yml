@@ -1,6 +1,6 @@
 title: NTVWii
-iconUri: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/icon.png
-manifestUrl: https://github.com/sosaramosalexis/NativeWii/releases/latest/download/com.github.sosaramosalexis.ntvwii.manifest.json
+iconUri: https://raw.githubusercontent.com/sosaramosalexis/NTVWii/main/icon.png
+manifestUrl: https://github.com/sosaramosalexis/NTVWii/releases/latest/download/com.github.sosaramosalexis.ntvwii.manifest.json
 category: launcher
 pool: main
 requirements:
@@ -19,21 +19,21 @@ description: |
   - Clean Reboot TV action and in-app Check for Updates via the Homebrew Channel service
   - Home Chooser integration: select NTVWii as Home; the web WiiOS is an optional fallback
 screenshots:
-  - url: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/docs/media/home-light.png
+  - url: https://raw.githubusercontent.com/sosaramosalexis/NTVWii/main/docs/media/home-light.png
     caption: Light theme home
-  - url: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/docs/media/home-dark.png
+  - url: https://raw.githubusercontent.com/sosaramosalexis/NTVWii/main/docs/media/home-dark.png
     caption: Dark theme home
-  - url: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/docs/media/channel-preview.png
+  - url: https://raw.githubusercontent.com/sosaramosalexis/NTVWii/main/docs/media/channel-preview.png
     caption: Channel preview
-  - url: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/docs/media/channels-hdmi.png
+  - url: https://raw.githubusercontent.com/sosaramosalexis/NTVWii/main/docs/media/channels-hdmi.png
     caption: HDMI and empty channels
-  - url: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/docs/media/options.png
+  - url: https://raw.githubusercontent.com/sosaramosalexis/NTVWii/main/docs/media/options.png
     caption: Wii Options
-  - url: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/docs/media/options-more.png
+  - url: https://raw.githubusercontent.com/sosaramosalexis/NTVWii/main/docs/media/options-more.png
     caption: Wii Options - updates, reboot and about
-  - url: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/docs/media/music-sounds.png
+  - url: https://raw.githubusercontent.com/sosaramosalexis/NTVWii/main/docs/media/music-sounds.png
     caption: Music & Sounds
-  - url: https://raw.githubusercontent.com/sosaramosalexis/NativeWii/main/docs/media/app-library.png
+  - url: https://raw.githubusercontent.com/sosaramosalexis/NTVWii/main/docs/media/app-library.png
     caption: App Library
 funding:
   github: [sosaramosalexis]
