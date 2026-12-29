@@ -1,0 +1,43 @@
+title: Chute
+iconUri: https://raw.githubusercontent.com/Thazzr/chute/main/public/largeIcon.png
+detailIconUri: https://raw.githubusercontent.com/Thazzr/chute/main/art/mark-384.png
+manifestUrl: https://github.com/Thazzr/chute/releases/latest/download/io.github.thazzr.chute.manifest.json
+category: homemedia
+pool: main
+shortDescription: A client for Silo media servers, made for the remote control
+requirements:
+  webosRelease: '>=6.0'
+screenshots:
+  - url: https://raw.githubusercontent.com/Thazzr/chute/main/docs/screenshots/home.webp
+    caption: Home
+  - url: https://raw.githubusercontent.com/Thazzr/chute/main/docs/screenshots/movie-detail.webp
+    caption: A movie's page
+  - url: https://raw.githubusercontent.com/Thazzr/chute/main/docs/screenshots/episodes.webp
+    caption: The episodes of a season
+  - url: https://raw.githubusercontent.com/Thazzr/chute/main/docs/screenshots/player.webp
+    caption: The player
+  - url: https://raw.githubusercontent.com/Thazzr/chute/main/docs/screenshots/search.webp
+    caption: Search
+description: |
+  Chute is a TV app for [Silo](https://github.com/Silo-Server/silo-server), the self-hosted media server. It brings the movies and series on your own Silo server to the TV.
+
+  **You need a Silo server and an account on it.** The app contains no media and no server address.
+
+  ### What it does
+
+  - Sign-in with a code or QR code you confirm on your phone, or with a password; several servers and profiles
+  - Home, Movies, Series, search, watchlist, favourites and history, laid out like Silo's web app
+  - Direct play, and HLS when the server converts, with audio tracks, subtitles, chapters and preview pictures
+  - Skip intro, recap and credits, and the next episode at the end
+  - Works with the arrow keys and with the Magic Remote pointer
+  - German and English
+
+  ### Usage
+
+  Enter your server's address on the TV, then sign in. The [user guide](https://thazzr.github.io/chute/) explains the rest.
+
+  ### Good to know
+
+  - Developed and tested on webOS 24 and newer. webOS 6 is tested by a contributor on an LG C1; webOS 22 and 23 are untested so far.
+  - Trailer cards load their picture from YouTube. Everything else comes from your own server.
+  - Not an official Silo project. "Silo" is a trademark of Silo Media L.L.C.
