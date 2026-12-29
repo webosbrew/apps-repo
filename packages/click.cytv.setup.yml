@@ -29,5 +29,7 @@ description: |
   [Support](https://github.com/Razdva122/clean-your-tv-lg-webos/issues)
   · [Source and license](https://github.com/Razdva122/clean-your-tv-lg-webos)
 screenshots:
+  - url: https://cytv.click/assets/classic.jpg
+    caption: Clean Your TV home screen with the Classic theme and demo apps
   - url: https://cytv.click/assets/homebrew/setup-managed.png
     caption: Setup detects an existing managed installation (earlier catalog versions shown)
