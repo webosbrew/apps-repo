@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://repo.webosbrew.org/schemas/conf/AntiFeatures.json",
+  "title": "AntiFeatures",
+  "description": "Names and descriptions of the anti-features packages flag with `antiFeatures`, in display order (conf/anti-features.yml)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["key", "name", "description"],
+    "properties": {
+      "key": {"$ref": "../packages/AntiFeature.json"},
+      "name": {"type": "string", "minLength": 1, "description": "The anti-feature's name on the site"},
+      "description": {"type": "string", "minLength": 1, "description": "One line saying what the anti-feature means"}
+    }
+  }
+}

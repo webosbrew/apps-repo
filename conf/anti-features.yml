@@ -1,0 +1,41 @@
+# Anti-features: things about an app a user may want to know before installing it, other
+# than its licence, which is what the pool says. A package flags them in its own YAML with
+# `antiFeatures`, a mapping of key to reason. Modelled on F-Droid's Anti-Features, whose
+# keys, names and descriptions are kept where they are shared; NSFW is our own.
+#
+# The keys are defined by content/schemas/packages/AntiFeature.json; the build fails if the
+# two differ. Listed here in display order.
+#
+# key: as used in package files and the API.
+# name: the name shown on the site.
+# description: one line saying what the anti-feature means, on the site and in the API.
+- key: Ads
+  name: Ads
+  description: This app contains advertising
+- key: Tracking
+  name: Tracking
+  description: This app tracks and reports your activity
+- key: NonFreeNet
+  name: Non-Free Network Services
+  description: This app promotes or depends entirely on a non-free network service
+- key: TetheredNet
+  name: Tethered Network Services
+  description: This app depends entirely on a certain instance of a network service
+- key: NonFreeAssets
+  name: Non-Free Assets
+  description: This app contains non-free assets
+- key: NonFreeDep
+  name: Non-Free Dependencies
+  description: This app depends on other non-free apps, or on non-free data you must supply, such as a game you own
+- key: NonFreeAdd
+  name: Non-Free Addons
+  description: This app promotes non-free add-ons
+- key: NoSourceSince
+  name: No Source Since
+  description: The source code is no longer available, no updates possible
+- key: KnownVuln
+  name: Known Vulnerability
+  description: This app contains a known security vulnerability
+- key: NSFW
+  name: NSFW
+  description: This app is mainly used for content not suitable for all audiences

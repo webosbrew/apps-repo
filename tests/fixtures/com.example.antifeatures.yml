@@ -1,0 +1,10 @@
+title: Anti-features fixture
+iconUri: https://example.com/icon.png
+manifestUrl: https://example.com/com.example.antifeatures.manifest.json
+category: game
+pool: main
+description: |
+  A package that flags anti-features, for tests/test_anti_features.py.
+antiFeatures:
+  NonFreeDep: Needs Data.rsdk from your own copy of Sonic Mania.
+  NonFreeNet: Streams from tikwm.com, a third-party TikTok proxy.
