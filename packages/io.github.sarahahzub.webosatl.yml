@@ -1,0 +1,103 @@
+title: ATL WebOS
+iconUri: https://raw.githubusercontent.com/sarahahzub/WebOS-ATL/main/manager/build/manager/art/icon.png
+detailIconUri: https://raw.githubusercontent.com/sarahahzub/WebOS-ATL/main/manager/build/manager/art/icon512.png
+manifestUrl: https://github.com/sarahahzub/WebOS-ATL/releases/latest/download/io.github.sarahahzub.webosatl.manifest.json
+category: utility
+pool: main
+shortDescription: Android apps on your TV, without root
+requirements:
+  webosRelease: '>=4.4'
+description: |
+  ATL WebOS lets you use Android apps on your LG TV, without rooting it. Every app you add gets its own icon on the
+  TV's home screen and opens like any other TV app. There is no emulator and no Android system running in the
+  background: [Android Translation Layer](https://gitlab.com/android_translation_layer/android_translation_layer) runs
+  each app directly on the TV.
+
+  ## Features
+
+  - **Each Android app becomes its own webOS app**, with its own icon and its own data.
+  - **Add apps from your phone or PC:** open the address shown on the TV, enter the PIN, then upload an `.apk`,
+    `.apks`, `.xapk` or `.apkm` file or paste a download link.
+  - **Android's own drawing engine (Skia)** draws apps on the TV's GPU.
+  - **Hardware video** on the TV's own decoder, with sound and picture kept in sync.
+  - **Made for the remote:** D-pad focus as on Android TV, a pointer mode for phone-style apps, and the LG keyboard in
+    text fields.
+  - **Settings for each app** (remote, video, drawing, startup, storage) and a **Get report** button for bug reports.
+  - **Clean uninstall:** removing ATL WebOS also removes every Android app it added.
+
+  ## Limits
+
+  - 32-bit apps only (`armeabi-v7a`).
+  - No Google Play Services, no protected video (Widevine, PlayReady), and no apps that check their integrity or their
+    Play licence.
+  - Most 3D games don't work yet.
+  - Needs about 400 MB of free internal storage.
+
+  ATL WebOS installs no apps itself: you add the ones you have.
+
+  ## Security note
+
+  ATL WebOS runs in LG's Developer Mode, where developer apps can reach each other's files: webOS opens the developer
+  storage to all of them every time the TV starts. Each Android app makes its own data private again when it starts,
+  but ATL WebOS can't fully protect its files from another developer app. Only add Android apps you trust, and only
+  install other developer apps you trust on the same TV.
+
+  ## FAQ
+
+  **How many apps work?**
+  About 700 of the 1043 sample apps we tested worked: video players and streaming apps, music and radio, news readers,
+  tools and Android TV launchers. These tests ran on TV twins (the TV's webOS system in containers on ARM servers), so
+  results on a real TV may vary.
+
+  **Is my TV supported?**
+  LG TVs with webOS 4.4 or newer, in Developer Mode or with Homebrew Channel. To check yours, open ATL WebOS and look at
+  the lights at the top right of its screen. When **Screen on GPU** and **Skia on GPU** are green, apps draw on your
+  TV's GPU. Skia on GPU stays grey until you have opened an app once. If a light stays red or yellow, tap
+  **Report for all apps** at the bottom of the manager page on your phone and attach the file to an issue, so it can
+  be fixed.
+
+  **An app I installed doesn't work. What do I do?**
+  1. Open ATL WebOS on the TV, then open the manager page on your phone or PC.
+  2. Tap the app's card and turn **Extra logging** on.
+  3. Open the app on the TV and make the problem happen again.
+  4. Back on the manager page, tap **Get report** on the app's card. A zip file downloads.
+  5. Open an issue at [sarahahzub/WebOS-ATL](https://github.com/sarahahzub/WebOS-ATL/issues), say what went wrong,
+     and attach the zip.
+
+  **Do I need root or Google Play?**
+  No. ATL WebOS runs as a normal developer app in webOS's own app jail, and apps run without Google services. Apps
+  that need Google Play Services don't work.
+
+  **How do I remove it?**
+  Uninstall ATL WebOS like any other app. The Android apps it added, and their files on a USB drive, are removed with it.
+
+  Source and issues: [sarahahzub/WebOS-ATL](https://github.com/sarahahzub/WebOS-ATL) (GPL-3.0).
+screenshots:
+  - url: https://raw.githubusercontent.com/sarahahzub/WebOS-ATL/main/assets/screenshots/01-manager-tv-screen.png
+    caption: "The ATL WebOS screen on the TV: status lights, address, PIN and installed apps"
+  - url: https://raw.githubusercontent.com/sarahahzub/WebOS-ATL/main/assets/screenshots/11-phone-page-add-app.png
+    caption: "The manager page on a phone: add an app from a file or a link"
+  - url: https://raw.githubusercontent.com/sarahahzub/WebOS-ATL/main/assets/screenshots/12-phone-page-app-settings.png
+    caption: "Settings for one app on the manager page"
+  - url: https://raw.githubusercontent.com/sarahahzub/WebOS-ATL/main/assets/screenshots/13-phone-page-installed-apps.png
+    caption: "Installed apps, problem reports and storage on the manager page"
+  - url: https://raw.githubusercontent.com/sarahahzub/WebOS-ATL/main/assets/screenshots/02-video-app-home.png
+    caption: "A video app's home screen"
+  - url: https://raw.githubusercontent.com/sarahahzub/WebOS-ATL/main/assets/screenshots/03-video-playback.png
+    caption: "Video playing on the TV's hardware decoder"
+  - url: https://raw.githubusercontent.com/sarahahzub/WebOS-ATL/main/assets/screenshots/04-music-app-home.png
+    caption: "A music app"
+  - url: https://raw.githubusercontent.com/sarahahzub/WebOS-ATL/main/assets/screenshots/05-music-playback.png
+    caption: "Music playback"
+  - url: https://raw.githubusercontent.com/sarahahzub/WebOS-ATL/main/assets/screenshots/06-video-app-home-2.png
+    caption: "Another video app"
+  - url: https://raw.githubusercontent.com/sarahahzub/WebOS-ATL/main/assets/screenshots/07-live-streaming-app.png
+    caption: "A live-streaming app"
+  - url: https://raw.githubusercontent.com/sarahahzub/WebOS-ATL/main/assets/screenshots/08-video-player.png
+    caption: "A video player app"
+  - url: https://raw.githubusercontent.com/sarahahzub/WebOS-ATL/main/assets/screenshots/09-social-app-sign-in.png
+    caption: "A social app's TV sign-in screen"
+  - url: https://raw.githubusercontent.com/sarahahzub/WebOS-ATL/main/assets/screenshots/10-social-app-feed.png
+    caption: "A social app's feed"
+funding:
+  github: [sarahahzub]
