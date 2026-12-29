@@ -1,0 +1,30 @@
+title: Lumara
+iconUri: https://raw.githubusercontent.com/gdavidson26/Lumara-WebOS/main/platforms/webos/icons/largeIcon.png
+manifestUrl: https://github.com/gdavidson26/Lumara-WebOS/releases/latest/download/io.github.gdavidson26.lumara.manifest.json
+category: homemedia
+group: jellyfin
+pool: main
+shortDescription: Your Jellyfin library, on your TV
+requirements:
+  webosRelease: '>=5.0'
+description: |
+  Lumara is an app for your Jellyfin library, made for a TV and its remote.
+
+  - Plays your files as they are whenever the TV can, in 4K, HDR and Dolby Vision. When it can't play a film's sound, only the sound is converted.
+  - Films, shows, music and live TV with a guide, and search across all of it.
+  - Several people on one TV, kids' profiles behind a PIN, and Quick Connect sign-in by phone.
+  - Recommendations worked out on the TV itself. They never leave it.
+  - With the free [Lumara Companion](https://github.com/gdavidson26/Lumara-Companion-Jellyfin) plugin on your server: Seerr requests, a release calendar, bookmarks and settings that follow you between devices.
+
+  Lumara has no ads, analytics or tracking. It only talks to your server, and to GitHub if you turn on the check for new versions. It doesn't need a rooted TV. You need a Jellyfin server, version 10.11 or 12.
+screenshots:
+  - url: https://raw.githubusercontent.com/gdavidson26/Lumara-WebOS/main/homebrew/screenshots/home.jpg
+    caption: "Home. Film shown: Caminandes, Blender Foundation, CC BY 3.0"
+  - url: https://raw.githubusercontent.com/gdavidson26/Lumara-WebOS/main/homebrew/screenshots/title.jpg
+    caption: "A film's page"
+  - url: https://raw.githubusercontent.com/gdavidson26/Lumara-WebOS/main/homebrew/screenshots/player.jpg
+    caption: "The player"
+  - url: https://raw.githubusercontent.com/gdavidson26/Lumara-WebOS/main/homebrew/screenshots/settings.jpg
+    caption: "Settings"
+  - url: https://raw.githubusercontent.com/gdavidson26/Lumara-WebOS/main/homebrew/screenshots/profiles.jpg
+    caption: "Choosing who's watching"
