@@ -8,6 +8,15 @@ pool: main
 # gates a profile on.
 requirements:
   webosRelease: '>=5.0'
+# Shown on the app's card in place of the manifest's longer appDescription. At most 80 characters.
+shortDescription: DTS and Dolby TrueHD sound on rooted LG TVs whose firmware can't play it
+screenshots:
+  - url: https://raw.githubusercontent.com/josippapez/dts_restore_plus/main/assets/screenshot-home.png
+    caption: DTS and TrueHD sound is on
+  - url: https://raw.githubusercontent.com/josippapez/dts_restore_plus/main/assets/screenshot-sound.png
+    caption: Choosing what the TV sends to a receiver
+  - url: https://raw.githubusercontent.com/josippapez/dts_restore_plus/main/assets/screenshot-picture.png
+    caption: Dolby Vision and other switches in More settings
 description: |
   # DTS Enabler
   Restores **DTS** and **Dolby TrueHD** sound on rooted LG TVs whose firmware can't play it.
@@ -16,8 +25,9 @@ description: |
     `.mkv`, `.mp4`, `.ts` and `.m2ts`
   - **OLED A1, C1 and G1** (webOS 6): DTS. TrueHD is an experimental switch
   - **OLED CX** (webOS 5): DTS. TrueHD is an experimental switch
-  - **OLED C2, G2 and CS** on webOS 22 to 24 firmware: experimental DTS, on exact
-    firmware only
+  - **OLED C2, G2 and CS** on webOS 22 to 24 firmware: experimental DTS, where LG's
+    files match a TV the app knows. TrueHD and 5.1 to an eARC receiver are experimental
+    switches, not tested on a TV yet
 
   [Which TVs](https://github.com/josippapez/dts_restore_plus#which-tvs) lists what each one
   gets and what has been tested. A TV nobody has tested is refused, or needs a second press
