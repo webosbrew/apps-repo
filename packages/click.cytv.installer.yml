@@ -48,6 +48,8 @@ description: |
   · [MIT license](https://github.com/Razdva122/clean-your-tv-lg-webos/blob/main/LICENSE)
   · [Third-party notices](https://github.com/Razdva122/clean-your-tv-lg-webos/blob/main/THIRD_PARTY_NOTICES.md)
 screenshots:
+  - url: https://cytv.click/assets/classic.jpg
+    caption: Clean Your TV home screen with the Classic theme and demo apps
   - url: https://cytv.click/assets/homebrew/root-checks.png
     caption: Root Setup checks compatibility on the TV
   - url: https://cytv.click/assets/homebrew/root-grid.png
