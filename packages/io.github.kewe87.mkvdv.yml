@@ -1,0 +1,71 @@
+title: GStreamer DV MKV Patcher
+iconUri: https://raw.githubusercontent.com/kewe87/webos-mkv-dolbyvision/main/app/largeIcon.png
+manifestUrl: https://github.com/kewe87/webos-mkv-dolbyvision/releases/latest/download/io.github.kewe87.mkvdv.manifest.json
+category: multimedia
+pool: main
+shortDescription: Dolby Vision from MKV files instead of HDR10 (root)
+requirements:
+  webosRelease: '>=5.0'
+screenshots:
+  - url: https://raw.githubusercontent.com/kewe87/webos-mkv-dolbyvision/main/docs/screenshots/app-status.png
+    caption: Status and controls
+  - url: https://raw.githubusercontent.com/kewe87/webos-mkv-dolbyvision/main/docs/screenshots/app-disclaimer.png
+    caption: Disclaimer on first start
+  - url: https://raw.githubusercontent.com/kewe87/webos-mkv-dolbyvision/main/docs/screenshots/app-status-de.png
+    caption: German interface
+description: |
+  > MKV files play in real Dolby Vision instead of HDR10, by patching the webOS system player's GStreamer matroska demuxer.
+
+  LG's webOS plays Dolby Vision from MP4 and TS, but before webOS 25 the MKV demuxer of its system player
+  (GStreamer plugin `libgstmatroska.so`) ignores the Dolby Vision configuration in MKV files, so every
+  app falls back to HDR10. webOS 25 plays profiles 5 and 8, but still shows profile 7 as HDR10.
+
+  This app puts an improved demuxer over LG's original at startup - built from **LG's own source** with
+  LG's Dolby Vision detection from webOS 25. It works in every app that uses LG's media pipeline: Emby,
+  Plex, the LG media player, USB and DLNA. **Your MKV files are not changed.**
+
+  ## Supported TVs
+
+  | webOS | Examples | Status |
+  |---|---|---|
+  | webOS 25 | 2025, and older TVs updated to it | experimental, only adds profile 7 |
+  | webOS 24 | 2024, LG C4 / B4 | verified |
+  | webOS 22 | 2022, LG C2 / G2 / QNED | verified |
+  | webOS 6 | 2021, LG C1 | verified |
+  | webOS 5 | 2020, LG CX / GX / BX | experimental |
+
+  There is no build for webOS 23 yet. The TV itself has to support Dolby Vision; the patch can't add it.
+
+  ## Features
+
+  - Switch on/off, status, logs, compatibility check, remove everything (English/German)
+  - Optional **profile 7 -> 8.1** conversion for UHD Blu-ray remuxes (enhancement layer dropped,
+    RPU rewritten with libdovi like `dovi_tool -m 2`)
+  - **Autostart is optional** ("Load automatically at boot"): by default the patch lives in RAM and is
+    gone after a reboot; autostart re-applies it at each cold boot where the Homebrew Channel boot hook
+    exists (firmware-dependent)
+  - Root check on every start; without root all actions are locked
+  - Detects other mods that replace the same file (e.g. dts_restore_plus) and stays off; only one can run
+
+  ## Safety
+
+  - **RAM only:** a bind mount over the system file. Nothing is written to firmware partitions. Switch it
+    off in the app and LG's original is back, right away if no video is playing, otherwise after a reboot.
+    Without autostart a reboot alone is enough; with autostart the patch comes back at every cold boot
+    until you switch it off.
+  - The plugin is chosen by GStreamer version and load-checked in an isolated instance before overlaying;
+    unknown or unusual files keep LG's behaviour and the demuxer never posts an error.
+  - **Uninstalling the app removes the patch:** it stays active until the next restart, then LG's original
+    runs again. With autostart on, the boot script sees that the app is gone and also deletes itself and its
+    files in `/media/developer/mkvdv/`. Without autostart those files stay behind, but nothing uses them.
+    Press **Remove everything** before uninstalling to leave nothing behind.
+
+  ## Status
+
+  **Beta.** Requires a **rooted** TV with the Homebrew Channel. Confirmed on an LG 86QNED916QE (webOS 22),
+  an LG B4 (webOS 24) and an LG C1 (webOS 6). Profile 7 -> 8.1 works on the B4 and the C1, on the C1 with
+  a real UHD Blu-ray remux. Reports from webOS 25 and webOS 5 are welcome:
+  [issues](https://github.com/kewe87/webos-mkv-dolbyvision/issues).
+
+  **Use at your own risk.** Unofficial community project, not affiliated with or endorsed by LG or Dolby.
+  Dolby Vision is a trademark of Dolby Laboratories.
