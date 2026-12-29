@@ -1,0 +1,15 @@
+title: Kinora
+iconUri: https://raw.githubusercontent.com/gekomod/kinora/main/webos/largeIcon.png
+manifestUrl: https://github.com/gekomod/kinora/releases/latest/download/com.github.gekomod.kinora.manifest.json
+category: homemedia
+group: jellyfin
+pool: main
+requirements:
+  webosRelease: '>=3.0'
+description: |
+  Kinora is an open-source (GPL-3.0) Jellyfin client for LG TVs. It connects to your own Jellyfin server.
+
+  - Direct play first; the server transcodes only when the TV cannot play a file
+  - User profiles with a PIN
+  - Audio and subtitle selection
+  - Polish, English and German
