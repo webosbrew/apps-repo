@@ -7,6 +7,8 @@ shortDescription: Play Duke Nukem 3D solo or online with a gamepad on your LG TV
 description: |
   NNBuild runs Duke Nukem 3D natively on LG webOS TVs. Use a gamepad to
   navigate the menus, play the campaign or join a public multiplayer match.
+  Switching to another app during single-player gameplay opens the pause
+  menu, so you can choose when to resume.
 
   **Bring your own game data.** Place `DUKE3D.GRP` from your copy of
   Duke Nukem 3D in the `duke3d` folder on the TV, a USB drive or a mounted
