@@ -1,0 +1,52 @@
+title: tvbench
+iconUri: https://raw.githubusercontent.com/v0l/tvbench/main/packaging/webos/icon.png
+manifestUrl: https://github.com/v0l/tvbench/releases/latest/download/io.v0l.tvbench.manifest.json
+category: homemedia
+pool: main
+shortDescription: Ad free media centre for your own films, shows, live TV and radio
+requirements:
+  webosRelease: '>=7.0'
+screenshots:
+  - url: https://raw.githubusercontent.com/v0l/tvbench/main/docs/media/home.webp
+    caption: Home with a continue watching row
+  - url: https://raw.githubusercontent.com/v0l/tvbench/main/docs/media/details.webp
+    caption: Details of a film
+  - url: https://raw.githubusercontent.com/v0l/tvbench/main/docs/media/player.webp
+    caption: Player with the audio track menu
+  - url: https://raw.githubusercontent.com/v0l/tvbench/main/docs/media/live.webp
+    caption: Live TV guide
+  - url: https://raw.githubusercontent.com/v0l/tvbench/main/docs/media/search.webp
+    caption: Search with the remote keyboard
+description: |
+  A native media centre with one home screen for the media you already have. No ads, no account
+  and no tracking.
+
+  ### Sources
+
+  You add your own sources and tvbench merges them into one library and one search:
+
+  * Jellyfin and Emby servers
+  * DLNA servers and folders of files
+  * TV tuners on your network: SAT>IP and HDHomeRun, with a programme guide
+  * IPTV playlists you supply
+  * internet radio
+  * live streams on Nostr
+
+  Nothing is built in: no playlists, portals, torrent or debrid sources.
+
+  ### Playback
+
+  Video is decoded by the TV's own hardware decoder. Dolby Digital, Dolby Digital Plus (with Atmos)
+  and DTS are passed to a receiver untouched when the TV's sound output accepts them; other audio
+  is decoded by the app. A "Playback options" button on every title shows how this TV will play
+  it, and each option that was refused with the reason.
+
+  ### Notes
+
+  * Needs webOS 7 or later.
+  * Does not need root. It writes only inside its own app and data directories.
+  * TrueHD and DTS-HD are not passed through: the TV's media pipeline does not take them.
+  * A phone can be used as the remote: Settings shows a QR code to scan.
+  * Source and issues: https://github.com/v0l/tvbench
+funding:
+  github: [ v0l ]
