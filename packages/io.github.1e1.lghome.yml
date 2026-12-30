@@ -1,0 +1,35 @@
+title: Home Lite
+iconUri: https://raw.githubusercontent.com/1e1/lgtv-debloat/main/flavors/legacy/icon.png
+manifestUrl: https://github.com/1e1/lgtv-debloat/releases/latest/download/io.github.1e1.lghome.manifest.json
+category: launcher
+pool: main
+requirements:
+  webosRelease: '>=7.0'
+shortDescription: A lightweight Home screen for rooted LG webOS TVs, laid out from your phone.
+description: |
+  Home Lite is a small web launcher for rooted LG webOS TVs, written for sets with little memory.
+  It works through [Home Chooser](https://github.com/webosbrew/home-chooser), which gives it the
+  Home button and its app list.
+
+  - A grid of apps and folders in the centre, the external inputs and the system menus around it.
+    A folder opens as a window while the Home goes one step down.
+  - The four app keys of the remote, each shown with the app it opens (remapping them needs
+    LG Input Hook).
+  - A wallpaper drawn from the season and the time of day. No network access, no tracking.
+  - Laid out from a phone or a computer: the Customize button starts a small editor on the TV,
+    protected by a one-time password, and stops it when the popup closes.
+
+  **Requires Home Chooser 0.3.1 or later and Homebrew Channel with root.** Tried on webOS 7.6
+  only; it needs webOS 7 or newer.
+
+  The first three screenshots are desktop renders of the TV interface; the editor is a real
+  browser page.
+screenshots:
+  - url: https://raw.githubusercontent.com/1e1/lgtv-debloat/main/docs/screenshot-home.png
+    caption: Home screen
+  - url: https://raw.githubusercontent.com/1e1/lgtv-debloat/main/docs/screenshot-folder.png
+    caption: A folder, open
+  - url: https://raw.githubusercontent.com/1e1/lgtv-debloat/main/docs/screenshot-first-run.png
+    caption: First run
+  - url: https://raw.githubusercontent.com/1e1/lgtv-debloat/main/docs/screenshot-editor.png
+    caption: The editor, in a phone or computer browser
