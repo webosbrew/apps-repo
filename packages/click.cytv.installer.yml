@@ -1,0 +1,52 @@
+title: CYTV Root Setup
+iconUri: https://cytv.click/get/root.png
+manifestUrl: https://cytv.click/get/root.json
+category: utility
+pool: main
+requirements:
+  webosRelease: '>=5.0'
+shortDescription: For rooted TVs. Install Clean Your TV and configure the Home button.
+description: |
+  Use Root Setup for a clean installation on an already-rooted LG TV with
+  webOS 5.0 or later. Setup does not root the TV. If you have an older
+  installation, restore LG Home and remove that edition with its original
+  installer first. Saved settings do not transfer.
+
+  ### Before you start
+
+  Homebrew Channel must be able to run the status check as root. On webOS 11
+  or later, use Homebrew Channel 0.8.0 or later. If access is denied, update
+  Homebrew Channel and choose **Check status**.
+
+  Setup needs Node.js 8 or later and Python 3.9 or later. On supported ARMv7
+  TVs, Setup can prepare its bundled Python runtime. This needs 320 MiB free
+  after installing Setup, plus space for the product packages.
+
+  ### Set up the Home button
+
+  With Home Chooser installed, select **LG Home** there before installation.
+  Return to Setup and choose **Install**. After installation, choose
+  **Open Home Chooser**, select **Clean Your TV Home** and wait for the
+  check mark and **Done**. Home Chooser stays in control of the button.
+
+  Without Home Chooser, choose **Install and activate** to let CYTV handle
+  Home directly. If Back leaves a loading screen after startup, press Home
+  once to reopen CYTV. After an interrupted installation, choose **Check status**.
+
+  ### Updates and removal
+
+  Homebrew Channel updates Setup. CYTV's System Updater handles product updates.
+  To remove CYTV, restore LG Home and use complete removal in Setup or the
+  computer installer. Deleting the Setup tile alone leaves the product installed.
+
+  [Installation guide](https://github.com/Razdva122/clean-your-tv-lg-webos/blob/main/homebrew/README.md#cytv-root-setup)
+  · [Support](https://github.com/Razdva122/clean-your-tv-lg-webos/issues)
+  · [MIT license](https://github.com/Razdva122/clean-your-tv-lg-webos/blob/main/LICENSE)
+  · [Third-party notices](https://github.com/Razdva122/clean-your-tv-lg-webos/blob/main/THIRD_PARTY_NOTICES.md)
+screenshots:
+  - url: https://cytv.click/assets/classic.jpg
+    caption: Clean Your TV home screen with the Classic theme and demo apps
+  - url: https://cytv.click/assets/homebrew/root-checks.png
+    caption: Root Setup checks compatibility on the TV
+  - url: https://cytv.click/assets/homebrew/root-grid.png
+    caption: Home settings in the installed Root edition
