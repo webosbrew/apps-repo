@@ -1,0 +1,25 @@
+title: NativeFrame
+shortDescription: Native 4K photo slideshow and screensaver
+iconUri: https://raw.githubusercontent.com/th3jesta/nativeframe/main/app/largeIcon.png
+manifestUrl: https://github.com/th3jesta/nativeframe/releases/latest/download/org.skymeadow.nativeframe.manifest.json
+category: screensaver
+pool: main
+requirements:
+  webosRelease: '>=6.0'
+description: |
+  NativeFrame is a still-photo slideshow and screensaver for rooted LG webOS TVs.
+  It shows original photos on LG's dedicated 3840×2160 photo plane, using the same
+  hardware photo pipeline as LG's own photo apps, instead of the 1920×1080 graphics layer.
+
+  - Reads a JSON manifest of original photos served over HTTP on the local network
+  - Landscape photos fill the screen by default; portrait photos are shown alone and fitted, with bars
+  - Configurable interval, shuffle, fade, and panel-off timer
+  - Can replace the system screensaver, using the same boot-hook pattern as Aerial
+  - Requires root and Homebrew Channel for screensaver mode
+
+  Tested on an LG C1 (webOS 6.5.3) and an LG C4 (webOS 26).
+
+  Source, install steps, and revert steps: [th3jesta/nativeframe](https://github.com/th3jesta/nativeframe).
+screenshots:
+  - url: https://raw.githubusercontent.com/th3jesta/nativeframe/main/docs/verify-4k-contact-sheet.png
+    caption: Synthetic 4K test pattern used to verify native 3840×2160 output
