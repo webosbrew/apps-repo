@@ -1,0 +1,42 @@
+title: CYTV No-root Setup
+iconUri: https://cytv.click/get/no-root.png
+manifestUrl: https://cytv.click/get/no-root.json
+category: utility
+pool: main
+requirements:
+  webosRelease: '>=4.0'
+shortDescription: For TVs without root. Install Home and Helper through Homebrew Channel.
+description: |
+  Use this wizard for a clean installation on an unrooted LG TV with
+  webOS 4.0 or later. Keep LG Developer Mode active. Testing on a rooted
+  LG C3 covered the checklist. Installation on webOS 4 and on an unrooted
+  TV with Developer Mode remains unverified.
+
+  If you already use Clean Your TV, restore LG Home and remove the previous
+  edition with its original installer first. Saved settings do not transfer.
+  On a rooted TV with Home Chooser, use **CYTV Root Setup** instead.
+
+  1. Open Setup, select CYTV Home and confirm adding the component catalog
+     in Homebrew Channel. Press Back if you see only the Setup card.
+  2. Install **1. CYTV Home** in Homebrew Channel and reopen Setup.
+  3. Install **2. CYTV Helper** in Homebrew Channel and reopen Setup.
+  4. At **2/2**, open CYTV Helper, choose LG pairing and approve the TV prompt.
+     Test the Home button. Setup is optional afterwards.
+
+  If a card is missing, choose **Add catalog again**. The checklist counts
+  installed apps. If Helper cannot store a pairing key, press Back and
+  [follow the recovery steps](https://github.com/Razdva122/clean-your-tv-lg-webos/blob/main/homebrew/README.md#standalone-pairing).
+
+  Check component versions in Homebrew Channel. Fully restart the TV after
+  updating Helper. Before removing the pair, press Home three times within
+  two seconds to stop Helper. Verify that LG Home opens and the CYTV input
+  disappears. Deleting Setup alone leaves both apps installed.
+
+  [Support](https://github.com/Razdva122/clean-your-tv-lg-webos/issues)
+  · [MIT license](https://github.com/Razdva122/clean-your-tv-lg-webos/blob/main/LICENSE)
+  · [Third-party notices](https://github.com/Razdva122/clean-your-tv-lg-webos/blob/main/THIRD_PARTY_NOTICES.md)
+screenshots:
+  - url: https://cytv.click/assets/classic.jpg
+    caption: Clean Your TV home screen with the Classic theme and demo apps
+  - url: https://cytv.click/assets/homebrew/setup-managed.png
+    caption: Setup detects an existing managed installation (earlier catalog versions shown)
