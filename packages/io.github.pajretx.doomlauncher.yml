@@ -1,0 +1,17 @@
+title: webOS Doom
+iconUri: https://raw.githubusercontent.com/pajretX/webos-doom-launcher/main/icon160.png
+manifestUrl: https://github.com/pajretX/webos-doom-launcher/releases/download/v1.1.2/io.github.pajretx.doomlauncher.manifest.json
+category: game
+pool: main
+shortDescription: All-in-one Doom launcher bundling LZDoom & Crispy Doom for webOS.
+description: |-
+  All-in-one Doom launcher for rooted LG webOS TVs bundling LZDoom (GLES) and Crispy Doom.
+  Includes USB and SMB storage management (DOOM_LG layout), evdev gamepad bridge, Save Manager, and optional add-on catalog downloader.
+antiFeatures:
+  NonFreeAssets: Bundles the shareware DOOM1.WAD alongside Freedoom 2.
+  NonFreeNet: Default add-on catalog URL points to a personal server (users can configure a custom catalog URL).
+requirements:
+  webosRelease: '>=5.0'
+screenshots:
+  - https://raw.githubusercontent.com/pajretX/webos-doom-launcher/main/screenshot_play.png
+  - https://raw.githubusercontent.com/pajretX/webos-doom-launcher/main/screenshot_settings.png
