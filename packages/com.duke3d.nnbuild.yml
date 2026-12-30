@@ -1,0 +1,30 @@
+title: Duke Nukem 3D (NNBuild)
+iconUri: https://raw.githubusercontent.com/RF1705/webos-duke3d/main/package/nnbuild-icons/nnbuild-192.png
+manifestUrl: https://github.com/RF1705/webos-duke3d/releases/latest/download/manifest.json
+category: game
+pool: main
+shortDescription: Play Duke Nukem 3D solo or online with a gamepad on your LG TV.
+description: |
+  NNBuild runs Duke Nukem 3D natively on LG webOS TVs. Use a gamepad to
+  navigate the menus, play the campaign or join a public multiplayer match.
+  Switching to another app during single-player gameplay opens the pause
+  menu, so you can choose when to resume.
+
+  **Bring your own game data.** Place `DUKE3D.GRP` from your copy of
+  Duke Nukem 3D in the `duke3d` folder on the TV, a USB drive or a mounted
+  network share. No game data is included.
+
+  You can also upload the file from a browser using the address and PIN
+  shown on the setup screen. Use a trusted local network because transfers
+  use unencrypted HTTP. The server stops when you leave setup.
+
+  [Setup, controls and network storage](https://github.com/RF1705/webos-duke3d#installation)
+antiFeatures:
+  NonFreeDep: Requires the original DUKE3D.GRP file from a copy of Duke Nukem 3D.
+screenshots:
+  - url: https://raw.githubusercontent.com/RF1705/webos-duke3d/da3acec915c4a9c21ea25f12fc12d8a973af0b11/docs/screenshots/hollywood-holocaust.webp
+    caption: Hollywood Holocaust – Rooftop
+  - url: https://raw.githubusercontent.com/RF1705/webos-duke3d/da3acec915c4a9c21ea25f12fc12d8a973af0b11/docs/screenshots/cinema.webp
+    caption: Hollywood Holocaust – Cinema
+  - url: https://raw.githubusercontent.com/RF1705/webos-duke3d/da3acec915c4a9c21ea25f12fc12d8a973af0b11/docs/screenshots/main-menu.webp
+    caption: Main menu in German
