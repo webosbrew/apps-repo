@@ -1,6 +1,6 @@
 title: webOS Doom
 iconUri: https://raw.githubusercontent.com/pajretX/webos-doom-launcher/main/icon160.png
-manifestUrl: https://github.com/pajretX/webos-doom-launcher/releases/download/v1.1.1/io.github.pajretx.doomlauncher.manifest.json
+manifestUrl: https://github.com/pajretX/webos-doom-launcher/releases/download/v1.1.2/io.github.pajretx.doomlauncher.manifest.json
 category: game
 pool: main
 shortDescription: All-in-one Doom launcher bundling LZDoom & Crispy Doom for webOS.
