@@ -19,3 +19,10 @@ description: |
   [Setup, controls and network storage](https://github.com/RF1705/webos-duke3d#installation)
 antiFeatures:
   NonFreeDep: Requires the original DUKE3D.GRP file from a copy of Duke Nukem 3D.
+screenshots:
+  - url: https://raw.githubusercontent.com/RF1705/webos-duke3d/da3acec915c4a9c21ea25f12fc12d8a973af0b11/docs/screenshots/hollywood-holocaust.webp
+    caption: Hollywood Holocaust – Rooftop
+  - url: https://raw.githubusercontent.com/RF1705/webos-duke3d/da3acec915c4a9c21ea25f12fc12d8a973af0b11/docs/screenshots/cinema.webp
+    caption: Hollywood Holocaust – Cinema
+  - url: https://raw.githubusercontent.com/RF1705/webos-duke3d/da3acec915c4a9c21ea25f12fc12d8a973af0b11/docs/screenshots/main-menu.webp
+    caption: Main menu in German
