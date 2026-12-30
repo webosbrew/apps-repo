@@ -7,43 +7,39 @@ requirements:
   webosRelease: '>=5.0'
 shortDescription: For rooted TVs. Install Clean Your TV and configure the Home button.
 description: |
-  For a clean installation on a rooted TV.
-  For older computer-managed installations, use the computer installer for recovery.
-
-  Root Setup uses Home Chooser whenever it is installed. If another launcher
-  is active, choose **Open Home Chooser**, select LG Home and return to Setup.
-  Confirm installation. When Home Chooser opens, select Clean Your TV Home. Without Home Chooser, choose **Install
-  and activate** to let Clean Your TV handle Home directly.
-
-  If Root is incompatible and the No-root checks pass, Setup offers an
-  integrated No-root installation using local TV services. No LG pairing
-  is needed for this route. Once installed, the same tile opens your Home.
-  For an older installation, continue on the computer when prompted.
-  If Python is needed, confirm its preparation before the compatibility
-  checks. An active emergency stop keeps Root Home disabled. The maintenance
-  screen lets you restore LG Home.
+  Use Root Setup for a clean installation on an already-rooted LG TV with
+  webOS 5.0 or later. Setup does not root the TV. If you have an older
+  installation, restore LG Home and remove that edition with its original
+  installer first. Saved settings do not transfer.
 
   ### Before you start
 
-  Your TV must already be rooted. Homebrew Channel must be able to run the
-  Installer's status check with root privileges. On webOS 11 or later, use
-  Homebrew Channel 0.8.0 or later. If the app reports access denied, update
-  Homebrew and choose **Check status**. To install No-root on an unrooted TV,
-  use CYTV No-root Setup with active Developer Mode, or the desktop or Android installer.
+  Homebrew Channel must be able to run the status check as root. On webOS 11
+  or later, use Homebrew Channel 0.8.0 or later. If access is denied, update
+  Homebrew Channel and choose **Check status**.
 
-  Setup requires webOS 5.0 or later with Node.js 8 or later and a compatible Python 3.9 or later.
-  The package includes an offline Python runtime for supported ARMv7 TVs.
-  Preparing that runtime requires at least 320 MiB free after installing CYTV
-  Installer. Allow additional space for the installer and product packages.
+  Setup needs Node.js 8 or later and Python 3.9 or later. On supported ARMv7
+  TVs, Setup can prepare its bundled Python runtime. This needs 320 MiB free
+  after installing Setup, plus space for the product packages.
+
+  ### Set up the Home button
+
+  With Home Chooser installed, select **LG Home** there before installation.
+  Return to Setup and choose **Install**. After installation, choose
+  **Open Home Chooser**, select **Clean Your TV Home** and wait for the
+  check mark and **Done**. Home Chooser stays in control of the button.
+
+  Without Home Chooser, choose **Install and activate** to let CYTV handle
+  Home directly. If Back leaves a loading screen after startup, press Home
+  once to reopen CYTV. After an interrupted installation, choose **Check status**.
 
   ### Updates and removal
 
-  Homebrew Channel updates the Installer app. Clean Your TV's System Updater
-  handles complete product updates. Removing the Installer leaves Clean Your TV
-  installed. To remove the product, use the complete removal action in the
-  Installer or the computer installer.
+  Homebrew Channel updates Setup. CYTV's System Updater handles product updates.
+  To remove CYTV, restore LG Home and use complete removal in Setup or the
+  computer installer. Deleting the Setup tile alone leaves the product installed.
 
-  [Installation guide](https://github.com/Razdva122/clean-your-tv-lg-webos/blob/main/docs/INSTALL.md)
+  [Installation guide](https://github.com/Razdva122/clean-your-tv-lg-webos/blob/main/homebrew/README.md#cytv-root-setup)
   · [Support](https://github.com/Razdva122/clean-your-tv-lg-webos/issues)
   · [MIT license](https://github.com/Razdva122/clean-your-tv-lg-webos/blob/main/LICENSE)
   · [Third-party notices](https://github.com/Razdva122/clean-your-tv-lg-webos/blob/main/THIRD_PARTY_NOTICES.md)
