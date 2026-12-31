@@ -1,0 +1,17 @@
+title: Idle Screen Off
+iconUri: https://raw.githubusercontent.com/alexforster/webos-idle-screen-off/main/assets/icon130.png
+manifestUrl: https://github.com/alexforster/webos-idle-screen-off/releases/latest/download/com.github.alexforster.idlescreenoff.manifest.json
+category: screensaver
+pool: main
+shortDescription: Turns the TV panel off when the idle screensaver starts
+description: |
+  Idle Screen Off turns off a rooted LG webOS TV after it has been idle, instead of
+  starting the stock screensaver. The TV performs the equivalent of pressing the power
+  button on your remote.
+
+  Choose **Off**, **3**, **10**, **20**, or **30 minutes** in the app. It's that simple!
+
+  Source: https://github.com/alexforster/webos-idle-screen-off (MIT)
+screenshots:
+  - url: https://raw.githubusercontent.com/alexforster/webos-idle-screen-off/main/docs/screenshots/main.png
+    caption: Idle Screen Off settings with 10 minutes selected and applied status
