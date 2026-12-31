@@ -1,4 +1,4 @@
-# LeIeL Cinema 1.5.0
+# LeIeL Cinema 1.5.1
 title: LeIeL Cinema
 iconUri: https://raw.githubusercontent.com/XxjustjoexX/leiel-cinema-webos/main/release-kit/LeIeL_Cinema_Icon_400x400.png
 manifestUrl: https://github.com/XxjustjoexX/leiel-cinema-webos/releases/latest/download/com.levente.leielplayer.manifest.json
@@ -29,8 +29,9 @@ description: |
 
   ## Demo
 
-  Open **Sources** and choose **Public demo video**. The stream is the
-  rights-clean Blender Foundation film Big Buck Bunny.
+  Open **Sources** and choose **Public demo video**. The player uses
+  rights-clean Big Buck Bunny MP4 mirrors and falls back automatically if
+  the first public URL fails.
 
   ## Optional NAS Bridge
 
