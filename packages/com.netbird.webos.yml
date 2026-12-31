@@ -1,0 +1,11 @@
+title: NetBird
+iconUri: https://raw.githubusercontent.com/Valnjes/LG-WebOS-NetBird/main/app/largeIcon.png
+manifestUrl: https://github.com/Valnjes/LG-WebOS-NetBird/releases/latest/download/com.netbird.webos.manifest.json
+category: utility
+pool: main
+description: |
+  Unofficial NetBird client wrapper for rooted LG webOS TVs.
+  Requires root access to run the NetBird daemon.
+screenshots:
+  - https://github.com/user-attachments/assets/9ff77908-38c4-4f63-b52f-b624e445f183
+  - https://github.com/user-attachments/assets/f680c692-d9df-4b32-a2e4-ec19b08a6e1a
