@@ -1,0 +1,38 @@
+title: Origin
+iconUri: https://betterstremio.github.io/webos/icon.png
+manifestUrl: https://betterstremio.github.io/webos/api/apps/io.github.betterstremio.origin/manifest.json
+category: streaming
+pool: main
+requirements:
+  webosRelease: '>=3.0'
+shortDescription: Native app for your own Stremio and Nuvio accounts and addons. Unofficial.
+antiFeatures:
+  NonFreeNet: You sign in with a Stremio or Nuvio account.
+screenshots:
+  - url: https://raw.githubusercontent.com/betterstremio/origin/main/docs/shots/home.jpg
+    caption: Home
+  - url: https://raw.githubusercontent.com/betterstremio/origin/main/docs/shots/shows.jpg
+    caption: Shows
+  - url: https://raw.githubusercontent.com/betterstremio/origin/main/docs/shots/details.jpg
+    caption: Details of a film
+  - url: https://raw.githubusercontent.com/betterstremio/origin/main/docs/shots/profiles.jpg
+    caption: Nuvio profiles
+funding:
+  ko_fi: blueee123
+description: |
+  Origin plays what your own addons return, from your Stremio or Nuvio account. It is written in C and has
+  no browser engine inside. The LG package is about 7 MB.
+
+  The app ships empty. It hosts and indexes nothing.
+
+  - Tabs for Shows, Movies, Anime and Live TV, each of which can be turned off
+  - Rows picked from your library, worked out on the TV
+  - Nuvio profiles with PIN locks
+  - Live TV from your addons, or from a playlist you add yourself
+  - No analytics
+
+  Tested on an LG C1 (webOS 6.5) and on webOS 4.4. It should run on webOS 3 and later. Reports from other TVs help.
+
+  Source (GPL-3.0): https://github.com/betterstremio/origin
+
+  Stremio and Nuvio are the names of their owners. Origin is independent and is not affiliated with or endorsed by either.
