@@ -47,7 +47,8 @@ members. The groups and their leads are listed in [conf/groups.yml](conf/groups.
 ## Home screens and launchers
 
 A home screen, launcher or dock must work with [Home Chooser](https://github.com/webosbrew/home-chooser)
-(`org.webosbrew.homechooser`), which is how an owner picks what the Home button opens:
+(`org.webosbrew.homechooser`), which is how an owner picks what the Home button opens. This is a
+hard requirement, with no exception:
 
 * Its `appinfo.json` declares `"appCategory": ["home"]`, so Home Chooser lists it.
 * With Home Chooser installed, it leaves the Home button to Home Chooser: no `disableHome`
@@ -55,6 +56,11 @@ A home screen, launcher or dock must work with [Home Chooser](https://github.com
 * For its app list it should use Home Chooser's launcher API (`requiredPermissions`:
   `org.webosbrew.homechooser.applications`) rather than root of its own. See
   [Writing a launcher for Home Chooser](https://github.com/webosbrew/home-chooser/blob/main/docs/launcher-api.md).
+* It must not replace LG's own Home app, for example by installing a higher-version
+  `com.webos.app.home` (or `com.webos.app.fullhome` on webOS 4.5) into
+  `/media/system/apps/usr/palm/applications`. Home Chooser is built so that if it fails, the TV
+  still has LG Home; a replaced Home app breaks that. On most releases webOS refuses to launch such
+  a copy, which leaves the TV with no Home at all, and uninstalling the package does not remove it.
 
 ## Pirate sources
 
