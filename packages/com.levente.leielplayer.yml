@@ -1,0 +1,41 @@
+title: LeIeL Cinema
+iconUri: https://raw.githubusercontent.com/XxjustjoexX/leiel-cinema-webos/main/release-kit/LeIeL_Cinema_Icon_400x400.png
+manifestUrl: https://github.com/XxjustjoexX/leiel-cinema-webos/releases/latest/download/com.levente.leielplayer.manifest.json
+category: multimedia
+pool: main
+shortDescription: Local network media player with a public demo video
+screenshots:
+  - url: https://raw.githubusercontent.com/XxjustjoexX/leiel-cinema-webos/main/release-kit/screenshot-1-library.png
+    caption: Library
+  - url: https://raw.githubusercontent.com/XxjustjoexX/leiel-cinema-webos/main/release-kit/screenshot-2-sources.png
+    caption: Sources and public demo video
+  - url: https://raw.githubusercontent.com/XxjustjoexX/leiel-cinema-webos/main/release-kit/screenshot-3-about.png
+    caption: About LeIeL Studio
+description: |
+  LeIeL Cinema is a remote-controlled media player for LG webOS TVs.
+
+  It plays personal videos from a home NAS, DLNA/UPnP server or the optional
+  Windows PC NAS Bridge (SMB/DLNA/WebDAV). A built-in public demo of Big Buck
+  Bunny lets you try playback without a NAS. Root is not required.
+
+  ## Features
+
+  * Remote-first UI: arrows, OK, Back, Play/Pause and ±15 s seek
+  * Hungarian and English interface
+  * Fullscreen player with HUD, audio track and subtitle selector
+  * Contain/cover aspect and optional retro cinema frame
+  * First-run setup with LAN bridge discovery
+
+  ## Demo
+
+  Open **Sources** and choose **Public demo video**. The stream is the
+  rights-clean Blender Foundation film Big Buck Bunny.
+
+  ## Optional NAS Bridge
+
+  Start the PC NAS Bridge, enter only the PC IP on the TV, then use Auto-Scan.
+  No username or password is built into the app.
+
+  ## Source
+
+  https://github.com/XxjustjoexX/leiel-cinema-webos
