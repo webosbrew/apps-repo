@@ -1,0 +1,8 @@
+title: TV Shield
+iconUri: https://raw.githubusercontent.com/Valnjes/TV-Shield-WebOS/main/app/largeIcon.png
+manifestUrl: https://github.com/Valnjes/TV-Shield-WebOS/releases/latest/download/org.tvshield.webos.manifest.json
+category: utility
+pool: main
+description: |
+  Unofficial DNS ad and tracker blocker for rooted LG webOS TVs, powered by AdGuard Home.
+  Requires root access. Protects the TV it is installed on.
