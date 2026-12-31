@@ -1,0 +1,56 @@
+# SonicWebMania: https://github.com/pustal/SonicWebMania
+# The file name (without .yml) is the app id, as in appinfo.json.
+
+# Display name of the application
+title: SonicWebMania
+# Publicly accessible HTTPS link to the icon image itself (not a github.com/.../blob/ page)
+iconUri: https://raw.githubusercontent.com/pustal/SonicWebMania/main/webos/largeIcon.png
+# The manifest of the latest release (written by the webos-package build target)
+manifestUrl: https://github.com/pustal/SonicWebMania/releases/latest/download/io.github.pustal.sonicwebmania.manifest.json
+category: game
+# Source available under the RSDKv5 / Sonic Mania decompilation licences (non-commercial)
+pool: main
+# Native SDL2 app with its own SDL-webOS build. Developed and tested on webOS 6;
+# older releases are untested.
+requirements:
+  webosRelease: '>=4.0'
+description: |
+  Sonic Mania on your LG TV: the RSDKv5 and Sonic Mania decompilations by
+  Rubberduckycooly and chuliRMG (through their Plus forks), built as a native
+  webOS app. It also plays Sonic the Hedgehog, Sonic 2 and Sonic CD from your
+  own Sonic Origins or earlier-release packs.
+
+  **You need your own copy of the game.** The app contains no game data. On
+  first launch the TV shows an address and a PIN: open it on a phone or
+  computer on the same network and upload the `Data.rsdk` from your copy of
+  Sonic Mania (for example the Steam version).
+
+  - Plays with game controllers, or with the remote held sideways: 2/8/6/4 as
+    the D-pad, the colour buttons as A/B/X/Y (Xbox colours), 0 as Start
+  - Back opens the Plus menu at any time: Resume, Games (switch between
+    Sonic Mania and the retro games), Achievements, Settings, Restart game,
+    Exit
+  - Retro games with save slots, Sonic Origins' modes and Sonic Mania's
+    music and sounds filling what their packs lack
+  - All 18 achievements unlock as you play (twelve per retro game); the menu
+    lists unlocked and locked ones with how to get each
+  - Download and upload your saves from the same web page
+  - Light on storage: about 5 MB installed plus your data packs (on the TV or
+    a USB drive); free space is checked before anything is written
+  - The Plus DLC is off by default and can be turned on, on the web page or
+    in the menu, if you own it
+
+  A non-commercial fan project, not affiliated with or endorsed by SEGA.
+shortDescription: Native port of Retro Engine games (Sonic Mania, 1, 2, CD and Nexus) for WebOS.
+# Screenshots shown above the description
+screenshots:
+  - url: https://raw.githubusercontent.com/pustal/SonicWebMania/main/docs/images/setup-screen.png
+    caption: First launch
+  - url: https://raw.githubusercontent.com/pustal/SonicWebMania/main/docs/images/menu.png
+    caption: Plus menu
+  - url: https://raw.githubusercontent.com/pustal/SonicWebMania/main/docs/images/achievements.png
+    caption: Achievements
+  - url: https://raw.githubusercontent.com/pustal/SonicWebMania/main/docs/images/web-page.png
+    caption: Transfer page
+antiFeatures:
+  NonFreeDep: Requires the user to provide asset files from legally obtained copy of any of the games.
