@@ -12,6 +12,8 @@ Before submitting your application, please make sure it complies following basic
 3. Be considerate to users' TV. It's not a cheap toy, so try your best not breaking it.
 4. If you are making a port to existing applications, please make sure that you are following the original project's
    open source license.
+5. Submit **one new app per pull request**, so each is reviewed and decided on its own. An app and its
+   companion package count as one.
 
 To submit your application to this central repository, refer to following steps:
 
