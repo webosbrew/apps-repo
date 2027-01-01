@@ -1,0 +1,40 @@
+title: Literoll
+iconUri: https://raw.githubusercontent.com/carlosocarvalho/literoll/main/brand/icon-130.png
+manifestUrl: https://github.com/carlosocarvalho/literoll/releases/latest/download/io.github.carlosocarvalho.literoll.manifest.json
+category: streaming
+group: crunchyroll
+pool: main
+requirements:
+  webosRelease: '>=3.5'
+antiFeatures:
+  NonFreeNet: Streams from Crunchyroll, a closed service that requires your own account.
+description: |
+  # Literoll
+
+  **for Crunchyroll**
+
+  *Crunchyroll&trade; is a registered trademark of its owner. This project is not affiliated with or endorsed
+  by Crunchyroll, Sony or LG.*
+
+  ## About
+
+  A redesigned and faster interface for older LG TVs, built on top of
+  [Crunchyroll Stream](https://github.com/ediaz23/crunchyroll-webos-stream) by Esteban Díaz (Apache 2.0).
+  Only for people who already use Crunchyroll: you need your own account. The app does not provide or unlock any content.
+
+  ## Tested on
+
+  - 49UJ7500, webOS 3.9
+
+  ## License
+
+  [Apache 2.0](https://github.com/carlosocarvalho/literoll/blob/main/LICENSE)
+screenshots:
+  - url: https://raw.githubusercontent.com/carlosocarvalho/literoll/main/docs/home.jpg
+    caption: Home
+  - url: https://raw.githubusercontent.com/carlosocarvalho/literoll/main/docs/simulcast.jpg
+    caption: Simulcast
+  - url: https://raw.githubusercontent.com/carlosocarvalho/literoll/main/docs/busca.jpg
+    caption: Search
+  - url: https://raw.githubusercontent.com/carlosocarvalho/literoll/main/docs/musica.jpg
+    caption: Music
