@@ -1,4 +1,4 @@
-# LeIeL Cinema 1.5.2
+# LeIeL Cinema 1.5.3
 title: LeIeL Cinema
 iconUri: https://raw.githubusercontent.com/XxjustjoexX/leiel-cinema-webos/main/release-kit/LeIeL_Cinema_Icon_400x400.png
 manifestUrl: https://github.com/XxjustjoexX/leiel-cinema-webos/releases/latest/download/com.levente.leielplayer.manifest.json
@@ -26,6 +26,7 @@ description: |
   * Fullscreen player with HUD, audio track and subtitle selector
   * Contain/cover aspect and optional retro cinema frame
   * First-run setup with automatic PC Bridge discovery
+  * Built-in Hungarian and English user manual
 
   ## Demo
 
