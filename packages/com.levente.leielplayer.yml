@@ -1,4 +1,4 @@
-# LeIeL Cinema 1.5.3
+# LeIeL Cinema 1.6.0
 title: LeIeL Cinema
 iconUri: https://raw.githubusercontent.com/XxjustjoexX/leiel-cinema-webos/main/release-kit/LeIeL_Cinema_Icon_400x400.png
 manifestUrl: https://github.com/XxjustjoexX/leiel-cinema-webos/releases/latest/download/com.levente.leielplayer.manifest.json
@@ -15,8 +15,9 @@ screenshots:
 description: |
   LeIeL Cinema is a remote-controlled media player for LG webOS TVs.
 
-  It plays personal videos from a home NAS, DLNA/UPnP server or the optional
-  Windows PC NAS Bridge (SMB/DLNA/WebDAV). A built-in public demo of Big Buck
+  It plays personal videos from a home NAS or DLNA/UPnP server directly on the
+  TV, with no PC required. The optional Windows PC NAS Bridge adds local
+  drives, raw SMB and FFmpeg transcoding. A built-in public demo of Big Buck
   Bunny lets you try playback without a NAS. Root is not required.
 
   ## Features
@@ -27,6 +28,7 @@ description: |
   * Contain/cover aspect and optional retro cinema frame
   * First-run setup with automatic PC Bridge discovery
   * Built-in Hungarian and English user manual
+  * Standalone on-TV DLNA/UPnP discovery and playback with no PC required
 
   ## Demo
 
