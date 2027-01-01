@@ -1,4 +1,4 @@
-# LeIeL Cinema 1.5.1
+# LeIeL Cinema 1.5.2
 title: LeIeL Cinema
 iconUri: https://raw.githubusercontent.com/XxjustjoexX/leiel-cinema-webos/main/release-kit/LeIeL_Cinema_Icon_400x400.png
 manifestUrl: https://github.com/XxjustjoexX/leiel-cinema-webos/releases/latest/download/com.levente.leielplayer.manifest.json
@@ -25,7 +25,7 @@ description: |
   * Hungarian and English interface
   * Fullscreen player with HUD, audio track and subtitle selector
   * Contain/cover aspect and optional retro cinema frame
-  * First-run setup with LAN bridge discovery
+  * First-run setup with automatic PC Bridge discovery
 
   ## Demo
 
@@ -35,8 +35,9 @@ description: |
 
   ## Optional NAS Bridge
 
-  Start the PC NAS Bridge, enter only the PC IP on the TV, then use Auto-Scan.
-  No username or password is built into the app.
+  Start the PC NAS Bridge, then use Auto-Find on the TV. You can also enter
+  the PC IP or the full http://IP:8787 address. No username or password is
+  built into the app.
 
   ## Source
 
