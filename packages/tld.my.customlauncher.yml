@@ -1,0 +1,36 @@
+title: Hearth for WebOS
+iconUri: https://raw.githubusercontent.com/rudra-avatar/Hearth/main/public/largeIcon.png
+shortDescription: "Fast, calm home screen: clock, weather, apps, inputs, wallpaper."
+manifestUrl: https://github.com/rudra-avatar/Hearth/releases/latest/download/tld.my.customlauncher.manifest.json
+category: launcher
+pool: main
+description: |
+  A fast, calm home screen for LG webOS TVs (webOS 3 to 26): a clock, the weather, and your apps and inputs in one row, on black, a picture or a slideshow.
+
+  ### Features without root
+
+  - Home row with apps and inputs, favourites, reorder and hide
+  - Clock, date and weather
+  - Themes, icon styles, sizes and fonts
+  - Bundled and online photo wallpapers
+
+  Without root, Hearth runs as an app you open yourself.
+
+  ### Optional features with root
+
+  - Wallpaper and icons from USB, TV storage or phone (photos and videos)
+  - Home button and TV start options to open Hearth
+  - Recent apps and uninstall apps
+  - Custom screen saver (experimental) and remote button mapping
+  - Custom themes and language files
+
+  Before uninstalling Hearth, use **Uninstall and Undo** in Hearth's System settings so any changes made on the TV are removed while keeping your own pictures and themes.
+
+  More information and guides: https://rudra-avatar.github.io/Hearth/
+screenshots:
+  - url: https://raw.githubusercontent.com/rudra-avatar/Hearth/main/docs/screenshots/home-favourites.jpg
+    caption: Home screen with favourites row
+  - url: https://raw.githubusercontent.com/rudra-avatar/Hearth/main/docs/screenshots/settings-theme.jpg
+    caption: Theme settings
+  - url: https://raw.githubusercontent.com/rudra-avatar/Hearth/main/docs/screenshots/wallpaper-picker.jpg
+    caption: Wallpaper picker
