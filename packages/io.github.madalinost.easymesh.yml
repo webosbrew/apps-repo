@@ -1,0 +1,25 @@
+title: Wi-Fi EasyMesh
+iconUri: https://raw.githubusercontent.com/MaDaLiNoSt/webos-easymesh/main/app/icon130.png
+manifestUrl: https://github.com/MaDaLiNoSt/webos-easymesh/releases/latest/download/io.github.madalinost.easymesh.manifest.json
+category: system
+pool: main
+shortDescription: Turns your TV into a Wi-Fi EasyMesh access point
+description: |
+  Turns a rooted TV into a Wi-Fi access point, and several TVs into one network that follows the Wi-Fi EasyMesh standard.
+
+  **Requires root, Homebrew Channel, Python 3, a 64-bit system and a network cable to your router.**
+
+  * Main, guest and IoT networks
+  * Settings page for phone and computer
+  * Adds devices by QR code or over the cable
+
+  Tested on three TVs with webOS release 10.3 and MediaTek Wi-Fi modules. The app checks the Wi-Fi module at first start.
+
+  Independent project, not certified by or affiliated with Wi-Fi Alliance.
+requirements:
+  webosRelease: '>=10.0.0'
+screenshots:
+  - url: https://raw.githubusercontent.com/MaDaLiNoSt/webos-easymesh/main/docs/settings-desktop.png
+    caption: Settings on a computer
+  - url: https://raw.githubusercontent.com/MaDaLiNoSt/webos-easymesh/main/docs/settings-phone.png
+    caption: Settings on a phone
