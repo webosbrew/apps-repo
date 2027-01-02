@@ -1,20 +1,40 @@
-# Draft: release manifest is not published yet; do not merge.
 title: Vogter
-iconUri: https://raw.githubusercontent.com/schlunsen/vogter/feat-webos-app/tv-app/app/icon.png
+iconUri: https://raw.githubusercontent.com/schlunsen/vogter/main/tv-app/app/icon.png
 manifestUrl: https://github.com/schlunsen/vogter/releases/latest/download/dk.schlunsen.vogter.manifest.json
 category: system
 pool: main
+shortDescription: Local security monitor for rooted webOS TVs
 description: |
   Vogter is a local security monitor for rooted LG webOS TVs with Homebrew Channel.
 
-  It reports startup scripts, preloaded libraries, sideloaded applications,
-  listening ports, remote-access configuration, and advertising/privacy settings.
-  The TV dashboard provides Overview, Findings, and Privacy views.
+  It reports startup scripts, preloaded libraries, sideloaded applications and
+  services, listening ports, remote-access configuration, and advertising/privacy
+  settings, and keeps a history of what changed. The TV dashboard provides
+  Overview, Findings, and Privacy views with remote-key navigation; `vogter` on
+  the root shell has the detail.
 
   Findings and history stay on the TV. No account or cloud service is required.
   Vogter reports settings; it does not block telemetry or monitor outgoing traffic.
 
-  Root is required. Development testing has been performed on an LG OLED55G3
-  running webOS 11, firmware 43.22.04. Other models are not yet verified.
+  **Root and Homebrew Channel are required.** webOS does not run package installer
+  scripts, so the first time the app is opened it has Homebrew Channel run its
+  one-time setup: a boot-hook symlink into the app directory
+  (`/var/lib/webosbrew/init.d/75-vogter.sh`), a `vogter` link in
+  `/var/lib/webosbrew/bin`, the service registration switched to Homebrew
+  Channel's `run-js-service` so the dashboard can reach the root-only daemon
+  socket, and the daemon started. Uninstalling makes the daemon remove those links
+  and exit; only the history in `/media/internal/vogter` stays (`rm -rf` it to
+  forget it). If the daemon happens not to be running at uninstall time, the two
+  links remain until the next install; `run-parts` ignores a dangling boot link.
+
+  Tested on an LG OLED55G3 running webOS 11, firmware 43.22.04. Other models are
+  not yet verified.
 
   Source and documentation: https://github.com/schlunsen/vogter
+screenshots:
+  - url: https://github.com/schlunsen/vogter/blob/main/tv-app/screenshots/overview.png?raw=true
+    caption: Overview
+  - url: https://github.com/schlunsen/vogter/blob/main/tv-app/screenshots/findings.png?raw=true
+    caption: Findings
+  - url: https://github.com/schlunsen/vogter/blob/main/tv-app/screenshots/privacy.png?raw=true
+    caption: Privacy settings
