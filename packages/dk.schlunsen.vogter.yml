@@ -26,6 +26,8 @@ description: |
   and exit; only the history in `/media/internal/vogter` stays (`rm -rf` it to
   forget it). If the daemon happens not to be running at uninstall time, the two
   links remain until the next install; `run-parts` ignores a dangling boot link.
+  The dashboard's JavaScript needs webOS 6.4 or newer; the compatibility table
+  below says which firmware has it.
 
   Tested on an LG OLED55G3 running webOS 11, firmware 43.22.04. Other models are
   not yet verified.
