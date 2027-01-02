@@ -3,6 +3,8 @@ iconUri: https://raw.githubusercontent.com/schlunsen/vogter/main/tv-app/app/icon
 manifestUrl: https://github.com/schlunsen/vogter/releases/latest/download/dk.schlunsen.vogter.manifest.json
 category: system
 pool: main
+requirements:
+  webosRelease: '>=6.4'
 shortDescription: Local security monitor for rooted webOS TVs
 description: |
   Vogter is a local security monitor for rooted LG webOS TVs with Homebrew Channel.
