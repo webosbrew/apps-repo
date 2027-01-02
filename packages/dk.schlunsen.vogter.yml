@@ -1,0 +1,20 @@
+# Draft: release manifest is not published yet; do not merge.
+title: Vogter
+iconUri: https://raw.githubusercontent.com/schlunsen/vogter/feat-webos-app/tv-app/app/icon.png
+manifestUrl: https://github.com/schlunsen/vogter/releases/latest/download/dk.schlunsen.vogter.manifest.json
+category: system
+pool: main
+description: |
+  Vogter is a local security monitor for rooted LG webOS TVs with Homebrew Channel.
+
+  It reports startup scripts, preloaded libraries, sideloaded applications,
+  listening ports, remote-access configuration, and advertising/privacy settings.
+  The TV dashboard provides Overview, Findings, and Privacy views.
+
+  Findings and history stay on the TV. No account or cloud service is required.
+  Vogter reports settings; it does not block telemetry or monitor outgoing traffic.
+
+  Root is required. Development testing has been performed on an LG OLED55G3
+  running webOS 11, firmware 43.22.04. Other models are not yet verified.
+
+  Source and documentation: https://github.com/schlunsen/vogter
